@@ -1028,3 +1028,6 @@ body.woocommerce-checkout .main-page-wrapper {
 .mitkin-checkout .mitkin-city-fields{margin-bottom:14px;}
 .mitkin-checkout .mitkin-city-fields .form-row{width:100%!important;}
 .mitkin-checkout #payment .payment_method_yookassa_epl>label img{display:none!important;}
+
+/* A single visible address line; region/postcode remain carrier-owned hidden fields. */
+.mitkin-checkout .mitkin-address-fields .mitkin-address-street { grid-column: 1 / -1 !important; }

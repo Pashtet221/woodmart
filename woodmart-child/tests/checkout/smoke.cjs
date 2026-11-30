@@ -77,22 +77,14 @@ assert(['127.0.0.1', 'localhost', '[::1]'].includes(new URL(base).hostname), 'Re
     assert.equal(await page.locator('.mitkin-review-table .cart-discount').count(), 1, 'Actual WooCommerce coupon is missing.');
     assert((await page.locator('.mitkin-review-table').innerText()).includes('54'), 'Filtered cart metadata is missing.');
 
-    for (const [id, value] of Object.entries({ billing_first_name: 'Иван', billing_last_name: 'Тестовый', billing_phone: '+79990000000', billing_email: 'checkout@example.test', billing_city: 'Москва', billing_address_1: 'Тестовая улица, 1', billing_postcode: '101000', billing_vat_test: '1234567890' })) {
+    for (const [id, value] of Object.entries({ billing_first_name: 'Иван', billing_last_name: 'Тестовый', billing_phone: '+79990000000', billing_email: 'checkout@example.test', billing_city: 'Москва', billing_address_1: 'Тестовая улица, 1', billing_vat_test: '1234567890' })) {
         await page.locator('#' + id).fill(value);
     }
-    const state = page.locator('#billing_state');
-    if (await state.count()) {
-        const tag = await state.evaluate(e => e.tagName);
-        if (tag === 'SELECT') {
-            const option = await state.locator('option').evaluateAll(es => es.find(e => /Moscow|Москва/.test(e.textContent))?.value || es.find(e => e.value)?.value);
-            await state.selectOption(option);
-        } else {
-            await state.fill('Москва');
-        }
-    }
-    await update(() => page.evaluate(() => jQuery(document.body).trigger('update_checkout')));
-    const pickup = page.locator('input.shipping_method[value^="local_pickup:"]');
-    if (!(await pickup.isChecked())) await update(() => pickup.check());
+    assert.equal(await page.locator('#billing_phone').inputValue(), '+7 (999) 000-00-00');
+    assert.equal(await page.locator('#billing_state').isVisible(), false);
+    assert.equal(await page.locator('#billing_postcode').isVisible(), false);
+    assert.match(await page.locator('label[for=billing_city]').textContent(), /Город/);
+    assert.match(await page.locator('label[for=billing_address_1]').textContent(), /Улица и дом/);
     await page.locator('#mitkin_test_pickup').fill('PVZ-TEST-1');
     await update(() => page.evaluate(() => jQuery(document.body).trigger('update_checkout')));
     assert.equal(await page.locator('#mitkin_test_pickup').inputValue(), 'PVZ-TEST-1', 'Carrier field lost its session value after refresh.');

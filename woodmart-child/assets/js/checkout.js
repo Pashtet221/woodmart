@@ -2,6 +2,26 @@
 (function ($) {
     'use strict';
 
+    function formatRussianPhone(value) {
+        var digits = value.replace(/\D/g, '');
+        if (!digits) return '';
+        if (digits[0] === '8' && (digits.length === 1 || digits.length === 11)) digits = '7' + digits.slice(1);
+        else if (digits[0] !== '7') digits = '7' + digits;
+        var national = digits.slice(1, 11);
+        var result = '+7';
+        if (national.length) result += ' (' + national.slice(0, 3);
+        if (national.length >= 3) result += ')';
+        if (national.length > 3) result += ' ' + national.slice(3, 6);
+        if (national.length > 6) result += '-' + national.slice(6, 8);
+        if (national.length > 8) result += '-' + national.slice(8, 10);
+        return result;
+    }
+
+    function initializePhone() {
+        var phone = document.getElementById('billing_phone');
+        if (phone && phone.value) phone.value = formatRussianPhone(phone.value);
+    }
+
     function decorateMethods() {
         var $form = $('.mitkin-checkout-form');
         // Known gateway IDs only; WooCommerce still owns availability and submission.
@@ -22,7 +42,32 @@
     }
 
     $(function () {
+        initializePhone();
         decorateMethods();
+        $(document).on('input', '.mitkin-checkout-form #billing_phone', function () {
+            var raw = this.value;
+            var digitCount = raw.slice(0, this.selectionStart).replace(/\D/g, '').length;
+            var digits = raw.replace(/\D/g, '');
+            if (digits && digits[0] !== '7' && !(digits[0] === '8' && (digits.length === 1 || digits.length === 11))) digitCount++;
+            this.value = formatRussianPhone(raw);
+            var caret = 0, seen = 0;
+            while (caret < this.value.length && seen < digitCount) {
+                if (/\d/.test(this.value[caret])) seen++;
+                caret++;
+            }
+            this.setSelectionRange(caret, caret);
+        }).on('paste', '.mitkin-checkout-form #billing_phone', function (event) {
+            var clipboard = event.originalEvent.clipboardData;
+            var value = clipboard && clipboard.getData('text');
+            if (value && value.replace(/\D/g, '').length >= 10) {
+                event.preventDefault();
+                this.value = formatRussianPhone(value);
+                this.dispatchEvent(new Event('input', {bubbles: true}));
+                this.setSelectionRange(this.value.length, this.value.length);
+            }
+        }).on('blur', '.mitkin-checkout-form #billing_phone', function () {
+            if (this.value === '+7') this.value = '';
+        });
         $(document.body).on('updated_checkout payment_method_selected', decorateMethods);
         $(document).on('change', '.mitkin-checkout-form input.shipping_method, .mitkin-checkout-form input[name="payment_method"]', decorateMethods);
         $(document.body).on('checkout_error', function () {

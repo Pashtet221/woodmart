@@ -71,8 +71,8 @@ function mitkin_checkout_fields( $fields ) {
 		$definitions = array(
 			'country'   => array( 'default' => 'RU', 'class' => array( 'mitkin-country-field', 'address-field', 'update_totals_on_change' ) ),
 			'state'     => array( 'label' => __( 'Область / край', 'woodmart-child' ), 'placeholder' => __( 'Например, Московская область', 'woodmart-child' ), 'priority' => 50, 'class' => array( 'form-row-first', 'address-field', 'update_totals_on_change' ) ),
-			'city'      => array( 'label' => __( 'Населённый пункт', 'woodmart-child' ), 'placeholder' => __( 'Город или посёлок', 'woodmart-child' ), 'priority' => 60, 'class' => array( 'form-row-last', 'address-field', 'update_totals_on_change' ) ),
-			'address_1' => array( 'label' => __( 'Адрес', 'woodmart-child' ), 'placeholder' => __( 'Улица, дом, квартира', 'woodmart-child' ), 'priority' => 70, 'class' => array( 'form-row-wide', 'address-field', 'mitkin-address-street' ) ),
+			'city'      => array( 'label' => __( 'Город', 'woodmart-child' ), 'placeholder' => __( 'Укажите город', 'woodmart-child' ), 'priority' => 60, 'class' => array( 'form-row-last', 'address-field', 'update_totals_on_change' ) ),
+			'address_1' => array( 'label' => __( 'Улица и дом', 'woodmart-child' ), 'placeholder' => __( 'Улица, дом', 'woodmart-child' ), 'priority' => 70, 'class' => array( 'form-row-wide', 'address-field', 'mitkin-address-street' ) ),
 			'postcode'  => array( 'label' => __( 'Индекс', 'woodmart-child' ), 'placeholder' => '101000', 'priority' => 80, 'class' => array( 'form-row-wide', 'address-field', 'update_totals_on_change', 'mitkin-address-postcode' ) ),
 		);
 		foreach ( $definitions as $suffix => $definition ) {
@@ -85,12 +85,24 @@ function mitkin_checkout_fields( $fields ) {
 				$fields[ $group ][ $key ]['class'] = array_values( array_unique( array_merge( $classes, $definition['class'] ) ) );
 			}
 		}
+		// Retain carrier-populated technical values without asking customers to type them.
+		foreach ( array( 'state', 'postcode' ) as $suffix ) {
+			$key = $group . '_' . $suffix;
+			if ( isset( $fields[ $group ][ $key ] ) ) {
+				$fields[ $group ][ $key ]['type'] = 'hidden';
+				$fields[ $group ][ $key ]['required'] = false;
+				$fields[ $group ][ $key ]['validate'] = array_values( array_diff( (array) ( $fields[ $group ][ $key ]['validate'] ?? array() ), array( 'state', 'postcode' ) ) );
+			}
+		}
 	}
 	$placeholders = array( 'first_name' => __( 'Имя', 'woodmart-child' ), 'last_name' => __( 'Фамилия', 'woodmart-child' ), 'phone' => '+7 (___) ___-__-__', 'email' => 'name@example.ru' );
 	foreach ( $placeholders as $suffix => $placeholder ) {
 		if ( isset( $fields['billing'][ 'billing_' . $suffix ] ) ) {
 			$fields['billing'][ 'billing_' . $suffix ]['placeholder'] = $placeholder;
 		}
+	}
+	if ( isset( $fields['billing']['billing_phone'] ) ) {
+		$fields['billing']['billing_phone']['custom_attributes'] = array_merge( $fields['billing']['billing_phone']['custom_attributes'] ?? array(), array( 'inputmode' => 'tel', 'maxlength' => '18' ) );
 	}
 	return $fields;
 }
@@ -100,10 +112,10 @@ add_filter( 'woocommerce_checkout_fields', 'mitkin_checkout_fields', 1000 );
 function mitkin_checkout_country_locale( $locale ) {
 	if ( mitkin_is_classic_checkout() ) {
 		$compact = array(
-			'state'     => array( 'label' => __( 'Область / край', 'woodmart-child' ), 'priority' => 50 ),
-			'city'      => array( 'label' => __( 'Населённый пункт', 'woodmart-child' ), 'priority' => 60 ),
-			'address_1' => array( 'label' => __( 'Адрес', 'woodmart-child' ), 'placeholder' => __( 'Улица, дом, квартира', 'woodmart-child' ), 'priority' => 70 ),
-			'postcode'  => array( 'label' => __( 'Индекс', 'woodmart-child' ), 'priority' => 80 ),
+			'state'     => array( 'hidden' => true, 'required' => false, 'priority' => 50 ),
+			'city'      => array( 'label' => __( 'Город', 'woodmart-child' ), 'priority' => 60 ),
+			'address_1' => array( 'label' => __( 'Улица и дом', 'woodmart-child' ), 'placeholder' => __( 'Улица, дом', 'woodmart-child' ), 'priority' => 70 ),
+			'postcode'  => array( 'hidden' => true, 'required' => false, 'priority' => 80 ),
 		);
 		foreach ( $compact as $key => $settings ) {
 			$locale['RU'][ $key ] = array_merge( $locale['RU'][ $key ] ?? array(), $settings );
@@ -138,6 +150,14 @@ function mitkin_checkout_posted_data( $data ) {
 	if ( mitkin_is_classic_checkout() ) {
 		$data['billing_country']    = 'RU';
 		$data['shipping_country']   = 'RU';
+		if ( ! empty( $data['billing_phone'] ) ) {
+			$digits = preg_replace( '/\D+/', '', $data['billing_phone'] );
+			if ( 10 === strlen( $digits ) ) {
+				$data['billing_phone'] = '+7' . $digits;
+			} elseif ( 11 === strlen( $digits ) && in_array( $digits[0], array( '7', '8' ), true ) ) {
+				$data['billing_phone'] = '+7' . substr( $digits, 1 );
+			}
+		}
 		$data['billing_address_2']  = '';
 		$data['shipping_address_2'] = '';
 	}
@@ -216,3 +236,11 @@ function mitkin_checkout_order_button_text( $text ) {
 	return $text;
 }
 add_filter( 'woocommerce_order_button_text', 'mitkin_checkout_order_button_text', 100 );
+
+/** Validate provided Russian numbers on the server as well as formatting them in the browser. */
+function mitkin_checkout_validate_phone( $data, $errors ) {
+	if ( mitkin_is_classic_checkout() && ! empty( $data['billing_phone'] ) && ! preg_match( '/^\+7\d{10}$/', $data['billing_phone'] ) ) {
+		$errors->add( 'billing_phone_russian', __( 'Укажите полный номер телефона: +7 (999) 123-45-67.', 'woodmart-child' ), array( 'id' => 'billing_phone' ) );
+	}
+}
+add_action( 'woocommerce_after_checkout_validation', 'mitkin_checkout_validate_phone', 10, 2 );

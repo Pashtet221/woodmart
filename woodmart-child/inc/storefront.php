@@ -2,6 +2,12 @@
 /** MITKIN storefront: native mini-cart, one checkout route, and brand assets. */
 defined( 'ABSPATH' ) || exit;
 
+/** Disable the promotional strip before WoodMart renders markup or enqueues its slider. */
+function mitkin_storefront_disable_header_banner( $value, $option ) {
+	return 'header_banner' === $option ? false : $value;
+}
+add_filter( 'woodmart_option', 'mitkin_storefront_disable_header_banner', PHP_INT_MAX, 2 );
+
 function mitkin_storefront_assets() {
 	if ( ! class_exists( 'WooCommerce' ) ) {
 		return;

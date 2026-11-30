@@ -71,7 +71,7 @@ function mitkin_checkout_fields( $fields ) {
 		$definitions = array(
 			'country'   => array( 'default' => 'RU', 'class' => array( 'mitkin-country-field', 'address-field', 'update_totals_on_change' ) ),
 			'state'     => array( 'label' => __( 'Область / край', 'woodmart-child' ), 'placeholder' => __( 'Например, Московская область', 'woodmart-child' ), 'priority' => 50, 'class' => array( 'form-row-first', 'address-field', 'update_totals_on_change' ) ),
-			'city'      => array( 'label' => __( 'Город', 'woodmart-child' ), 'placeholder' => __( 'Укажите город', 'woodmart-child' ), 'priority' => 60, 'class' => array( 'form-row-last', 'address-field', 'update_totals_on_change' ) ),
+			'city'      => array( 'required' => true, 'label' => __( 'Город', 'woodmart-child' ), 'placeholder' => __( 'Укажите город', 'woodmart-child' ), 'priority' => 60, 'class' => array( 'form-row-last', 'address-field', 'update_totals_on_change' ) ),
 			'address_1' => array( 'label' => __( 'Улица и дом', 'woodmart-child' ), 'placeholder' => __( 'Улица, дом', 'woodmart-child' ), 'priority' => 70, 'class' => array( 'form-row-wide', 'address-field', 'mitkin-address-street' ) ),
 			'postcode'  => array( 'label' => __( 'Индекс', 'woodmart-child' ), 'placeholder' => '101000', 'priority' => 80, 'class' => array( 'form-row-wide', 'address-field', 'update_totals_on_change', 'mitkin-address-postcode' ) ),
 		);
@@ -113,7 +113,7 @@ function mitkin_checkout_country_locale( $locale ) {
 	if ( mitkin_is_classic_checkout() ) {
 		$compact = array(
 			'state'     => array( 'hidden' => true, 'required' => false, 'priority' => 50 ),
-			'city'      => array( 'label' => __( 'Город', 'woodmart-child' ), 'priority' => 60 ),
+			'city'      => array( 'required' => true, 'label' => __( 'Город', 'woodmart-child' ), 'priority' => 60 ),
 			'address_1' => array( 'label' => __( 'Улица и дом', 'woodmart-child' ), 'placeholder' => __( 'Улица, дом', 'woodmart-child' ), 'priority' => 70 ),
 			'postcode'  => array( 'hidden' => true, 'required' => false, 'priority' => 80 ),
 		);
@@ -195,6 +195,7 @@ function mitkin_checkout_shipping_methods() {
 				<?php wc_cart_totals_shipping_html(); ?>
 				<?php do_action( 'woocommerce_review_order_after_shipping' ); ?>
 			</tbody></table>
+			<?php mitkin_checkout_preview_city_notice(); ?>
 		<?php endif; ?>
 	</div>
 	<?php
@@ -244,3 +245,45 @@ function mitkin_checkout_validate_phone( $data, $errors ) {
 	}
 }
 add_action( 'woocommerce_after_checkout_validation', 'mitkin_checkout_validate_phone', 10, 2 );
+
+/** Estimate a new customer's shipping to Moscow without changing any customer/order field. */
+function mitkin_checkout_preview_shipping_packages( $packages ) {
+	if ( ! mitkin_is_classic_checkout() ) {
+		return $packages;
+	}
+	if ( WC()->customer && ( '' !== trim( WC()->customer->get_billing_city( 'edit' ) ) || '' !== trim( WC()->customer->get_shipping_city( 'edit' ) ) ) ) {
+		return $packages;
+	}
+	foreach ( $packages as &$package ) {
+		$destination = $package['destination'] ?? array();
+		if ( '' === trim( (string) ( $destination['city'] ?? '' ) ) && in_array( $destination['country'] ?? '', array( '', 'RU' ), true ) ) {
+			$package['destination'] = array_merge( $destination, array( 'country' => 'RU', 'city' => 'Москва', 'state' => 'Москва', 'postcode' => '', 'address' => '', 'address_1' => '', 'address_2' => '' ) );
+			$package['mitkin_city_preview'] = true;
+		}
+	}
+	unset( $package );
+	return $packages;
+}
+add_filter( 'woocommerce_cart_shipping_packages', 'mitkin_checkout_preview_shipping_packages', 100 );
+
+/** Some CDEK versions read the customer rather than the package while fetching rates. */
+function mitkin_checkout_begin_cdek_preview( $package, $method ) {
+	$GLOBALS['mitkin_cdek_preview_rate'] = ! empty( $package['mitkin_city_preview'] ) && 'official_cdek' === $method->id;
+}
+function mitkin_checkout_end_cdek_preview() {
+	$GLOBALS['mitkin_cdek_preview_rate'] = false;
+}
+function mitkin_checkout_cdek_preview_city( $city ) {
+	return ! empty( $GLOBALS['mitkin_cdek_preview_rate'] ) && '' === trim( (string) $city ) ? 'Москва' : $city;
+}
+add_action( 'woocommerce_before_get_rates_for_package', 'mitkin_checkout_begin_cdek_preview', 10, 2 );
+add_action( 'woocommerce_after_get_rates_for_package', 'mitkin_checkout_end_cdek_preview', 10 );
+add_filter( 'woocommerce_customer_get_billing_city', 'mitkin_checkout_cdek_preview_city' );
+add_filter( 'woocommerce_customer_get_shipping_city', 'mitkin_checkout_cdek_preview_city' );
+
+/** Explain the provisional destination; WooCommerce still requires a real city to submit. */
+function mitkin_checkout_preview_city_notice() {
+	if ( WC()->customer && '' === trim( WC()->customer->get_billing_city( 'edit' ) ) && '' === trim( WC()->customer->get_shipping_city( 'edit' ) ) && in_array( WC()->customer->get_billing_country( 'edit' ), array( '', 'RU' ), true ) ) {
+		echo '<p class="mitkin-shipping-preview">' . esc_html__( 'Предварительный расчёт доставки для Москвы. Укажите свой город, чтобы уточнить стоимость.', 'woodmart-child' ) . '</p>';
+	}
+}

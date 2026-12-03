@@ -36,6 +36,17 @@
             var $input = $row.find('input.shipping_method').first();
             $row.toggleClass('mitkin-method-selected', $input.is(':checked') || $input.attr('type') === 'hidden');
         });
+        var $selected = $form.find('input.shipping_method:checked,input.shipping_method[type="hidden"]');
+        var pickup = $selected.length > 0 && $selected.toArray().every(function (input) {
+            var $row = $(input).closest('li');
+            return input.value.indexOf('official_cdek') === 0 &&
+                ($row.find('.open-pvz-btn').length > 0 || /пункт|пвз|pick.?up/i.test($row.find('label').first().text()));
+        });
+        $form.find('.mitkin-address-fields').toggleClass('mitkin-pickup-address', pickup);
+        $form.find('#billing_address_1_field,#shipping_address_1_field').each(function () {
+            $(this).toggleClass('validate-required', !pickup).toggleClass('woocommerce-invalid', false);
+            $(this).find('input').prop('required', !pickup).attr('aria-required', String(!pickup));
+        });
         $form.find('.wc_payment_methods > li').each(function () {
             $(this).toggleClass('mitkin-method-selected', $(this).find('input[name="payment_method"]').is(':checked'));
         });

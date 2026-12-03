@@ -42,7 +42,7 @@ assert(['127.0.0.1', 'localhost', '[::1]'].includes(new URL(base).hostname), 'Re
     }
     await wideStyle.evaluate(e => e.remove());
     await page.setViewportSize({ width: 1440, height: 1080 });
-    for (const selector of ['.mitkin-checkout h1', '.mitkin-checkout label', '#billing_first_name', '#place_order', '.showcoupon', '.whb-header a']) {
+    for (const selector of ['.mitkin-checkout h1', '.mitkin-checkout label', '#billing_full_name', '#place_order', '.showcoupon', '.whb-header a']) {
         assert.match(await page.locator(selector).first().evaluate(e => getComputedStyle(e).fontFamily), /Times New Roman/, 'Inconsistent font: ' + selector);
     }
     // Exercise the real coupon AJAX after moving both toggle and form into the shared wrapper.
@@ -63,13 +63,13 @@ assert(['127.0.0.1', 'localhost', '[::1]'].includes(new URL(base).hostname), 'Re
     assert.equal(await page.locator('#order_comments').count(), 1, 'Duplicated order details.');
     assert.equal(await page.locator('.mitkin-checkout-notes').count(), 1);
     assert.equal(await page.locator('.mitkin-checkout-notes').getAttribute('open'), null);
-    assert.equal(await page.locator('#billing_first_name').evaluate(e => getComputedStyle(e).borderTopLeftRadius), '6px', 'Checkout stylesheet did not apply.');
+    assert.equal(await page.locator('#billing_full_name').evaluate(e => getComputedStyle(e).borderTopLeftRadius), '6px', 'Checkout stylesheet did not apply.');
     assert((await page.locator('.mitkin-review-image img').first().evaluate(e => e.getBoundingClientRect().width)) <= 80, 'Unbounded product image.');
-    const fieldPositions = await page.locator('.mitkin-checkout').evaluate(e => Object.fromEntries(['billing_city_field','billing_phone_field','billing_email_field','billing_first_name_field','billing_last_name_field'].map(id => [id,e.querySelector('#'+id).getBoundingClientRect().y])));
+    const fieldPositions = await page.locator('.mitkin-checkout').evaluate(e => Object.fromEntries(['billing_city_field','billing_phone_field','billing_email_field','billing_full_name_field'].map(id => [id,e.querySelector('#'+id).getBoundingClientRect().y])));
     const deliveryTop = await page.locator('.mitkin-checkout-shipping-methods').evaluate(e => e.getBoundingClientRect().y);
     assert(fieldPositions.billing_city_field < deliveryTop, 'City must precede native delivery choices.');
     assert(Math.abs(fieldPositions.billing_phone_field-fieldPositions.billing_email_field)<2, 'Phone and email must share a desktop row.');
-    assert(Math.abs(fieldPositions.billing_first_name_field-fieldPositions.billing_last_name_field)<2, 'Names must share a row.');
+    assert.equal(await page.locator('#billing_first_name,#billing_last_name').filter({visible:true}).count(), 0, 'Split names must stay hidden.');
     assert.equal(await page.locator('.mitkin-checkout-panel').count(), 3);
     assert.equal(await page.locator('.mitkin-receiver-fields #billing_vat_test').count(), 1, 'Plugin recipient field was lost.');
     assert.equal(await page.locator('.mitkin-address-fields #billing_country').count(), 1);
@@ -77,7 +77,7 @@ assert(['127.0.0.1', 'localhost', '[::1]'].includes(new URL(base).hostname), 'Re
     assert.equal(await page.locator('.mitkin-review-table .cart-discount').count(), 1, 'Actual WooCommerce coupon is missing.');
     assert((await page.locator('.mitkin-review-table').innerText()).includes('54'), 'Filtered cart metadata is missing.');
 
-    for (const [id, value] of Object.entries({ billing_first_name: 'Иван', billing_last_name: 'Тестовый', billing_phone: '+79990000000', billing_email: 'checkout@example.test', billing_city: 'Москва', billing_address_1: 'Тестовая улица, 1', billing_vat_test: '1234567890' })) {
+    for (const [id, value] of Object.entries({ billing_full_name: 'Иван Тестовый', billing_phone: '+79990000000', billing_email: 'checkout@example.test', billing_city: 'Москва', billing_address_1: 'Тестовая улица, 1', billing_vat_test: '1234567890' })) {
         await page.locator('#' + id).fill(value);
     }
     assert.equal(await page.locator('#billing_phone').inputValue(), '+7 (999) 000-00-00');

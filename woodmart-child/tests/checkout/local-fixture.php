@@ -55,3 +55,10 @@ add_filter( 'woocommerce_get_item_data', function ( $data, $item ) {
 	$data[] = array( 'key' => 'Размер (тест)', 'value' => '54' );
 	return $data;
 }, 10, 2 );
+
+// Native rate fixtures for testing CDEK pickup versus courier address validation.
+add_filter('woocommerce_package_rates', function($rates){
+ if (!isset($_COOKIE['mitkin_cdek_test'])) return $rates;
+ return array('official_cdek:1:136'=>new WC_Shipping_Rate('official_cdek:1:136','В пункт выдачи СДЭК',238,array(),'official_cdek',1),'official_cdek:1:137'=>new WC_Shipping_Rate('official_cdek:1:137','Курьером СДЭК до двери',543,array(),'official_cdek',1));
+},100);
+add_action('woocommerce_after_shipping_rate',function($rate){if($rate->get_id()==='official_cdek:1:136') echo '<div class="open-pvz-btn"><a href="#">Выбрать ПВЗ</a></div>';});

@@ -89,3 +89,10 @@ WooCommerce продолжает обновлять `.woocommerce-checkout-revie
 - Под доставкой отображается пояснение, что это предварительный расчёт для Москвы. Перед отправкой заказа поле «Город» обязательно на сервере. Реальный введённый город имеет приоритет, расчёт WooCommerce обновляется штатно.
 
 Проверки: `tests/checkout/preview-shipping.php` через WP-CLI на одноразовом локальном стенде проверяет реальные shipping packages, отсутствие изменения клиентских данных и приоритет фактического города. Повторно пройден checkout integration smoke test. В браузере проверены отступы 28/18 px, стили элементов с классами СДЭК и отказ настоящего checkout AJAX при пустом городе. Внешний CDEK API локально не вызывался; окончательная проверка тарифов и карты установленного CDEKDelivery выполняется после обновления темы на хостинге.
+
+
+### Recipient and CDEK pickup
+
+The single “Имя и фамилия” input maps to the native billing/shipping first and last names on submission. Phone and email are required on the server. Address line 2 is removed. For an actual selected CDEK pickup rate, the street input is hidden and optional; switching to courier restores it and its required validation. Identification is limited to the official CDEK method and its pickup label/widget, so unrelated carriers are unaffected.
+
+Run `node woodmart-child/tests/checkout/recipient.cjs` against the disposable localhost fixture to check required contact fields and pickup/courier transitions. No real carrier API is invoked.

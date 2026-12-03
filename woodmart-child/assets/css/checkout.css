@@ -895,6 +895,7 @@ body.woocommerce-checkout .main-page-wrapper {
     height: 70px !important;
   }
 }
+.mitkin-checkout .mitkin-receiver-fields #billing_full_name,
 .mitkin-checkout .mitkin-receiver-fields #billing_first_name,
 .mitkin-checkout .mitkin-receiver-fields #billing_last_name,
 .mitkin-checkout .mitkin-receiver-fields #billing_phone,
@@ -904,6 +905,7 @@ body.woocommerce-checkout .main-page-wrapper {
   background-size: 19px 19px !important;
   padding-left: 43px !important;
 }
+.mitkin-checkout .mitkin-receiver-fields #billing_full_name,
 .mitkin-checkout .mitkin-receiver-fields #billing_first_name,
 .mitkin-checkout .mitkin-receiver-fields #billing_last_name {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23626b25' stroke-width='1.5'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Cpath d='M4 21v-2a8 8 0 0 1 16 0v2H4Z'/%3E%3C/svg%3E") !important;
@@ -1072,3 +1074,11 @@ body.woocommerce-checkout .main-page-wrapper {
   font: 14px/1.4 "Times New Roman", serif;
 }
 @media (max-width:760px) { .mitkin-checkout { padding-top: 18px; } }
+
+/* One recipient name; native split fields remain hidden for WooCommerce compatibility. */
+.mitkin-checkout .mitkin-receiver-fields #billing_full_name_field {width:100%!important;}
+.mitkin-checkout #billing_first_name_field,
+.mitkin-checkout #billing_last_name_field,
+.mitkin-checkout #billing_address_2_field,
+.mitkin-checkout #shipping_address_2_field,
+.mitkin-checkout .mitkin-pickup-address .mitkin-address-street {display:none!important;}

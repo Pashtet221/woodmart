@@ -61,6 +61,28 @@ function mitkin_checkout_use_own_product_table( $replace ) {
 }
 add_filter( 'woodmart_replace_checkout_template_condition', 'mitkin_checkout_use_own_product_table', PHP_INT_MAX );
 
+/** Recognize an actual selected CDEK pickup rate; other carriers keep their address rules. */
+function mitkin_checkout_is_cdek_pickup() {
+	if ( ! WC()->session || ! WC()->shipping() ) {
+		return false;
+	}
+	$chosen = WC()->session->get( 'chosen_shipping_methods', array() );
+	if ( isset( $_POST['shipping_method'] ) && is_array( $_POST['shipping_method'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- read only; WooCommerce validates the request.
+		$chosen = wc_clean( wp_unslash( $_POST['shipping_method'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	}
+	$packages = WC()->shipping()->get_packages();
+	if ( ! $packages ) {
+		return false;
+	}
+	foreach ( $packages as $index => $package ) {
+		$rate = $package['rates'][ $chosen[ $index ] ?? '' ] ?? null;
+		if ( ! $rate || 'official_cdek' !== $rate->get_method_id() || ! preg_match( '/пункт|пвз|pick.?up/iu', $rate->get_label() ) ) {
+			return false;
+		}
+	}
+	return true;
+}
+
 /** A Russia-only, compact address; native region/city/postcode IDs remain available to carriers. */
 function mitkin_checkout_fields( $fields ) {
 	if ( ! mitkin_is_classic_checkout() ) {
@@ -72,7 +94,7 @@ function mitkin_checkout_fields( $fields ) {
 			'country'   => array( 'default' => 'RU', 'class' => array( 'mitkin-country-field', 'address-field', 'update_totals_on_change' ) ),
 			'state'     => array( 'label' => __( 'Область / край', 'woodmart-child' ), 'placeholder' => __( 'Например, Московская область', 'woodmart-child' ), 'priority' => 50, 'class' => array( 'form-row-first', 'address-field', 'update_totals_on_change' ) ),
 			'city'      => array( 'required' => true, 'label' => __( 'Город', 'woodmart-child' ), 'placeholder' => __( 'Укажите город', 'woodmart-child' ), 'priority' => 60, 'class' => array( 'form-row-last', 'address-field', 'update_totals_on_change' ) ),
-			'address_1' => array( 'label' => __( 'Улица и дом', 'woodmart-child' ), 'placeholder' => __( 'Улица, дом', 'woodmart-child' ), 'priority' => 70, 'class' => array( 'form-row-wide', 'address-field', 'mitkin-address-street' ) ),
+			'address_1' => array( 'required' => ! mitkin_checkout_is_cdek_pickup(), 'label' => __( 'Улица и дом', 'woodmart-child' ), 'placeholder' => __( 'Улица, дом', 'woodmart-child' ), 'priority' => 70, 'class' => array( 'form-row-wide', 'address-field', 'mitkin-address-street' ) ),
 			'postcode'  => array( 'label' => __( 'Индекс', 'woodmart-child' ), 'placeholder' => '101000', 'priority' => 80, 'class' => array( 'form-row-wide', 'address-field', 'update_totals_on_change', 'mitkin-address-postcode' ) ),
 		);
 		foreach ( $definitions as $suffix => $definition ) {
@@ -104,17 +126,31 @@ function mitkin_checkout_fields( $fields ) {
 	if ( isset( $fields['billing']['billing_phone'] ) ) {
 		$fields['billing']['billing_phone']['custom_attributes'] = array_merge( $fields['billing']['billing_phone']['custom_attributes'] ?? array(), array( 'inputmode' => 'tel', 'maxlength' => '18' ) );
 	}
+	$fields['billing']['billing_full_name'] = array(
+		'type' => 'text', 'label' => __( 'Имя и фамилия', 'woodmart-child' ),
+		'placeholder' => __( 'Иван Иванов', 'woodmart-child' ), 'required' => true,
+		'class' => array( 'form-row-wide' ), 'priority' => 10,
+		'autocomplete' => 'name',
+	);
+	foreach ( array( 'first_name', 'last_name' ) as $suffix ) {
+		$fields['billing'][ 'billing_' . $suffix ]['type'] = 'hidden';
+		$fields['billing'][ 'billing_' . $suffix ]['required'] = false;
+	}
+	foreach ( array( 'phone', 'email' ) as $suffix ) {
+		$fields['billing'][ 'billing_' . $suffix ]['required'] = true;
+	}
 	return $fields;
 }
-add_filter( 'woocommerce_checkout_fields', 'mitkin_checkout_fields', 1000 );
+add_filter( 'woocommerce_checkout_fields', 'mitkin_checkout_fields', PHP_INT_MAX );
 
 /** WooCommerce's country script also sorts fields; keep its RU layout in sync with PHP. */
 function mitkin_checkout_country_locale( $locale ) {
 	if ( mitkin_is_classic_checkout() ) {
 		$compact = array(
+			'address_2' => array( 'hidden' => true, 'required' => false ),
 			'state'     => array( 'hidden' => true, 'required' => false, 'priority' => 50 ),
 			'city'      => array( 'required' => true, 'label' => __( 'Город', 'woodmart-child' ), 'priority' => 60 ),
-			'address_1' => array( 'label' => __( 'Улица и дом', 'woodmart-child' ), 'placeholder' => __( 'Улица, дом', 'woodmart-child' ), 'priority' => 70 ),
+			'address_1' => array( 'required' => ! mitkin_checkout_is_cdek_pickup(), 'label' => __( 'Улица и дом', 'woodmart-child' ), 'placeholder' => __( 'Улица, дом', 'woodmart-child' ), 'priority' => 70 ),
 			'postcode'  => array( 'hidden' => true, 'required' => false, 'priority' => 80 ),
 		);
 		foreach ( $compact as $key => $settings ) {
@@ -129,6 +165,9 @@ add_filter( 'woocommerce_get_country_locale', 'mitkin_checkout_country_locale', 
 function mitkin_checkout_value( $value, $input ) {
 	if ( ! mitkin_is_classic_checkout() ) {
 		return $value;
+	}
+	if ( 'billing_full_name' === $input && null === $value && WC()->customer ) {
+		return trim( WC()->customer->get_billing_first_name() . ' ' . WC()->customer->get_billing_last_name() );
 	}
 	if ( in_array( $input, array( 'billing_country', 'shipping_country' ), true ) ) {
 		return 'RU';
@@ -148,6 +187,14 @@ add_filter( 'woocommerce_checkout_get_value', 'mitkin_checkout_value', 20, 2 );
 /** The same country and address representation must also be used during server validation. */
 function mitkin_checkout_posted_data( $data ) {
 	if ( mitkin_is_classic_checkout() ) {
+		$full_name = trim( preg_replace( '/\s+/u', ' ', (string) ( $data['billing_full_name'] ?? '' ) ) );
+		$names = preg_split( '/\s+/u', $full_name, 2 );
+		$data['billing_first_name'] = $names[0] ?? '';
+		$data['billing_last_name'] = $names[1] ?? '';
+		if ( empty( $data['ship_to_different_address'] ) ) {
+			$data['shipping_first_name'] = $data['billing_first_name'];
+			$data['shipping_last_name'] = $data['billing_last_name'];
+		}
 		$data['billing_country']    = 'RU';
 		$data['shipping_country']   = 'RU';
 		if ( ! empty( $data['billing_phone'] ) ) {

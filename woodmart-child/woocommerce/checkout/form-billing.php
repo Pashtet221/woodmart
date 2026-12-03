@@ -29,7 +29,7 @@ $fields = $checkout->get_checkout_fields( 'billing' );
 			</div>
 		<?php endif; ?>
 		<?php mitkin_checkout_shipping_methods(); ?>
-		<div class="woocommerce-billing-fields__field-wrapper mitkin-address-fields">
+		<div class="woocommerce-billing-fields__field-wrapper mitkin-address-fields<?php echo mitkin_checkout_is_cdek_pickup() ? ' mitkin-pickup-address' : ''; ?>">
 			<?php foreach ( $fields as $key => $field ) : ?>
 				<?php if ( 'billing_city' !== $key && mitkin_checkout_is_address_field( $key, $field ) ) : ?>
 					<?php woocommerce_form_field( $key, $field, $checkout->get_value( $key ) ); ?>

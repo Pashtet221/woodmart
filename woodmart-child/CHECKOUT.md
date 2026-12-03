@@ -96,3 +96,8 @@ WooCommerce продолжает обновлять `.woocommerce-checkout-revie
 The single “Имя и фамилия” input maps to the native billing/shipping first and last names on submission. Phone and email are required on the server. Address line 2 is removed. For an actual selected CDEK pickup rate, the street input is hidden and optional; switching to courier restores it and its required validation. Identification is limited to the official CDEK method and its pickup label/widget, so unrelated carriers are unaffected.
 
 Run `node woodmart-child/tests/checkout/recipient.cjs` against the disposable localhost fixture to check required contact fields and pickup/courier transitions. No real carrier API is invoked.
+
+
+### Look groups in the order review
+
+Items labelled “Готовый образ” by the bundle plugin are grouped under their look title. Other item metadata and native removal links remain intact. Display-only original costs use fresh catalogue prices (including product sales); bundle savings compare them with actual pre-coupon cart line subtotals, respecting cart tax display. The cart calculation is unchanged. The summary adds those savings back to the displayed merchandise cost and lists them once as “Скидка за готовый образ”. There is no hardcoded discount rate. The guarded local `look-groups.cjs` integration test checks mixed items, two groups, partial removal and native AJAX totals.

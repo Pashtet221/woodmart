@@ -1106,16 +1106,3 @@ body.woocommerce-checkout .main-page-wrapper {
   .mitkin-checkout-body .mitkin-checkout-summary {grid-column:1;grid-row:3;}
 }
 .mitkin-checkout-body .mitkin-checkout-payment-panel {margin-bottom:0;}
-
-/* Bundle groups retain the existing checkout item layout and native remove links. */
-.mitkin-checkout .mitkin-review-table .mitkin-look-heading td{padding:20px 0 10px;border-top:1px solid var(--mk-border);}
-.mitkin-look-heading strong{display:block;font:600 19px/1.3 "Times New Roman",serif;}
-.mitkin-look-benefit{display:block;margin-top:5px;color:#484f32;font-size:15px;}
-.mitkin-checkout .mitkin-review-table .mitkin-look-item td{border-bottom:0;}
-.mitkin-checkout .mitkin-review-table .mitkin-look-subtotal td{padding:10px 0 18px;font-size:15px;}
-.mitkin-checkout .mitkin-review-table .mitkin-look-heading td{text-align:left!important;}
-.mitkin-checkout .mitkin-review-table tr.mitkin-look-item{border-bottom:0!important;}
-.mitkin-look-cost{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;}
-.mitkin-look-cost>span:last-child{margin-left:auto;text-align:right;}
-.mitkin-look-subtotal del{color:#7d7e73;margin-right:6px;font-size:13px;}
-.mitkin-checkout .mitkin-review-table .mitkin-look-discount td{color:#484f32;}

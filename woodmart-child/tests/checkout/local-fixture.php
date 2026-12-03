@@ -62,33 +62,3 @@ add_filter('woocommerce_package_rates', function($rates){
  return array('official_cdek:1:136'=>new WC_Shipping_Rate('official_cdek:1:136','В пункт выдачи СДЭК',238,array(),'official_cdek',1),'official_cdek:1:137'=>new WC_Shipping_Rate('official_cdek:1:137','Курьером СДЭК до двери',543,array(),'official_cdek',1));
 },100);
 add_action('woocommerce_after_shipping_rate',function($rate){if($rate->get_id()==='official_cdek:1:136') echo '<div class="open-pvz-btn"><a href="#">Выбрать ПВЗ</a></div>';});
-
-// Bundle presentation fixture: actual cart price adjustments, no production plugin dependency.
-add_action( 'wp_loaded', function () {
-	if ( ! isset( $_GET['mitkin_bundle_fixture'] ) ) { return; }
-	wc_load_cart();
-	WC()->cart->empty_cart();
-	$ids = get_option( 'mitkin_test_products' );
-	WC()->cart->add_to_cart( $ids[0] );
-	WC()->cart->add_to_cart( $ids[0], 1, 0, array(), array( 'mitkin_test_look' => 'Деловая встреча' ) );
-	WC()->cart->add_to_cart( $ids[1], 1, 0, array(), array( 'mitkin_test_look' => 'Деловая встреча' ) );
-	WC()->cart->add_to_cart( $ids[2], 1, 0, array(), array( 'mitkin_test_look' => 'Выходной' ) );
-	WC()->cart->calculate_totals();
-	wp_safe_redirect( wc_get_checkout_url() ); exit;
-}, 40 );
-add_action( 'woocommerce_before_calculate_totals', function ( $cart ) {
-	$counts = array();
-	foreach ( $cart->get_cart() as $item ) {
-		if ( isset( $item['mitkin_test_look'] ) ) { $counts[ $item['mitkin_test_look'] ] = ( $counts[ $item['mitkin_test_look'] ] ?? 0 ) + 1; }
-	}
-	foreach ( $cart->get_cart() as $item ) {
-		if ( empty( $item['mitkin_test_look'] ) ) { continue; }
-		$price = (float) wc_get_product( $item['product_id'] )->get_price();
-		$complete = $counts[ $item['mitkin_test_look'] ] >= ( 'Деловая встреча' === $item['mitkin_test_look'] ? 2 : 1 );
-		$item['data']->set_price( $complete ? $price * 0.93 : $price );
-	}
-}, 20 );
-add_filter( 'woocommerce_get_item_data', function ( $data, $item ) {
-	if ( ! empty( $item['mitkin_test_look'] ) ) { $data[] = array( 'key' => 'Готовый образ', 'value' => $item['mitkin_test_look'] ); }
-	return $data;
-}, 20, 2 );

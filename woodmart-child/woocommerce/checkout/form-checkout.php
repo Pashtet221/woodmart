@@ -23,6 +23,7 @@ if ( ! $checkout->is_registration_enabled() && $checkout->is_registration_requir
 		<h1><?php esc_html_e( 'Оформление заказа', 'woodmart-child' ); ?></h1>
 		<p class="mitkin-checkout-secure"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/></svg> <?php esc_html_e( 'Безопасное оформление', 'woodmart-child' ); ?></p>
 	</div>
+	<div class="mitkin-checkout-body">
 	<form name="checkout" method="post" class="checkout woocommerce-checkout mitkin-checkout-form" action="<?php echo esc_url( apply_filters( 'woocommerce_get_checkout_url', wc_get_checkout_url() ) ); ?>" enctype="multipart/form-data" aria-label="<?php esc_attr_e( 'Checkout', 'woocommerce' ); ?>">
 		<div class="mitkin-checkout-layout">
 			<div class="mitkin-checkout-main">
@@ -54,6 +55,7 @@ if ( ! $checkout->is_registration_enabled() && $checkout->is_registration_requir
 	<?php // Keep the coupon form outside form.checkout: nested forms break native submission. ?>
 	<div class="mitkin-checkout-coupon">
 		<?php woocommerce_checkout_coupon_form(); ?>
+	</div>
 	</div>
 <?php do_action( 'woocommerce_after_checkout_form', $checkout ); ?>
 </div>

@@ -222,6 +222,7 @@ function mitkin_checkout_assets() {
 	$uri       = get_stylesheet_directory_uri();
 	wp_enqueue_style( 'mitkin-checkout', $uri . '/assets/css/checkout.css', array( 'child-style' ), filemtime( $directory . '/assets/css/checkout.css' ) );
 	wp_enqueue_script( 'mitkin-checkout', $uri . '/assets/js/checkout.js', array( 'jquery', 'wc-checkout' ), filemtime( $directory . '/assets/js/checkout.js' ), true );
+	wp_localize_script( 'mitkin-checkout', 'mitkinCheckout', array( 'emptyCartUrl' => wc_get_page_permalink( 'shop' ) ) );
 }
 add_action( 'wp_enqueue_scripts', 'mitkin_checkout_assets', 10020 );
 
@@ -334,3 +335,62 @@ function mitkin_checkout_preview_city_notice() {
 		echo '<p class="mitkin-shipping-preview">' . esc_html__( 'Предварительный расчёт доставки для Москвы. Укажите свой город, чтобы уточнить стоимость.', 'woodmart-child' ) . '</p>';
 	}
 }
+
+/** Remove during the existing, nonce-protected review update, before its one totals calculation. */
+function mitkin_checkout_remove_during_review( $posted ) {
+	parse_str( $posted, $fields );
+	if ( empty( $fields['mitkin_remove_item'] ) || ! is_string( $fields['mitkin_remove_item'] ) ) {
+		return;
+	}
+	$key = wc_clean( $fields['mitkin_remove_item'] );
+	$GLOBALS['mitkin_checkout_removal'] = array( 'key' => $key, 'success' => false );
+	if ( ! isset( $fields['mitkin_remove_nonce'] ) || ! is_string( $fields['mitkin_remove_nonce'] ) || ! wp_verify_nonce( $fields['mitkin_remove_nonce'], 'woocommerce-cart' ) ) {
+		wc_add_notice( __( 'Обновите страницу и повторите удаление товара.', 'woodmart-child' ), 'error' );
+		return;
+	}
+	$callback = array( WC()->cart, 'calculate_totals' );
+	$priority = has_action( 'woocommerce_cart_item_removed', $callback );
+	if ( false !== $priority ) {
+		remove_action( 'woocommerce_cart_item_removed', $callback, $priority );
+	}
+	try {
+		// Repeated delivery-plugin updates may resend the same key: removal is idempotent.
+		if ( WC()->cart->get_cart_item( $key ) ) {
+			WC()->cart->remove_cart_item( $key );
+			do_action( 'internal_woocommerce_cart_item_removed_from_user_request', $key, WC()->cart );
+		}
+		$GLOBALS['mitkin_checkout_removal']['success'] = ! WC()->cart->get_cart_item( $key );
+	} finally {
+		if ( false !== $priority ) {
+			add_action( 'woocommerce_cart_item_removed', $callback, $priority, 0 );
+		}
+	}
+}
+add_action( 'woocommerce_checkout_update_order_review', 'mitkin_checkout_remove_during_review', 5 );
+
+/** Refresh header/mini-cart in the same response, without a second fragment request. */
+function mitkin_checkout_removal_fragments( $fragments ) {
+	if ( empty( $GLOBALS['mitkin_checkout_removal'] ) ) {
+		return $fragments;
+	}
+	$result = $GLOBALS['mitkin_checkout_removal'];
+	$fragments['.mitkin-checkout-cart-state'] = '<div class="mitkin-checkout-cart-state" hidden data-key="' . esc_attr( $result['key'] ) . '" data-success="' . ( $result['success'] ? '1' : '0' ) . '" data-empty="' . ( WC()->cart->is_empty() ? '1' : '0' ) . '"></div>';
+	ob_start();
+	woocommerce_mini_cart();
+	$fragments = array_merge( $fragments, apply_filters( 'woocommerce_add_to_cart_fragments', array( 'div.widget_shopping_cart_content' => '<div class="widget_shopping_cart_content">' . ob_get_clean() . '</div>' ) ) );
+	return $fragments;
+}
+add_filter( 'woocommerce_update_order_review_fragments', 'mitkin_checkout_removal_fragments', 30 );
+
+/** A retried last-item removal must return its acknowledgement, not an expired-session form. */
+function mitkin_checkout_allow_empty_removal_review( $expired ) {
+	if ( empty( $_POST['post_data'] ) || ! is_string( $_POST['post_data'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- outer WooCommerce review nonce is already verified.
+		return $expired;
+	}
+	parse_str( wp_unslash( $_POST['post_data'] ), $fields ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	if ( ! empty( $fields['mitkin_remove_item'] ) && is_string( $fields['mitkin_remove_item'] ) && isset( $fields['mitkin_remove_nonce'] ) && is_string( $fields['mitkin_remove_nonce'] ) && wp_verify_nonce( $fields['mitkin_remove_nonce'], 'woocommerce-cart' ) ) {
+		return false;
+	}
+	return $expired;
+}
+add_filter( 'woocommerce_checkout_update_order_review_expired', 'mitkin_checkout_allow_empty_removal_review' );

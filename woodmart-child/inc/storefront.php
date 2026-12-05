@@ -15,6 +15,7 @@ function mitkin_storefront_assets() {
 	$root = get_stylesheet_directory();
 	wp_enqueue_style( 'mitkin-storefront', get_stylesheet_directory_uri() . '/assets/css/storefront.css', array( 'child-style' ), filemtime( $root . '/assets/css/storefront.css' ) );
 	wp_enqueue_script( 'mitkin-storefront', get_stylesheet_directory_uri() . '/assets/js/storefront.js', array( 'jquery', 'wc-add-to-cart' ), filemtime( $root . '/assets/js/storefront.js' ), true );
+	wp_localize_script( 'mitkin-storefront', 'mitkinStorefront', array( 'addToCartUrl' => WC_AJAX::get_endpoint( 'mitkin_add_to_cart' ) ) );
 }
 add_action( 'wp_enqueue_scripts', 'mitkin_storefront_assets', 10030 );
 
@@ -78,3 +79,13 @@ function mitkin_mini_cart_end_labels() {
 }
 add_action( 'woocommerce_before_mini_cart', 'mitkin_mini_cart_start_labels', 0 );
 add_action( 'woocommerce_after_mini_cart', 'mitkin_mini_cart_end_labels', PHP_INT_MAX );
+
+/** WC-AJAX skips the wp-admin bootstrap while retaining WoodMart's native cart response. */
+function mitkin_storefront_add_to_cart_response() {
+	if ( function_exists( 'woodmart_ajax_add_to_cart' ) ) {
+		woodmart_ajax_add_to_cart();
+	} else {
+		WC_AJAX::get_refreshed_fragments();
+	}
+}
+add_action( 'wc_ajax_mitkin_add_to_cart', 'mitkin_storefront_add_to_cart_response' );

@@ -2,6 +2,15 @@
 (function ($) {
     'use strict';
     var pending = 0;
+    var cardRequest = null;
+    $.ajaxPrefilter(function (options) {
+        if (cardRequest && options.data === cardRequest &&
+            /(?:^|&)action=woodmart_ajax_add_to_cart(?:&|$)/.test(options.data) &&
+            window.mitkinStorefront) {
+            options.url = mitkinStorefront.addToCartUrl;
+            cardRequest = null;
+        }
+    });
 
     function showStatus(message) {
         var $cart = $('.cart-widget-side');
@@ -25,13 +34,17 @@
     }
 
     $(function () {
-        $(document.body).on('adding_to_cart.mitkin', function () {
+        $(document.body).on('adding_to_cart.mitkin', function (event, button, data) {
+            cardRequest = button && $(button).closest('.mk-state-card').length ? data : null;
             pending += 1;
             openCart();
             showStatus('Добавляем товар…');
         }).on('added_to_cart.mitkin', function () {
             pending = Math.max(0, pending - 1);
             showStatus(pending ? 'Добавляем товар…' : 'Товар добавлен');
+        }).on('not_added_to_cart.mitkin', function () {
+            pending = Math.max(0, pending - 1);
+            showStatus('Не удалось добавить товар. Проверьте выбранные параметры.');
         });
         $(document).on('click.mitkin', '.cart-widget-side .checkout', function (event) {
             if (pending) event.preventDefault();

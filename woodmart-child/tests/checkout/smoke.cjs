@@ -158,11 +158,21 @@ assert(['127.0.0.1', 'localhost', '[::1]'].includes(new URL(base).hostname), 'Re
     await page.goto(base + '/?mitkin_test_cart=physical', { waitUntil: 'load' });
     await update(() => page.evaluate(() => jQuery(document.body).trigger('update_checkout')));
     const initialTotal = await page.locator('.order-total td').innerText();
+    let lastRemovalBody;
+    page.on('request', request => {
+        if (request.url().includes('wc-ajax=update_order_review') && request.postData()?.includes('mitkin_remove_item')) lastRemovalBody = request.postData();
+    });
     for (const remaining of [2, 1, 0]) {
         const link = page.locator('.mitkin-review-remove').first();
         assert.match(await link.getAttribute('href'), /_wpnonce=/, 'Remove link lacks the native cart nonce.');
         assert(await link.getAttribute('aria-label'), 'Remove control has no accessible name.');
-        await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), link.click()]);
+        const origin = await page.evaluate(() => performance.timeOrigin);
+        if (remaining) {
+            await update(() => link.click());
+            assert.equal(await page.evaluate(() => performance.timeOrigin), origin, 'Removing an item reloaded checkout.');
+        } else {
+            await Promise.all([page.waitForNavigation({waitUntil:'load'}), link.click()]);
+        }
         if (remaining) {
             await page.locator('.mitkin-review-remove').first().waitFor();
             assert.equal(await page.locator('.mitkin-review-remove').count(), remaining);
@@ -172,6 +182,11 @@ assert(['127.0.0.1', 'localhost', '[::1]'].includes(new URL(base).hostname), 'Re
             assert.equal(await page.locator('form.checkout').count(), 0, 'Empty cart still allows checkout.');
         }
     }
+    const replay = await page.evaluate(async body => (await fetch('/?wc-ajax=update_order_review', {
+        method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body
+    })).json(), lastRemovalBody);
+    assert(replay.fragments['.mitkin-checkout-cart-state'].includes('data-success="1"'), 'Last-item retry was not acknowledged.');
+    assert(replay.fragments['.mitkin-checkout-cart-state'].includes('data-empty="1"'));
     console.log('PASS: aligned radios on desktop/mobile, native product removal, recalculated totals, coupon retention and empty-cart redirect.');
     assert.deepEqual(errors, [], 'Browser JavaScript errors.');
     await browser.close();

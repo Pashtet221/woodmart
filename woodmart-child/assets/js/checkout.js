@@ -2,6 +2,18 @@
 (function ($) {
     'use strict';
 
+    var removing = null;
+    function finishRemoval() {
+        $('.mitkin-remove-request').remove();
+        $('.mitkin-review-remove').removeAttr('aria-disabled');
+        $('#place_order').each(function () {
+            var disabled = $(this).data('mitkin-previous-disabled');
+            if (typeof disabled !== 'undefined') $(this).prop('disabled', disabled).removeData('mitkin-previous-disabled');
+        });
+        $('.mitkin-remove-pending').removeClass('mitkin-remove-pending').removeAttr('aria-busy');
+        removing = null;
+    }
+
     function formatRussianPhone(value) {
         var digits = value.replace(/\D/g, '');
         if (!digits) return '';
@@ -53,6 +65,41 @@
     }
 
     $(function () {
+        $(document).on('click', '.mitkin-review-remove', function (event) {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.which > 1 ||
+                !window.wc_checkout_params || !window.URL) return;
+            var $form = $(this).closest('form.checkout');
+            if (!$form.length) return;
+            var url = new URL(this.href, window.location.href);
+            var key = url.searchParams.get('remove_item'), nonce = url.searchParams.get('_wpnonce');
+            if (!key || !nonce) return;
+            event.preventDefault();
+            if (removing) return;
+            removing = key;
+            $('<input>', {type:'hidden', name:'mitkin_remove_item', value:key, 'class':'mitkin-remove-request'}).appendTo($form);
+            $('<input>', {type:'hidden', name:'mitkin_remove_nonce', value:nonce, 'class':'mitkin-remove-request'}).appendTo($form);
+            $(this).closest('.cart_item').addClass('mitkin-remove-pending').attr('aria-busy','true');
+            $form.find('.mitkin-review-remove').attr('aria-disabled','true');
+            $form.find('#place_order').each(function () { $(this).data('mitkin-previous-disabled', this.disabled).prop('disabled', true); });
+            $(document.body).trigger('update_checkout');
+        });
+        $('form.checkout').on('checkout_place_order.mitkinRemove', function () { return !removing; });
+        $(document.body).on('updated_checkout.mitkinRemove', function () {
+            if (!removing) return;
+            var state = document.querySelector('.mitkin-checkout-cart-state');
+            if (!state || state.dataset.key !== removing) return;
+            var empty = state.dataset.success === '1' && state.dataset.empty === '1';
+            finishRemoval();
+            if (empty && window.mitkinCheckout) window.location.assign(mitkinCheckout.emptyCartUrl);
+        });
+        $(document).ajaxError(function (event, xhr, settings) {
+            if (!removing || xhr.statusText === 'abort' || settings.url.indexOf('wc-ajax=update_order_review') < 0) return;
+            finishRemoval();
+            $('.woocommerce-checkout-payment,.woocommerce-checkout-review-order-table').unblock();
+            var $notices = $('.mitkin-checkout > .woocommerce-notices-wrapper').first();
+            if ($notices.length) $notices.empty().append($('<ul>', {'class':'woocommerce-error', role:'alert'}).append($('<li>').text('Не удалось удалить товар. Повторите попытку.')));
+            $(document.body).trigger('checkout_error');
+        });
         initializePhone();
         decorateMethods();
         $(document).on('input', '.mitkin-checkout-form #billing_phone', function () {

@@ -1106,3 +1106,7 @@ body.woocommerce-checkout .main-page-wrapper {
   .mitkin-checkout-body .mitkin-checkout-summary {grid-column:1;grid-row:3;}
 }
 .mitkin-checkout-body .mitkin-checkout-payment-panel {margin-bottom:0;}
+
+/* Immediate feedback while WooCommerce confirms the removal and recalculates totals. */
+.mitkin-checkout .mitkin-remove-pending {display:none!important;}
+.mitkin-checkout .mitkin-review-remove[aria-disabled="true"] {pointer-events:none;}

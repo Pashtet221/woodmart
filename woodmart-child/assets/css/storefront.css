@@ -104,3 +104,15 @@ body {
 .wd-dropdown-cart .woocommerce-mini-cart__buttons > .button:not(.checkout) {
   display: none !important;
 }
+
+.mitkin-form-legal-note {
+  font: 400 14px/1.5 "Times New Roman", Times, serif;
+  color: #62665a;
+  margin: 14px 0;
+}
+.mitkin-form-legal-note a {
+  color: #484f32;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}

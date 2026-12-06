@@ -3,6 +3,7 @@
     'use strict';
 
     var removing = null;
+    var restoring = false;
     var editing = null;
     var quantityTimer = null;
     var quantityControl = null;
@@ -128,36 +129,53 @@
     }
 
     $(function () {
-        $(document).on('click', '.mitkin-review-remove', function (event) {
-            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.which > 1 ||
-                !window.wc_checkout_params || !window.URL) return;
-            var $form = $(this).closest('form.checkout');
-            if (!$form.length) return;
-            var url = new URL(this.href, window.location.href);
-            var key = url.searchParams.get('remove_item'), nonce = url.searchParams.get('_wpnonce');
-            if (!key || !nonce) return;
+        $(document).on('click', '.mitkin-review-remove,.mitkin-cart-undo', function (event) {
             event.preventDefault();
-            if (removing || editing) return;
+            if (!window.wc_checkout_params || removing || editing) return;
+            var $form = $('form.checkout');
+            var key = this.dataset.cartKey, nonce = this.dataset.nonce;
+            if (!$form.length || !key || !nonce) return;
+            restoring = $(this).hasClass('mitkin-cart-undo');
             removing = key;
-            $('<input>', {type:'hidden', name:'mitkin_remove_item', value:key, 'class':'mitkin-remove-request'}).appendTo($form);
+            $('<input>', {type:'hidden', name:restoring ? 'mitkin_restore_item' : 'mitkin_remove_item', value:key, 'class':'mitkin-remove-request'}).appendTo($form);
             $('<input>', {type:'hidden', name:'mitkin_remove_nonce', value:nonce, 'class':'mitkin-remove-request'}).appendTo($form);
-            $(this).closest('.cart_item').addClass('mitkin-remove-pending').attr('aria-busy','true');
+            if (!restoring) {
+                $(this).closest('.cart_item').addClass('mitkin-remove-pending').attr('aria-busy','true');
+                $('.mitkin-cart-feedback').empty().prop('hidden', false)
+                    .append($('<span>').text('Товар удалён. '))
+                    .append($('<button>', {type:'button', 'class':'mitkin-cart-undo', text:'Вернуть?', disabled:true}).attr({'data-cart-key':key,'data-nonce':nonce}));
+            } else $('.mitkin-cart-undo').prop('disabled', true);
             $form.find('.mitkin-review-remove').attr('aria-disabled','true');
             $form.find('#place_order').each(function () { $(this).data('mitkin-previous-disabled', this.disabled).prop('disabled', true); });
             $(document.body).trigger('update_checkout');
         });
-        $('form.checkout').on('checkout_place_order.mitkinRemove', function () { return !removing && !editing; });
+        $('form.checkout').on('checkout_place_order.mitkinRemove', function () { return !removing && !editing && $('.mitkin-review-table .cart_item').length > 0; });
         $(document.body).on('updated_checkout.mitkinRemove', function () {
             if (!removing) return;
             var state = document.querySelector('.mitkin-checkout-cart-state');
             if (!state || state.dataset.key !== removing) return;
-            var empty = state.dataset.success === '1' && state.dataset.empty === '1';
+            var success = state.dataset.success === '1';
             finishRemoval();
-            if (empty && window.mitkinCheckout) window.location.assign(mitkinCheckout.emptyCartUrl);
+            if (success && restoring) $('.mitkin-cart-feedback').empty().prop('hidden', true);
+            else if (success) $('.mitkin-cart-undo').prop('disabled', false);
+            else if (!restoring) $('.mitkin-cart-feedback').empty().prop('hidden', true);
+            else $('.mitkin-cart-undo').prop('disabled', false);
+            if (success && restoring) $('#place_order').each(function () {
+                var previous = $(this).data('mitkin-empty-disabled');
+                if (typeof previous !== 'undefined') $(this).prop('disabled', previous).removeData('mitkin-empty-disabled');
+            });
+        });
+        $(document.body).on('updated_checkout.mitkinEmpty', function () {
+            if (!$('.mitkin-review-table .cart_item').length) $('#place_order').each(function () {
+                if (typeof $(this).data('mitkin-empty-disabled') === 'undefined') $(this).data('mitkin-empty-disabled', this.disabled);
+                this.disabled = true;
+            });
         });
         $(document).ajaxError(function (event, xhr, settings) {
             if (!removing || xhr.statusText === 'abort' || settings.url.indexOf('wc-ajax=update_order_review') < 0) return;
             finishRemoval();
+            if (!restoring) $('.mitkin-cart-feedback').empty().prop('hidden', true);
+            else $('.mitkin-cart-undo').prop('disabled', false);
             $('.woocommerce-checkout-payment,.woocommerce-checkout-review-order-table').unblock();
             var $notices = $('.mitkin-checkout > .woocommerce-notices-wrapper').first();
             if ($notices.length) $notices.empty().append($('<ul>', {'class':'woocommerce-error', role:'alert'}).append($('<li>').text('Не удалось удалить товар. Повторите попытку.')));

@@ -164,22 +164,20 @@ assert(['127.0.0.1', 'localhost', '[::1]'].includes(new URL(base).hostname), 'Re
     });
     for (const remaining of [2, 1, 0]) {
         const link = page.locator('.mitkin-review-remove').first();
-        assert.match(await link.getAttribute('href'), /_wpnonce=/, 'Remove link lacks the native cart nonce.');
+        assert(await link.getAttribute('data-nonce'), 'Remove button lacks the native cart nonce.');
+        assert.equal(await link.getAttribute('type'), 'button');
         assert(await link.getAttribute('aria-label'), 'Remove control has no accessible name.');
         const origin = await page.evaluate(() => performance.timeOrigin);
-        if (remaining) {
-            await update(() => link.click());
-            assert.equal(await page.evaluate(() => performance.timeOrigin), origin, 'Removing an item reloaded checkout.');
-        } else {
-            await Promise.all([page.waitForNavigation({waitUntil:'load'}), link.click()]);
-        }
+        await update(() => link.click());
+        assert.equal(await page.evaluate(() => performance.timeOrigin), origin, 'Removing an item reloaded checkout.');
         if (remaining) {
             await page.locator('.mitkin-review-remove').first().waitFor();
             assert.equal(await page.locator('.mitkin-review-remove').count(), remaining);
             assert.notEqual(await page.locator('.order-total td').innerText(), initialTotal);
             assert.equal(await page.locator('.cart-discount').count(), 1, 'Removal discarded the coupon.');
         } else {
-            assert.equal(await page.locator('form.checkout').count(), 0, 'Empty cart still allows checkout.');
+            assert.equal(await page.locator('#place_order').isDisabled(), true, 'Empty cart still allows checkout.');
+            assert.equal(await page.locator('.mitkin-cart-undo').isEnabled(), true);
         }
     }
     const replay = await page.evaluate(async body => (await fetch('/?wc-ajax=update_order_review', {
@@ -187,7 +185,11 @@ assert(['127.0.0.1', 'localhost', '[::1]'].includes(new URL(base).hostname), 'Re
     })).json(), lastRemovalBody);
     assert(replay.fragments['.mitkin-checkout-cart-state'].includes('data-success="1"'), 'Last-item retry was not acknowledged.');
     assert(replay.fragments['.mitkin-checkout-cart-state'].includes('data-empty="1"'));
-    console.log('PASS: aligned radios on desktop/mobile, native product removal, recalculated totals, coupon retention and empty-cart redirect.');
+    await update(() => page.locator('.mitkin-cart-undo').click());
+    assert.equal(await page.locator('.mitkin-review-remove').count(), 1, 'Last item was not restored');
+    assert.equal(await page.locator('.mitkin-cart-feedback').isVisible(), false);
+    assert.equal(await page.locator('#place_order').isEnabled(), true);
+    console.log('PASS: aligned radios on desktop/mobile, native product removal, recalculated totals, coupon retention and last-item undo without navigation.');
     assert.deepEqual(errors, [], 'Browser JavaScript errors.');
     await browser.close();
 })().catch(error => { console.error(error); process.exit(1); });

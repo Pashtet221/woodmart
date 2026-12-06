@@ -1121,3 +1121,10 @@ body.woocommerce-checkout .main-page-wrapper {
 .mitkin-checkout .mitkin-item-size{width:76px;min-width:0;max-width:100%;height:30px;min-height:0;padding:3px 25px 3px 8px;border:1px solid var(--mk-border);border-radius:5px;background-color:var(--mk-bg);font:14px/1.3 "Times New Roman",serif;color:#292e24;}
 .mitkin-checkout .mitkin-edit-pending{opacity:.65;}
 .mitkin-checkout .mitkin-item-qty:focus-visible,.mitkin-checkout .mitkin-item-size:focus-visible,.mitkin-checkout .mitkin-qty-button:focus-visible{outline:2px solid var(--mk-olive);outline-offset:-2px;}
+
+/* Removal feedback stays in the order panel and uses the MITKIN palette. */
+.mitkin-checkout .mitkin-review-remove{padding:0;min-height:0;background:transparent;box-shadow:none;}
+.mitkin-checkout .mitkin-cart-feedback{margin:0 0 16px;padding:12px 14px;background:#eae5da;color:#414738;border:1px solid var(--mk-border);border-radius:5px;font:16px/1.5 "Times New Roman",serif;}
+.mitkin-checkout .mitkin-cart-feedback[hidden]{display:none;}
+.mitkin-checkout .mitkin-cart-undo{padding:0;min-height:0;border:0;background:transparent;color:var(--mk-olive);font:inherit;text-transform:none;text-decoration:underline;box-shadow:none;}
+.mitkin-checkout .mitkin-cart-undo:disabled{opacity:.5;cursor:wait;}

@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 			<tr class="<?php echo esc_attr( apply_filters( 'woocommerce_cart_item_class', 'cart_item', $cart_item, $cart_item_key ) ); ?>">
 				<td class="product-name">
 					<div class="mitkin-review-product">
-						<a class="mitkin-review-remove" href="<?php echo esc_url( add_query_arg( '_wp_http_referer', wc_get_checkout_url(), wc_get_cart_remove_url( $cart_item_key ) ) ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Удалить товар «%s» из заказа', 'woodmart-child' ), $product->get_name() ) ); ?>" title="<?php esc_attr_e( 'Удалить товар', 'woodmart-child' ); ?>"><span aria-hidden="true">&times;</span></a>
+						<button type="button" class="mitkin-review-remove" data-cart-key="<?php echo esc_attr( $cart_item_key ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'woocommerce-cart' ) ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Удалить товар «%s» из заказа', 'woodmart-child' ), $product->get_name() ) ); ?>" title="<?php esc_attr_e( 'Удалить товар', 'woodmart-child' ); ?>"><span aria-hidden="true">&times;</span></button>
 						<div class="mitkin-review-image"><?php echo apply_filters( 'woocommerce_cart_item_thumbnail', $product->get_image( 'woocommerce_thumbnail' ), $cart_item, $cart_item_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce image HTML/filter. ?></div>
 						<div class="mitkin-review-description">
 							<span class="mitkin-review-name"><?php echo wp_kses_post( apply_filters( 'woocommerce_cart_item_name', $product->get_name(), $cart_item, $cart_item_key ) ); ?></span>

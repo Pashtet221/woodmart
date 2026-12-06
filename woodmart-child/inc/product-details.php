@@ -10,7 +10,7 @@ function mitkin_product_detail_value( $product, $names ) {
 		$name = $attribute->get_name();
 		$label = wc_attribute_label( $name, $product );
 		foreach ( $names as $alias ) {
-			if ( 0 === strcasecmp( preg_replace( '/^pa_/', '', $name ), $alias ) || 0 === strcasecmp( $label, $alias ) ) {
+			if ( preg_match( '/^' . preg_quote( $alias, '/' ) . '$/iu', preg_replace( '/^pa_/', '', $name ) ) || preg_match( '/^' . preg_quote( $alias, '/' ) . '$/iu', $label ) ) {
 				$value = $product->get_attribute( $name );
 				break 2;
 			}
@@ -37,7 +37,7 @@ function mitkin_product_detail_value( $product, $names ) {
 	return preg_match( '/[a-z]/i', $value ) ? __( 'Информация уточняется', 'woodmart-child' ) : $value;
 }
 
-function mitkin_product_details_table() {
+function mitkin_product_details_table( $include_care = true ) {
 	global $product;
 	if ( ! $product instanceof WC_Product ) { return; }
 	$rows = array(
@@ -47,6 +47,7 @@ function mitkin_product_details_table() {
 		__( 'Сезон', 'woodmart-child' ) => mitkin_product_detail_value( $product, array( 'season', 'сезон' ) ),
 		__( 'Уход', 'woodmart-child' ) => mitkin_product_detail_value( $product, array( 'care', 'уход', 'уход за изделием' ) ),
 	);
+	if ( false === $include_care ) { unset( $rows[ __( 'Уход', 'woodmart-child' ) ] ); }
 	echo '<table class="mitkin-product-specifications"><tbody>';
 	foreach ( $rows as $label => $value ) {
 		echo '<tr><th scope="row">' . esc_html( $label ) . '</th><td>' . esc_html( $value ) . '</td></tr>';

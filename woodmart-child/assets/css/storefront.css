@@ -116,3 +116,12 @@ body {
   text-underline-offset: 3px;
   font-weight: 600;
 }
+
+/* Keep product-gallery arrows unobtrusive over the product photograph. */
+.mk-state-card .mk-gallery-arrow,
+.mk-state-card .mk-gallery-arrow:hover,
+.mk-state-card .mk-gallery-arrow:focus,
+.mk-state-card .mk-gallery-arrow:active {
+  background: transparent !important;
+  box-shadow: none !important;
+}

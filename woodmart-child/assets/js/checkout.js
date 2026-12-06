@@ -4,14 +4,20 @@
 
     var removing = null;
     var editing = null;
+    var quantityTimer = null;
+    var quantityControl = null;
     function lockEditControls(locked) {
         $('.mitkin-item-qty,.mitkin-item-size,.mitkin-qty-button,#place_order').each(function () {
             var $control = $(this);
-            if (locked) $control.data('mitkin-edit-disabled', this.disabled).prop('disabled', true);
+            if (locked) {
+                if (typeof $control.data('mitkin-edit-disabled') === 'undefined') $control.data('mitkin-edit-disabled', this.disabled);
+                $control.prop('disabled', true);
+            }
             else if (typeof $control.data('mitkin-edit-disabled') !== 'undefined') $control.prop('disabled', $control.data('mitkin-edit-disabled')).removeData('mitkin-edit-disabled');
         });
     }
     function finishEdit(failed, message) {
+        clearTimeout(quantityTimer); quantityTimer = null; quantityControl = null;
         if (failed) $('.mitkin-edit-pending .mitkin-item-qty,.mitkin-edit-pending .mitkin-item-size').each(function () { this.value = this.dataset.current; });
         $('.mitkin-edit-request').remove();
         $('.mitkin-edit-pending').removeClass('mitkin-edit-pending').removeAttr('aria-busy');
@@ -23,21 +29,41 @@
         }
     }
     function editItem(control, action, value) {
-        if (removing || editing || !window.mitkinCheckout || !window.wc_checkout_params) return;
+        if (removing || (editing && control !== quantityControl) || !window.mitkinCheckout || !window.wc_checkout_params) return;
         var $form = $(control).closest('form.checkout');
         var key = control.dataset.cartKey;
-        if (!$form.length || !key || String(value) === control.dataset.current) return;
-        if (action === 'quantity' && (!control.checkValidity() || Number(value) < 1)) {
-            control.reportValidity(); control.value = control.dataset.current; return;
+        if (!$form.length || !key) return;
+        if (String(value) === control.dataset.current) {
+            if (quantityControl === control) finishEdit(false);
+            return;
         }
+        if (action === 'quantity' && (!control.checkValidity() || Number(value) < 1)) {
+            control.reportValidity(); control.value = control.dataset.current;
+            if (quantityControl === control) finishEdit(false);
+            return;
+        }
+        clearTimeout(quantityTimer);
+        $('.mitkin-edit-request').remove();
         var request = {id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),key:key,action:action};
         request[action === 'quantity' ? 'quantity' : 'value'] = value;
         editing = request.id;
         $('<input>', {type:'hidden',name:'mitkin_cart_edit',value:JSON.stringify(request),'class':'mitkin-edit-request'}).appendTo($form);
         $('<input>', {type:'hidden',name:'mitkin_edit_nonce',value:mitkinCheckout.editNonce,'class':'mitkin-edit-request'}).appendTo($form);
-        $(control).closest('.cart_item').addClass('mitkin-edit-pending').attr('aria-busy','true');
+        $(control).closest('.cart_item').addClass('mitkin-edit-pending');
         lockEditControls(true);
-        $(document.body).trigger('update_checkout');
+        if (action === 'quantity') {
+            // Collect quick taps into one native totals/shipping request.
+            quantityControl = control;
+            $(control).add($(control).siblings('.mitkin-qty-button')).each(function () {
+                this.disabled = $(this).data('mitkin-edit-disabled');
+            });
+            $(control).siblings('[data-step="-1"]').prop('disabled', Number(value) <= Number(control.min || 1));
+            $(control).siblings('[data-step="1"]').prop('disabled', !!control.max && Number(value) >= Number(control.max));
+            quantityTimer = setTimeout(function () {
+                quantityTimer = null; quantityControl = null; lockEditControls(true);
+                $(document.body).trigger('update_checkout');
+            }, 650);
+        } else $(document.body).trigger('update_checkout');
     }
 
     function finishRemoval() {
@@ -140,11 +166,18 @@
 
         $(document).on('click', '.mitkin-qty-button', function () {
             var input = $(this).siblings('.mitkin-item-qty')[0];
-            if (!input || removing || editing) return;
+            if (!input || removing || (editing && input !== quantityControl)) return;
             input.value = Number(input.value) + Number(this.dataset.step);
             $(input).trigger('change');
         }).on('change', '.mitkin-item-qty', function () { editItem(this, 'quantity', this.value); })
           .on('change', '.mitkin-item-size', function () { editItem(this, 'size', this.value); });
+        // An address/payment refresh can submit the queued edit before its timer.
+        $(document).ajaxSend(function (event, xhr, settings) {
+            if (!editing || settings.url.indexOf('wc-ajax=update_order_review') < 0) return;
+            clearTimeout(quantityTimer); quantityTimer = null; quantityControl = null;
+            lockEditControls(true);
+            $('.mitkin-edit-pending').attr('aria-busy', 'true');
+        });
         $(document.body).on('updated_checkout.mitkinEdit', function () {
             if (!editing) return;
             var state = document.querySelector('.mitkin-checkout-edit-state');

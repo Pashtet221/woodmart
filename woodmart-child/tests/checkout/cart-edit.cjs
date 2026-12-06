@@ -7,11 +7,18 @@ assert(['127.0.0.1','localhost','[::1]'].includes(new URL(base).hostname));
  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
  const page=await browser.newPage({viewport:{width:1440,height:1080}});
  const state=()=>page.locator('#mitkin-edit-test-state').evaluate(e=>JSON.parse(e.textContent));
- async function update(action){ const pending=page.waitForResponse(r=>r.url().includes('wc-ajax=update_order_review')&&r.request().method()==='POST'); await action(); const r=await pending; const j=await r.json(); await page.waitForFunction(()=>!document.querySelector('.woocommerce-checkout .blockUI')); await page.waitForTimeout(80); return {j,body:r.request().postData()}; }
+ async function update(action){ const pending=page.waitForResponse(r=>r.url().includes('wc-ajax=update_order_review')&&r.request().method()==='POST'); await action(); const r=await pending; const j=await r.json(); if(j.fragments['#perf-count'])assert.match(j.fragments['#perf-count'],/data-count="1"/,'Duplicate totals calculation'); await page.waitForFunction(()=>!document.querySelector('.woocommerce-checkout .blockUI')); await page.waitForTimeout(80); return {j,body:r.request().postData()}; }
  async function load(mode='normal'){await page.goto(base+'/?mitkin_edit_cart='+mode);await page.locator('.mitkin-item-qty').first().waitFor();await update(()=>page.evaluate(()=>jQuery(document.body).trigger('update_checkout')));}
  async function forge(edit,nonce){return update(()=>page.evaluate(({edit,nonce})=>{const f=jQuery('form.checkout');f.find('.mitkin-edit-request').remove();jQuery('<input>',{type:'hidden',name:'mitkin_cart_edit',value:JSON.stringify(edit),class:'mitkin-edit-request'}).appendTo(f);jQuery('<input>',{type:'hidden',name:'mitkin_edit_nonce',value:nonce===undefined?mitkinCheckout.editNonce:nonce,class:'mitkin-edit-request'}).appendTo(f);jQuery(document.body).trigger('update_checkout');},{edit,nonce}));}
  const id=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
  await load(); let s=await state();let key=Object.keys(s).find(k=>s[k].addon&&s[k].variation.attribute_size==='54');
+ let requests=0; const count=r=>{if(r.url().includes('wc-ajax=update_order_review')&&r.method()==='POST')requests++;};page.on('request',count);
+ const plus=page.locator(`.mitkin-item-qty[data-cart-key="${key}"]`).locator('..').locator('[data-step="1"]');
+ await plus.click();await plus.click();await plus.click();assert.equal(await page.locator(`.mitkin-item-qty[data-cart-key="${key}"]`).inputValue(),'4');
+ await page.waitForTimeout(300);assert.equal(requests,0,'Updates must wait for the last tap');
+ await page.waitForFunction(()=>!document.querySelector('.mitkin-edit-request'));assert.equal(requests,1,'Rapid taps must use one request');assert.equal((await state())[key].qty,4);
+ const minus=page.locator(`.mitkin-item-qty[data-cart-key="${key}"]`).locator('..').locator('[data-step="-1"]');await minus.click();await plus.click();await page.waitForTimeout(800);assert.equal(requests,1,'Returning to original quantity must cancel the update');page.off('request',count);
+ await load();s=await state();key=Object.keys(s).find(k=>s[k].addon&&s[k].variation.attribute_size==='54');
  await update(()=>page.locator(`.mitkin-item-qty[data-cart-key="${key}"]`).fill('2').then(()=>page.locator(`.mitkin-item-qty[data-cart-key="${key}"]`).dispatchEvent('change')));
  assert.equal((await state())[key].qty,2);
  const changed=await update(()=>page.locator(`.mitkin-item-size[data-cart-key="${key}"]`).selectOption('56'));

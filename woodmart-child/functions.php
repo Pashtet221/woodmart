@@ -15,3 +15,5 @@ require_once get_stylesheet_directory() . '/inc/checkout-cart-edit.php';
 require_once get_stylesheet_directory() . '/inc/storefront.php';
 
 require_once get_stylesheet_directory() . '/inc/legal.php';
+
+require_once get_stylesheet_directory() . '/inc/product-details.php';

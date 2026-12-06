@@ -10,7 +10,7 @@ const fixture=JSON.parse(fs.readFileSync(process.env.PRODUCT_TEST_FIXTURE||'/tmp
  const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'/?post_type=product&p='+fixture.variable,{waitUntil:'networkidle'});
  assert.equal(await page.locator('.mitkin-single-product').count(),1);
- assert.equal(await page.locator('.mitkin-single-product .elementor').count(),0,'Elementor still controls product content');
+ assert.equal(await page.locator('.mitkin-product-grid .elementor').count(),0,'Elementor still controls product content');
  assert.deepEqual(await page.locator('.mitkin-product-details summary').allTextContents(),['Характеристики','Фирменные детали','Уход за изделием','Доставка и возврат']);
  assert.equal(await page.locator('.mitkin-product-details details').first().getAttribute('open'),'');
  assert(!/Size guide/.test(await page.locator('.mitkin-single-product').innerText()));
@@ -23,8 +23,8 @@ const fixture=JSON.parse(fs.readFileSync(process.env.PRODUCT_TEST_FIXTURE||'/tmp
  if(gallery){original=await photo.getAttribute('src');await page.locator('.mitkin-product-thumbnail').nth(1).click();assert.notEqual(await photo.getAttribute('src'),original);await page.locator('.mitkin-product-photo').click();assert.equal(await page.locator('.mitkin-product-lightbox').evaluate(e=>e.open),true);await page.keyboard.press('Escape');assert.equal(await page.locator('.mitkin-product-lightbox').evaluate(e=>e.open),false);}
  assert.equal(await page.locator('.mitkin-variant-options button[data-value="58"]').isDisabled(),true,'Out-of-stock size enabled');
  await page.locator('.mitkin-variant-options button[data-value="56"]').click();await page.locator('.mitkin-variant-options button[data-value="black"]').click();
- await page.waitForFunction(()=>Number(document.querySelector('input.variation_id').value)>0);
- assert.equal(Number(await page.locator('input.variation_id').inputValue()),fixture.variations['56-black']);
+ await page.waitForFunction(()=>Number(document.querySelector('.mitkin-product-purchase input.variation_id').value)>0);
+ assert.equal(Number(await page.locator('.mitkin-product-purchase input.variation_id').inputValue()),fixture.variations['56-black']);
  assert.equal(await page.locator('.mitkin-variant-options button[data-value="56"]').getAttribute('aria-pressed'),'true');
  await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mitkin-variant-options button[data-value="56"]')).backgroundColor==='rgb(72, 79, 50)');
  assert.match(await page.locator('.mitkin-product-purchase > .price').innerText(),/120/);
@@ -32,14 +32,14 @@ const fixture=JSON.parse(fs.readFileSync(process.env.PRODUCT_TEST_FIXTURE||'/tmp
  for(const width of [1440,390]){await page.setViewportSize({width,height:950});assert(await page.locator('.mitkin-product-grid').evaluate(e=>e.getBoundingClientRect().right<=innerWidth+1),'Page overflow');assert(await page.locator('.mitkin-product-looks').evaluateAll(es=>es.every(e=>Array.from(e.querySelectorAll('.ml-thumbs img')).every(img=>img.getBoundingClientRect().bottom<=e.getBoundingClientRect().bottom+1))),'Outfit images overflow strip');await page.screenshot({path:'/tmp/mitkin-single-verified-'+width+'.png',fullPage:true});}
  const checkoutUrl=await page.evaluate(()=>wc_add_to_cart_params.cart_url);
  assert(['127.0.0.1','localhost','[::1]'].includes(new URL(checkoutUrl).hostname));
- await page.locator('input.qty').fill('2');
+ await page.locator('.mitkin-product-purchase input.qty').fill('2');
  const response=page.waitForResponse(r=>r.request().method()==='POST'&&(r.url().includes('post_type=product')||r.url().includes('admin-ajax')||r.url().includes('wc-ajax')));
- await page.locator('.single_add_to_cart_button').click();assert((await response).ok());await page.waitForLoadState('networkidle');
+ await page.locator('.mitkin-product-purchase .single_add_to_cart_button').click();assert((await response).ok());await page.waitForLoadState('networkidle');
  await page.goto(checkoutUrl,{waitUntil:'networkidle'});
  const cart=await page.locator('#mitkin-edit-test-state').evaluate(e=>JSON.parse(e.textContent));
  const added=Object.values(cart).find(x=>x.variation_id===fixture.variations['56-black']);assert(added,'Wrong variation added');assert.equal(added.qty,2);assert.equal(added.variation.attribute_color,'black');
  // Simple/sold-individually products still use their native purchase rules.
- await page.goto(base+'/?post_type=product&p='+fixture.single,{waitUntil:'networkidle'});assert.equal(await page.locator('.mitkin-single-product').count(),1);assert.equal(await page.locator('form.cart').count(),1);assert.equal(await page.locator('input.qty[type=number]').count(),0);assert.equal(await page.locator('.mitkin-product-new').count(),0);
+ await page.goto(base+'/?post_type=product&p='+fixture.single,{waitUntil:'networkidle'});assert.equal(await page.locator('.mitkin-single-product').count(),1);assert.equal(await page.locator('.mitkin-product-purchase form.cart').count(),1);assert.equal(await page.locator('.mitkin-product-purchase input.qty[type=number]').count(),0);assert.equal(await page.locator('.mitkin-product-new').count(),0);
  assert.deepEqual(errors,[]);
  console.log('PASS: standalone PHP page; four Russian sections, size popup and category-based new badge; dynamic facts/SKU/care; size/colour buttons and stock; gallery, variation image, zoom and price; desktop/mobile; native cart variant/quantity; simple product.');await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

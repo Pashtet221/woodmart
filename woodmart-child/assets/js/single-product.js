@@ -28,7 +28,7 @@
                 });
             });
         }
-        $page.find('form.variations_form select').each(function () {
+        $page.find('.mitkin-product-purchase form.variations_form select').each(function () {
             var select = this;
             var label = $(select).closest('tr').find('label').first().text().replace(/[:：]/g,'').trim();
             var colour = /color|colour|цвет/i.test(select.name + ' ' + label);
@@ -42,11 +42,11 @@
             });
             $(select).before($row).addClass('mitkin-native-variation-select');
         });
-        $page.find('form.variations_form').on('woocommerce_update_variation_values found_variation reset_data change',refreshOptions);
+        $page.find('.mitkin-product-purchase form.variations_form').on('woocommerce_update_variation_values found_variation reset_data change',refreshOptions);
         refreshOptions();
         var sizeDialog = document.getElementById('mitkin-size-chart');
         if (sizeDialog) {
-            var $sizeSelect = $page.find('form.variations_form select').filter(function () {
+            var $sizeSelect = $page.find('.mitkin-product-purchase form.variations_form select').filter(function () {
                 return /size|размер/i.test(this.name+' '+$(this).closest('tr').find('label').text());
             }).first();
             var $link = $('<button>', {type:'button','class':'mitkin-size-chart-link',text:'Таблица размеров','aria-haspopup':'dialog','aria-controls':'mitkin-size-chart'});
@@ -56,8 +56,8 @@
             $(sizeDialog).on('click','.mitkin-close-size',function () {sizeDialog.close();});
             $(sizeDialog).on('click',function (event) {if(event.target===sizeDialog)sizeDialog.close();});
         }
-        var $cartRow = $page.find('.woocommerce-variation-add-to-cart').first();
-        if (!$cartRow.length) $cartRow = $page.find('form.cart:not(.variations_form)').first();
+        var $cartRow = $page.find('.mitkin-product-purchase .woocommerce-variation-add-to-cart').first();
+        if (!$cartRow.length) $cartRow = $page.find('.mitkin-product-purchase form.cart:not(.variations_form)').first();
         if ($cartRow.length) $page.find('.mitkin-product-wishlist').appendTo($cartRow);
         var $price = $page.find('.mitkin-product-purchase > .price');
         var originalPrice = $price.html();
@@ -74,7 +74,7 @@
             $page.find('.mitkin-product-thumbnail').attr('aria-pressed','false');
             $(this).attr('aria-pressed','true');
         });
-        $page.find('form.variations_form').on('found_variation',function (event,variation) {
+        $page.find('.mitkin-product-purchase form.variations_form').on('found_variation',function (event,variation) {
             if (variation.price_html) {
                 var $html = $('<div>').html(variation.price_html);
                 $price.html($html.find('.price').html() || variation.price_html);

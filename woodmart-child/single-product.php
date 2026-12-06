@@ -34,6 +34,7 @@ while ( have_posts() ) :
 		</div>
 		<?php mitkin_product_size_chart( $product ); ?>
 		<?php mitkin_single_looks( $product ); ?>
+		<?php mitkin_product_discovery( $product ); ?>
 		<?php if ( WC()->structured_data ) { WC()->structured_data->generate_product_data( $product ); } ?>
 		<?php do_action( 'woocommerce_after_single_product' ); ?>
 	</article>

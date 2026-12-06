@@ -3,6 +3,43 @@
     'use strict';
 
     var removing = null;
+    var editing = null;
+    function lockEditControls(locked) {
+        $('.mitkin-item-qty,.mitkin-item-size,.mitkin-qty-button,#place_order').each(function () {
+            var $control = $(this);
+            if (locked) $control.data('mitkin-edit-disabled', this.disabled).prop('disabled', true);
+            else if (typeof $control.data('mitkin-edit-disabled') !== 'undefined') $control.prop('disabled', $control.data('mitkin-edit-disabled')).removeData('mitkin-edit-disabled');
+        });
+    }
+    function finishEdit(failed, message) {
+        if (failed) $('.mitkin-edit-pending .mitkin-item-qty,.mitkin-edit-pending .mitkin-item-size').each(function () { this.value = this.dataset.current; });
+        $('.mitkin-edit-request').remove();
+        $('.mitkin-edit-pending').removeClass('mitkin-edit-pending').removeAttr('aria-busy');
+        lockEditControls(false);
+        editing = null;
+        if (failed && message) {
+            var $notices = $('.mitkin-checkout > .woocommerce-notices-wrapper').first();
+            $notices.empty().append($('<ul>', {'class':'woocommerce-error', role:'alert'}).append($('<li>').text(message)));
+        }
+    }
+    function editItem(control, action, value) {
+        if (removing || editing || !window.mitkinCheckout || !window.wc_checkout_params) return;
+        var $form = $(control).closest('form.checkout');
+        var key = control.dataset.cartKey;
+        if (!$form.length || !key || String(value) === control.dataset.current) return;
+        if (action === 'quantity' && (!control.checkValidity() || Number(value) < 1)) {
+            control.reportValidity(); control.value = control.dataset.current; return;
+        }
+        var request = {id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),key:key,action:action};
+        request[action === 'quantity' ? 'quantity' : 'value'] = value;
+        editing = request.id;
+        $('<input>', {type:'hidden',name:'mitkin_cart_edit',value:JSON.stringify(request),'class':'mitkin-edit-request'}).appendTo($form);
+        $('<input>', {type:'hidden',name:'mitkin_edit_nonce',value:mitkinCheckout.editNonce,'class':'mitkin-edit-request'}).appendTo($form);
+        $(control).closest('.cart_item').addClass('mitkin-edit-pending').attr('aria-busy','true');
+        lockEditControls(true);
+        $(document.body).trigger('update_checkout');
+    }
+
     function finishRemoval() {
         $('.mitkin-remove-request').remove();
         $('.mitkin-review-remove').removeAttr('aria-disabled');
@@ -74,7 +111,7 @@
             var key = url.searchParams.get('remove_item'), nonce = url.searchParams.get('_wpnonce');
             if (!key || !nonce) return;
             event.preventDefault();
-            if (removing) return;
+            if (removing || editing) return;
             removing = key;
             $('<input>', {type:'hidden', name:'mitkin_remove_item', value:key, 'class':'mitkin-remove-request'}).appendTo($form);
             $('<input>', {type:'hidden', name:'mitkin_remove_nonce', value:nonce, 'class':'mitkin-remove-request'}).appendTo($form);
@@ -83,7 +120,7 @@
             $form.find('#place_order').each(function () { $(this).data('mitkin-previous-disabled', this.disabled).prop('disabled', true); });
             $(document.body).trigger('update_checkout');
         });
-        $('form.checkout').on('checkout_place_order.mitkinRemove', function () { return !removing; });
+        $('form.checkout').on('checkout_place_order.mitkinRemove', function () { return !removing && !editing; });
         $(document.body).on('updated_checkout.mitkinRemove', function () {
             if (!removing) return;
             var state = document.querySelector('.mitkin-checkout-cart-state');
@@ -99,6 +136,24 @@
             var $notices = $('.mitkin-checkout > .woocommerce-notices-wrapper').first();
             if ($notices.length) $notices.empty().append($('<ul>', {'class':'woocommerce-error', role:'alert'}).append($('<li>').text('Не удалось удалить товар. Повторите попытку.')));
             $(document.body).trigger('checkout_error');
+        });
+
+        $(document).on('click', '.mitkin-qty-button', function () {
+            var input = $(this).siblings('.mitkin-item-qty')[0];
+            if (!input || removing || editing) return;
+            input.value = Number(input.value) + Number(this.dataset.step);
+            $(input).trigger('change');
+        }).on('change', '.mitkin-item-qty', function () { editItem(this, 'quantity', this.value); })
+          .on('change', '.mitkin-item-size', function () { editItem(this, 'size', this.value); });
+        $(document.body).on('updated_checkout.mitkinEdit', function () {
+            if (!editing) return;
+            var state = document.querySelector('.mitkin-checkout-edit-state');
+            if (state && state.dataset.id === editing) finishEdit(state.dataset.success !== '1', state.dataset.message);
+        });
+        $(document).ajaxError(function (event, xhr, settings) {
+            if (!editing || xhr.statusText === 'abort' || settings.url.indexOf('wc-ajax=update_order_review') < 0) return;
+            finishEdit(true, 'Не удалось изменить товар. Повторите попытку.');
+            $('.woocommerce-checkout-payment,.woocommerce-checkout-review-order-table').unblock();
         });
         initializePhone();
         decorateMethods();

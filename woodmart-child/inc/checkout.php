@@ -222,7 +222,7 @@ function mitkin_checkout_assets() {
 	$uri       = get_stylesheet_directory_uri();
 	wp_enqueue_style( 'mitkin-checkout', $uri . '/assets/css/checkout.css', array( 'child-style' ), filemtime( $directory . '/assets/css/checkout.css' ) );
 	wp_enqueue_script( 'mitkin-checkout', $uri . '/assets/js/checkout.js', array( 'jquery', 'wc-checkout' ), filemtime( $directory . '/assets/js/checkout.js' ), true );
-	wp_localize_script( 'mitkin-checkout', 'mitkinCheckout', array( 'emptyCartUrl' => wc_get_page_permalink( 'shop' ) ) );
+	wp_localize_script( 'mitkin-checkout', 'mitkinCheckout', array( 'emptyCartUrl' => wc_get_page_permalink( 'shop' ), 'editNonce' => wp_create_nonce( 'woocommerce-cart' ) ) );
 }
 add_action( 'wp_enqueue_scripts', 'mitkin_checkout_assets', 10020 );
 
@@ -370,11 +370,17 @@ add_action( 'woocommerce_checkout_update_order_review', 'mitkin_checkout_remove_
 
 /** Refresh header/mini-cart in the same response, without a second fragment request. */
 function mitkin_checkout_removal_fragments( $fragments ) {
-	if ( empty( $GLOBALS['mitkin_checkout_removal'] ) ) {
+	if ( empty( $GLOBALS['mitkin_checkout_removal'] ) && empty( $GLOBALS['mitkin_checkout_edit'] ) ) {
 		return $fragments;
 	}
-	$result = $GLOBALS['mitkin_checkout_removal'];
-	$fragments['.mitkin-checkout-cart-state'] = '<div class="mitkin-checkout-cart-state" hidden data-key="' . esc_attr( $result['key'] ) . '" data-success="' . ( $result['success'] ? '1' : '0' ) . '" data-empty="' . ( WC()->cart->is_empty() ? '1' : '0' ) . '"></div>';
+	if ( ! empty( $GLOBALS['mitkin_checkout_removal'] ) ) {
+		$result = $GLOBALS['mitkin_checkout_removal'];
+		$fragments['.mitkin-checkout-cart-state'] = '<div class="mitkin-checkout-cart-state" hidden data-key="' . esc_attr( $result['key'] ) . '" data-success="' . ( $result['success'] ? '1' : '0' ) . '" data-empty="' . ( WC()->cart->is_empty() ? '1' : '0' ) . '"></div>';
+	}
+	if ( ! empty( $GLOBALS['mitkin_checkout_edit'] ) ) {
+		$edit = $GLOBALS['mitkin_checkout_edit'];
+		$fragments['.mitkin-checkout-edit-state'] = '<div class="mitkin-checkout-edit-state" hidden data-id="' . esc_attr( $edit['id'] ) . '" data-success="' . ( $edit['success'] ? '1' : '0' ) . '" data-message="' . esc_attr( $edit['message'] ?? '' ) . '"></div>';
+	}
 	ob_start();
 	woocommerce_mini_cart();
 	$fragments = array_merge( $fragments, apply_filters( 'woocommerce_add_to_cart_fragments', array( 'div.widget_shopping_cart_content' => '<div class="widget_shopping_cart_content">' . ob_get_clean() . '</div>' ) ) );

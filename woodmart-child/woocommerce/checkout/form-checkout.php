@@ -26,6 +26,7 @@ if ( ! $checkout->is_registration_enabled() && $checkout->is_registration_requir
 	<div class="mitkin-checkout-body">
 	<form name="checkout" method="post" class="checkout woocommerce-checkout mitkin-checkout-form" action="<?php echo esc_url( apply_filters( 'woocommerce_get_checkout_url', wc_get_checkout_url() ) ); ?>" enctype="multipart/form-data" aria-label="<?php esc_attr_e( 'Checkout', 'woocommerce' ); ?>">
 		<div class="mitkin-checkout-cart-state" hidden></div>
+		<div class="mitkin-checkout-edit-state" hidden></div>
 		<div class="mitkin-checkout-layout">
 			<div class="mitkin-checkout-main">
 				<?php if ( $checkout->get_checkout_fields() ) : ?>

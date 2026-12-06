@@ -1110,3 +1110,14 @@ body.woocommerce-checkout .main-page-wrapper {
 /* Immediate feedback while WooCommerce confirms the removal and recalculates totals. */
 .mitkin-checkout .mitkin-remove-pending {display:none!important;}
 .mitkin-checkout .mitkin-review-remove[aria-disabled="true"] {pointer-events:none;}
+
+/* Compact order-item controls in the brand palette. */
+.mitkin-checkout .mitkin-review-quantity{display:inline-flex;align-items:center;border:1px solid var(--mk-border);border-radius:5px;margin-bottom:8px;overflow:hidden;}
+.mitkin-checkout .mitkin-qty-button{width:26px;height:30px;min-height:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--mk-olive);font:20px/1 "Times New Roman",serif;box-shadow:none;}
+.mitkin-checkout .mitkin-item-qty{width:30px;min-width:0;height:30px;padding:0;border:0;border-radius:0;background:transparent;text-align:center;font:15px/1 "Times New Roman",serif;color:#292e24;appearance:textfield;-moz-appearance:textfield;}
+.mitkin-item-qty::-webkit-inner-spin-button,.mitkin-item-qty::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
+.mitkin-checkout .mitkin-qty-button:disabled{opacity:.35;cursor:default;}
+.mitkin-checkout .mitkin-review-size{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:9px 0 0;font:14px/1.3 "Times New Roman",serif;}
+.mitkin-checkout .mitkin-item-size{width:76px;min-width:0;max-width:100%;height:30px;min-height:0;padding:3px 25px 3px 8px;border:1px solid var(--mk-border);border-radius:5px;background-color:var(--mk-bg);font:14px/1.3 "Times New Roman",serif;color:#292e24;}
+.mitkin-checkout .mitkin-edit-pending{opacity:.65;}
+.mitkin-checkout .mitkin-item-qty:focus-visible,.mitkin-checkout .mitkin-item-size:focus-visible,.mitkin-checkout .mitkin-qty-button:focus-visible{outline:2px solid var(--mk-olive);outline-offset:-2px;}

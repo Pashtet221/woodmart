@@ -28,11 +28,12 @@ defined( 'ABSPATH' ) || exit;
 							<span class="mitkin-review-name"><?php echo wp_kses_post( apply_filters( 'woocommerce_cart_item_name', $product->get_name(), $cart_item, $cart_item_key ) ); ?></span>
 							<?php echo wc_get_formatted_cart_item_data( $cart_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce escaped cart metadata. ?>
 							<?php do_action( 'woocommerce_checkout_after_cart_item_meta', $cart_item, $cart_item_key ); ?>
+							<?php mitkin_checkout_size_control( $cart_item, $cart_item_key ); ?>
 						</div>
 					</div>
 				</td>
 				<td class="product-total">
-					<?php echo apply_filters( 'woocommerce_checkout_cart_item_quantity', '<span class="product-quantity">' . sprintf( esc_html__( '%s шт.', 'woodmart-child' ), esc_html( $cart_item['quantity'] ) ) . '</span>', $cart_item, $cart_item_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- standard WooCommerce filter. ?>
+					<?php echo apply_filters( 'woocommerce_checkout_cart_item_quantity', mitkin_checkout_quantity_control( $cart_item, $cart_item_key ), $cart_item, $cart_item_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- standard WooCommerce filter. ?>
 					<span class="mitkin-review-line-total"><?php echo apply_filters( 'woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal( $product, $cart_item['quantity'] ), $cart_item, $cart_item_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce formatted price/filter. ?></span>
 				</td>
 			</tr>

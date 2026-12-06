@@ -44,6 +44,18 @@
         });
         $page.find('form.variations_form').on('woocommerce_update_variation_values found_variation reset_data change',refreshOptions);
         refreshOptions();
+        var sizeDialog = document.getElementById('mitkin-size-chart');
+        if (sizeDialog) {
+            var $sizeSelect = $page.find('form.variations_form select').filter(function () {
+                return /size|размер/i.test(this.name+' '+$(this).closest('tr').find('label').text());
+            }).first();
+            var $link = $('<button>', {type:'button','class':'mitkin-size-chart-link',text:'Таблица размеров','aria-haspopup':'dialog','aria-controls':'mitkin-size-chart'});
+            if ($sizeSelect.length) $sizeSelect.closest('tr').find('th').first().append($link);
+            else $page.find('.mitkin-product-purchase form.cart').before($link);
+            $link.on('click',function () {sizeDialog.showModal();});
+            $(sizeDialog).on('click','.mitkin-close-size',function () {sizeDialog.close();});
+            $(sizeDialog).on('click',function (event) {if(event.target===sizeDialog)sizeDialog.close();});
+        }
         var $cartRow = $page.find('.woocommerce-variation-add-to-cart').first();
         if (!$cartRow.length) $cartRow = $page.find('form.cart:not(.variations_form)').first();
         if ($cartRow.length) $page.find('.mitkin-product-wishlist').appendTo($cartRow);

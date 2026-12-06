@@ -11,12 +11,14 @@ const fixture=JSON.parse(fs.readFileSync(process.env.PRODUCT_TEST_FIXTURE||'/tmp
  await page.goto(base+'/?post_type=product&p='+fixture.variable,{waitUntil:'networkidle'});
  assert.equal(await page.locator('.mitkin-single-product').count(),1);
  assert.equal(await page.locator('.mitkin-single-product .elementor').count(),0,'Elementor still controls product content');
- assert.deepEqual(await page.locator('.mitkin-product-details summary').allTextContents(),['Характеристики','Уход за изделием','Доставка и возврат']);
+ assert.deepEqual(await page.locator('.mitkin-product-details summary').allTextContents(),['Характеристики','Фирменные детали','Уход за изделием','Доставка и возврат']);
  assert.equal(await page.locator('.mitkin-product-details details').first().getAttribute('open'),'');
- assert(!/Size guide|Фирменные детали/.test(await page.locator('.mitkin-single-product').innerText()));
+ assert(!/Size guide/.test(await page.locator('.mitkin-single-product').innerText()));
  assert.equal(await page.locator('.mitkin-product-specifications tr').count(),4,'Care duplicated in characteristics');
- await page.getByText('Уход за изделием',{exact:true}).click();assert.match(await page.locator('.mitkin-product-details details').nth(1).innerText(),/Ручная стирка/);
- await page.getByText('Доставка и возврат',{exact:true}).click();assert.match(await page.locator('.mitkin-product-details details').nth(2).innerText(),/СДЭК/);
+ await page.getByText('Уход за изделием',{exact:true}).click();assert.match(await page.locator('.mitkin-product-details details').nth(2).innerText(),/Ручная стирка/);
+ await page.getByText('Доставка и возврат',{exact:true}).click();assert.match(await page.locator('.mitkin-product-details details').nth(3).innerText(),/СДЭК/);
+ await page.locator('.mitkin-size-chart-link').click();assert.equal(await page.locator('.mitkin-size-dialog').evaluate(e=>e.open),true);assert.match(await page.locator('.mitkin-size-dialog').innerText(),/Ориентировочные значения/);assert.match(await page.locator('.mitkin-size-dialog').innerText(),/Обхват груди/);await page.keyboard.press('Escape');assert.equal(await page.locator('.mitkin-size-dialog').evaluate(e=>e.open),false);
+ assert.equal(await page.locator('.mitkin-product-new').count(),1);assert.equal(await page.locator('.mitkin-product-new').evaluate(e=>!!(e.compareDocumentPosition(document.getElementById('mitkin-product-title')) & Node.DOCUMENT_POSITION_FOLLOWING)),true);
  const photo=page.locator('.mitkin-product-main-image');const gallery=await photo.count();let original;
  if(gallery){original=await photo.getAttribute('src');await page.locator('.mitkin-product-thumbnail').nth(1).click();assert.notEqual(await photo.getAttribute('src'),original);await page.locator('.mitkin-product-photo').click();assert.equal(await page.locator('.mitkin-product-lightbox').evaluate(e=>e.open),true);await page.keyboard.press('Escape');assert.equal(await page.locator('.mitkin-product-lightbox').evaluate(e=>e.open),false);}
  assert.equal(await page.locator('.mitkin-variant-options button[data-value="58"]').isDisabled(),true,'Out-of-stock size enabled');
@@ -37,7 +39,7 @@ const fixture=JSON.parse(fs.readFileSync(process.env.PRODUCT_TEST_FIXTURE||'/tmp
  const cart=await page.locator('#mitkin-edit-test-state').evaluate(e=>JSON.parse(e.textContent));
  const added=Object.values(cart).find(x=>x.variation_id===fixture.variations['56-black']);assert(added,'Wrong variation added');assert.equal(added.qty,2);assert.equal(added.variation.attribute_color,'black');
  // Simple/sold-individually products still use their native purchase rules.
- await page.goto(base+'/?post_type=product&p='+fixture.single,{waitUntil:'networkidle'});assert.equal(await page.locator('.mitkin-single-product').count(),1);assert.equal(await page.locator('form.cart').count(),1);assert.equal(await page.locator('input.qty[type=number]').count(),0);
+ await page.goto(base+'/?post_type=product&p='+fixture.single,{waitUntil:'networkidle'});assert.equal(await page.locator('.mitkin-single-product').count(),1);assert.equal(await page.locator('form.cart').count(),1);assert.equal(await page.locator('input.qty[type=number]').count(),0);assert.equal(await page.locator('.mitkin-product-new').count(),0);
  assert.deepEqual(errors,[]);
- console.log('PASS: standalone PHP page; exactly three Russian sections; dynamic facts/SKU/care; size/colour buttons and stock; gallery, variation image, zoom and price; desktop/mobile; native cart variant/quantity; simple product.');await browser.close();
+ console.log('PASS: standalone PHP page; four Russian sections, size popup and category-based new badge; dynamic facts/SKU/care; size/colour buttons and stock; gallery, variation image, zoom and price; desktop/mobile; native cart variant/quantity; simple product.');await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

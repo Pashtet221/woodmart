@@ -18,3 +18,4 @@ require_once get_stylesheet_directory() . '/inc/legal.php';
 
 require_once get_stylesheet_directory() . '/inc/product-details.php';
 require_once get_stylesheet_directory() . '/inc/single-product.php';
+require_once get_stylesheet_directory() . '/inc/product-extras.php';

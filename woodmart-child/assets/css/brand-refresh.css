@@ -61,3 +61,6 @@ body .elementor .elementor-element .mk-state-card .mk-card-price-row>.mk-card-co
 body .elementor .elementor-element .mk-state-card .mk-card-price-row>.mk-card-open{margin-left:auto!important;}
 @media(max-width:767px){body .elementor .elementor-element .mk-state-card .mk-card-price-row{gap:8px!important;}}
 body .mitkin-checkout .form-row .input-text:focus,body .mitkin-checkout select:focus,body .mitkin-checkout textarea:focus{border-color:#303236!important;outline-color:#30323633;}
+/* Only the outfit page's outer gutters: the plugin owns its cards and internal composition. */
+body.page-id-2185 #main-content{width:100%;max-width:none;padding-inline:0;}
+@media(min-width:768px){body.page-id-2185 .elementor-element-mlpage1{width:100%;max-width:none;padding-inline:15px;}body.page-id-2185 .elementor-element-mlpage1>.e-con-inner{max-width:none;width:100%;}}

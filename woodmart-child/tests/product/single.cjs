@@ -26,7 +26,7 @@ const fixture=JSON.parse(fs.readFileSync(process.env.PRODUCT_TEST_FIXTURE||'/tmp
  await page.waitForFunction(()=>Number(document.querySelector('.mitkin-product-purchase input.variation_id').value)>0);
  assert.equal(Number(await page.locator('.mitkin-product-purchase input.variation_id').inputValue()),fixture.variations['56-black']);
  assert.equal(await page.locator('.mitkin-variant-options button[data-value="56"]').getAttribute('aria-pressed'),'true');
- await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mitkin-variant-options button[data-value="56"]')).backgroundColor==='rgb(72, 79, 50)');
+ await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mitkin-variant-options button[data-value="56"]')).backgroundColor==='rgb(48, 50, 54)');
  assert.match(await page.locator('.mitkin-product-purchase > .price').innerText(),/120/);
  if(gallery)assert.notEqual(await photo.getAttribute('src'),original,'Variation did not update custom gallery');
  for(const width of [1440,390]){await page.setViewportSize({width,height:950});assert(await page.locator('.mitkin-product-grid').evaluate(e=>e.getBoundingClientRect().right<=innerWidth+1),'Page overflow');assert(await page.locator('.mitkin-product-looks').evaluateAll(es=>es.every(e=>Array.from(e.querySelectorAll('.ml-thumbs img')).every(img=>img.getBoundingClientRect().bottom<=e.getBoundingClientRect().bottom+1))),'Outfit images overflow strip');await page.screenshot({path:'/tmp/mitkin-single-verified-'+width+'.png',fullPage:true});}

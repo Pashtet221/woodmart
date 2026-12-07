@@ -1,0 +1,80 @@
+/* MITKIN shared white/graphite design. Product photographs and real colour swatches retain their colours. */
+:root,body{--mitkin-paper:#fff;--mitkin-olive:#303236;--mitkin-ink:#222427;--mitkin-sand:#f4f4f4;--wd-primary-color:#303236;--wd-main-bgcolor:#fff;--bgcolor-white:#fff;--bgcolor-white-rgb:255,255,255;--mk-bg:#fff;--mk-paper:#fff;--mk-olive:#303236;--mk-ink:#222427;--mk-border:#dedede;--ml-paper:#fff;--ml-olive:#303236;--ml-olive-dark:#222427;--ml-ink:#222427;--ml-border:#dedede;--mitkin-gutter:15px;--mitkin-card-ratio:3/4;}
+body{--btn-accented-bgcolor:#303236;--btn-accented-bgcolor-hover:#222427;--btn-accented-color:#fff;--btn-accented-color-hover:#fff;--btn-default-bgcolor:#f4f4f4;--btn-default-bgcolor-hover:#e8e8e8;--btn-default-color:#222427;color:#222427;background:#fff;}
+body .website-wrapper,body .wd-page-content,body .main-page-wrapper,body .whb-header,body .whb-header .whb-row,body .whb-clone,body .mobile-nav,body .wd-toolbar,body .cart-widget-side,body .cart-widget-side .wd-heading,body .wd-dropdown:not(.color-scheme-light),body .wd-search-full-screen,body .ml-dialog,body .ml-dialog-layout,body .ml-form{background-color:#fff!important;}
+body .woocommerce form input.input-text,body .woocommerce form textarea,body .woocommerce form select,body .select2-container .select2-selection,body .mitkin-checkout-panel,body .wpcf7-form input:not([type=submit]):not([type=checkbox]),body .wpcf7-form textarea{background-color:#fff!important;}
+body .ml-looks,body .ml-dialog,body .mitkin-single-product,body .mitkin-checkout{--ml-paper:#fff;--ml-olive:#303236;--ml-olive-dark:#222427;--ml-ink:#222427;--ml-border:#dedede;--mk-bg:#fff;--mk-olive:#303236;--mk-border:#dedede;--wd-primary-color:#303236;}
+body .ml-button,body .wpcf7-submit,body #place_order,body .single_add_to_cart_button,body .wd-pf-btn button{background-color:#303236!important;color:#fff!important;border-color:#303236!important;}
+body .ml-button:hover,body .wpcf7-submit:hover,body #place_order:hover,body .single_add_to_cart_button:hover,body .wd-pf-btn button:hover{background-color:#222427!important;}
+body .stock.in-stock{color:#303236;}
+body .wd-footer{background:#222427!important;}
+body .site-logo img{width:196px!important;max-width:100%;height:auto!important;}
+/* Lighter wordmark; image alt and link semantics remain the native header's. */
+body .site-logo img{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 60'%3E%3Ctext x='130' y='43' text-anchor='middle' font-family='Times New Roman,serif' font-size='38' font-weight='400' letter-spacing='7' fill='%23222427'%3EMITKIN%3C/text%3E%3C/svg%3E");}
+/* The Journal's 15px desktop gutter is shared by the main merchandising grids. */
+@media(min-width:768px){
+ body.home .elementor-element-000001c,body.home .elementor-element-0000027,body .elementor-1396>.elementor-element-26a0351,body .elementor-1396>.elementor-element-39a8a80,body.page-id-2185 .elementor-element-mlpage1{width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:var(--mitkin-gutter)!important;--container-max-width:100%;}
+ body.home .elementor-element-000001c>.e-con-inner,body.home .elementor-element-0000027>.e-con-inner,body .elementor-1396>.elementor-element-26a0351>.e-con-inner,body .elementor-1396>.elementor-element-39a8a80>.e-con-inner,body.page-id-2185 .elementor-element-mlpage1>.e-con-inner{max-width:none!important;width:100%!important;}
+ body.home .elementor-element-mc20001 .elementor-loop-container{gap:20px!important;}
+ body .mk-state-card .mk-state-media,body .mk-state-card.mk-card-expanded .mk-state-media{aspect-ratio:var(--mitkin-card-ratio)!important;min-height:0!important;}
+ body .mk-state-card .mitkin-card-image img,body .mk-state-card .product-image-link img{width:100%!important;height:100%!important;aspect-ratio:var(--mitkin-card-ratio)!important;object-fit:cover!important;}
+ body .mk-state-card .mitkin-card-image,body .mk-state-card .mitkin-card-image>.elementor-widget-container,body .mk-state-card .mitkin-card-image a,body .mk-state-media .product-image-link{height:100%!important;display:block;}
+}
+body.home .elementor-element-0000007,body.home .elementor-element-000002f,body.home .elementor-element-000002e{width:100%!important;max-width:none!important;margin-inline:0!important;border-radius:0!important;}
+body.home .elementor-element-000002f{padding-inline:0!important;}
+body.home .elementor-element-000002f>.e-con-inner{width:100%!important;max-width:none!important;}
+body.home .elementor-element-000001c,body.home .elementor-element-0000027,body.home .elementor-element-000002f,body.home .elementor-element-0000036{background-color:#fff!important;}
+/* Price, colour and mobile bag action share one compact row. */
+body .mk-state-card .mk-card-price-row{display:flex!important;align-items:center;justify-content:flex-start!important;gap:12px!important;min-height:32px!important;width:100%;}
+body .mk-card-price-row>.mitkin-card-price,body .mk-card-price-row>.price{flex:0 1 auto!important;min-width:0;width:auto!important;margin:0!important;}
+body .mk-state-card .mk-card-price-row .mk-card-colors{display:flex!important;flex:0 0 auto;align-items:center;flex-wrap:wrap;width:auto;gap:6px;min-height:0!important;margin:0!important;}
+body .mk-state-card .mk-card-price-row .mk-color{width:18px;height:18px;flex-basis:18px;}
+body .mk-state-card .mk-card-price-row>.mk-card-open{margin-left:auto!important;color:#303236!important;}
+body .mk-card-overlay{background:rgba(255,255,255,.96)!important;color:#222427!important;}
+body .mk-state-media{background:#e8e8e8!important;}
+body .mk-gallery-arrow{background:transparent!important;box-shadow:none!important;}
+/* One full-width cover followed by the existing outfit information and purchase flow. */
+body.home .ml-looks .ml-grid,body.page-id-2185 .ml-looks .ml-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important;justify-content:stretch!important;}
+body.home .ml-looks .ml-grid>.ml-card,body.page-id-2185 .ml-looks .ml-grid>.ml-card{min-width:0;width:100%!important;margin:0!important;background:#fff!important;border:0!important;border-radius:0!important;overflow:visible!important;}
+body.home .ml-looks .ml-card-body,body.page-id-2185 .ml-looks .ml-card-body{display:grid!important;grid-template-columns:minmax(0,1fr);gap:8px;padding:0!important;background:#fff!important;height:100%;}
+body.home .ml-looks .ml-card-media,body.page-id-2185 .ml-looks .ml-card-media{display:contents!important;}
+body.home .ml-looks .ml-card-media>.ml-cover,body.page-id-2185 .ml-looks .ml-card-media>.ml-cover{grid-row:1;position:relative;display:block!important;width:100%!important;aspect-ratio:var(--mitkin-card-ratio)!important;height:auto!important;min-height:0!important;border-radius:4px;overflow:hidden;background:#e8e8e8;}
+body.home .ml-looks .ml-cover .ml-slide img,body.page-id-2185 .ml-looks .ml-cover .ml-slide img{object-fit:cover!important;object-position:center!important;}
+body.home .ml-looks .ml-card-body>h3,body.page-id-2185 .ml-looks .ml-card-body>h3{grid-row:2;margin:3px 0 0!important;font:400 25px/1.15 "Times New Roman",serif;}
+body.home .ml-looks .ml-card-body>.ml-caption,body.page-id-2185 .ml-looks .ml-card-body>.ml-caption{grid-row:3;margin:0!important;font-size:15px;}
+body.home .ml-looks .ml-thumbs,body.page-id-2185 .ml-looks .ml-thumbs{grid-row:4;display:flex!important;flex-direction:row;gap:8px!important;margin:3px 0!important;}
+body.home .ml-looks .ml-thumbs li,body.page-id-2185 .ml-looks .ml-thumbs li{flex:1;aspect-ratio:1;min-width:0;}
+body.home .ml-looks .ml-thumbs img,body.page-id-2185 .ml-looks .ml-thumbs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain!important;}
+body.home .ml-looks .ml-card-price,body.page-id-2185 .ml-looks .ml-card-price{grid-row:5;margin:0!important;padding-top:8px!important;}
+body.home .ml-looks .ml-card-body>.ml-open,body.page-id-2185 .ml-looks .ml-card-body>.ml-open{grid-row:6;margin:0!important;min-height:42px;border-radius:4px;}
+/* Toolbar is sticky in catalogue flow, below whichever part of the header is currently visible. */
+body .elementor-1396 .elementor-element-dd8911d{position:sticky!important;top:var(--mitkin-sticky-top,70px)!important;z-index:20!important;background:#fff!important;padding-block:10px!important;transition:box-shadow .15s;}
+body .elementor-1396 .elementor-element-dd8911d.mk-toolbar-stuck{box-shadow:0 5px 8px #0000000a;}
+body .elementor-1396 .elementor-element-dd8911d .elementor-element-f7f3eeb{position:static!important;z-index:auto!important;}
+@media(hover:hover) and (pointer:fine){body .mk-state-card .mk-gallery-arrow{opacity:0!important;visibility:hidden!important;pointer-events:none!important;}body .mk-state-card:hover .mk-gallery-arrow,body .mk-state-card:focus-within .mk-gallery-arrow{opacity:1!important;visibility:visible!important;pointer-events:auto!important;}}
+@media(hover:none),(pointer:coarse){body .mk-state-card .mk-gallery-arrow{opacity:0!important;visibility:hidden!important;pointer-events:none!important;}body .mk-state-card.mk-gallery-awake .mk-gallery-arrow{opacity:1!important;visibility:visible!important;pointer-events:auto!important;}}
+@media(max-width:767px){body .site-logo img{width:180px!important;}body .mk-card-price-row{gap:8px!important;}body .mk-card-price-row .mk-color{width:16px!important;height:16px!important;flex-basis:16px!important;}body.home .ml-looks .ml-grid,body.page-id-2185 .ml-looks .ml-grid{grid-template-columns:1fr!important;} }
+/* These pages own their 15px gutters; avoid adding the theme container's second gutter. */
+body.home .wd-content-layout,body.post-type-archive-product .wd-content-layout,body.tax-product_cat .wd-content-layout,body.tax-product_tag .wd-content-layout,body.page-id-2185 .wd-content-layout{width:100%;max-width:none;padding-inline:0;}
+body.home .wd-content-area,body.home .entry-content,body.home .elementor-959{width:100%;max-width:none;margin-inline:0;padding-inline:0;}
+body{--wd-success-color:#303236;}
+body .woocommerce-message,body .woocommerce-notice--success{background:#f4f4f4!important;color:#303236!important;border-color:#dedede!important;}
+body .wpcf7 form.sent .wpcf7-response-output{border-color:#303236;}
+body .whb-header .wd-nav>li>a,body .whb-header .wd-tools-element>a{color:#222427;}
+body .wd-footer,body .wd-footer a,body .wd-footer p,body .wd-footer h3{color:#d0d1d2!important;}
+body .mitkin-size-dialog,body .mitkin-product-lightbox{background:#fff!important;color:#222427;}
+body .mitkin-product-looks,body .mitkin-checkout-summary{background:#f5f5f5!important;}
+body .mitkin-checkout .form-row .input-text,body .mitkin-checkout-panel{border-color:#dedede;}
+body .mitkin-product-new{background:#303236;color:#fff;}
+body .mitkin-variant-options button[aria-pressed=true]:not(.mitkin-colour-swatch){background:#303236;color:#fff;border-color:#303236;}
+body .mitkin-product-wishlist a{color:#303236;border-color:#dedede;}
+/* Outrank the legacy per-widget responsive row declarations while keeping native cart behaviour. */
+body .elementor .elementor-element .mk-state-card .mk-card-price-row{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;}
+body .elementor .elementor-element .mk-state-card .mk-card-price-row>.mitkin-card-price,body .elementor .elementor-element .mk-state-card .mk-card-price-row>.price{flex:0 1 auto!important;width:auto!important;min-width:0!important;margin:0!important;}
+body .elementor .elementor-element .mk-state-card .mk-card-price-row>.mk-card-colors{display:flex!important;width:auto!important;min-height:0!important;margin:0!important;}
+body .elementor .elementor-element .mk-state-card .mk-card-price-row>.mk-card-open{margin-left:auto!important;}
+/* Match the outfit covers exactly to the collection's outer card width. */
+body.home .elementor-element-0000027 .ml-looks .ml-grid{gap:20px!important;}
+body.home .elementor-element-0000027 .ml-looks .ml-grid>.ml-card>.ml-card-body{padding:0!important;}
+@media(max-width:767px){body .elementor .elementor-element .mk-state-card .mk-card-price-row{gap:8px!important;}}
+body .mitkin-checkout .form-row .input-text:focus,body .mitkin-checkout select:focus,body .mitkin-checkout textarea:focus{border-color:#303236!important;outline-color:#30323633;}

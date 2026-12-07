@@ -1,11 +1,11 @@
 /* Classic checkout only. Header/footer and other WooCommerce screens are not targeted. */
 .mitkin-checkout {
-  --mk-ink: #22251d;
-  --mk-olive: #484f32;
-  --mk-bg: #fbf7f2;
-  --mk-summary: #f2ebe1;
-  --mk-border: #e1d9cf;
-  --mk-muted: #747468;
+  --mk-ink: #222427;
+  --mk-olive: #303236;
+  --mk-bg: #ffffff;
+  --mk-summary: #f4f4f4;
+  --mk-border: #dedede;
+  --mk-muted: #727477;
   color: var(--mk-ink);
   max-width: 1440px;
   margin: 0 auto 50px;
@@ -43,7 +43,7 @@
   gap: 12px;
   margin: 0;
   font-size: 21px;
-  color: #41433e;
+  color: #414348;
 }
 .mitkin-checkout-secure span {
   font-size: 22px;
@@ -72,7 +72,7 @@
   background: var(--mk-bg);
   padding: 20px 24px;
   margin-bottom: 20px;
-  box-shadow: 0 2px 8px #37331e03;
+  box-shadow: 0 2px 8px #22242703;
 }
 .mitkin-checkout .woocommerce-billing-fields {
   padding: 0;
@@ -106,7 +106,7 @@
   font:
     13px/1.4 "Times New Roman",
     serif;
-  color: #686b5c;
+  color: #66686c;
   margin: 0 0 7px;
 }
 .mitkin-checkout .form-row .woocommerce-input-wrapper {
@@ -116,8 +116,8 @@
 .mitkin-checkout select,
 .mitkin-checkout textarea,
 .mitkin-checkout .select2-container--default .select2-selection--single {
-  background: #fffcf880 !important;
-  border: 1px solid #cec8bc !important;
+  background: #ffffff80 !important;
+  border: 1px solid #d8d8d8 !important;
   border-radius: 6px !important;
   box-shadow: none !important;
   color: var(--mk-ink);
@@ -149,7 +149,7 @@
 }
 .mitkin-checkout input.input-text:focus,
 .mitkin-checkout textarea:focus {
-  outline: 2px solid #737c4433;
+  outline: 2px solid #30323633;
   outline-offset: 1px;
   border-color: var(--mk-olive) !important;
 }
@@ -165,7 +165,7 @@
   border-color: #b24b43 !important;
 }
 .mitkin-checkout .woocommerce-validated input.input-text {
-  border-color: #929874 !important;
+  border-color: #808286 !important;
 }
 .mitkin-checkout .woocommerce-shipping-fields {
   margin-top: 20px;
@@ -246,14 +246,14 @@
   margin: 0;
   min-width: 0;
   text-align: left;
-  background: #fffcf855;
+  background: #ffffff55;
 }
 .mitkin-checkout #shipping_method li.mitkin-method-selected,
 .mitkin-checkout #shipping_method li:has(input:checked),
 .mitkin-checkout #shipping_method li:has(input[type="hidden"]) {
   border-color: var(--mk-olive);
   box-shadow: inset 0 0 0 1px var(--mk-olive);
-  background: #eeeddc88;
+  background: #f0f0f088;
 }
 .mitkin-checkout #shipping_method input.shipping_method {
   margin: 3px 9px 0 0;
@@ -310,12 +310,12 @@
   border: 1px solid var(--mk-border);
   border-radius: 8px;
   min-width: 0;
-  background: #fffcf855;
+  background: #ffffff55;
 }
 .mitkin-checkout #payment .payment_methods > li.mitkin-method-selected,
 .mitkin-checkout #payment .payment_methods > li:has(> input:checked) {
   border-color: var(--mk-olive);
-  background: #eeeddc88;
+  background: #f0f0f088;
   box-shadow: inset 0 0 0 1px var(--mk-olive);
 }
 .mitkin-checkout #payment .payment_methods > li > input {
@@ -471,7 +471,7 @@
   margin-top: 6px;
 }
 .mitkin-checkout .mitkin-review-table tfoot {
-  border-top: 1px solid #d3ccbf;
+  border-top: 1px solid #dedede;
 }
 .mitkin-checkout .mitkin-review-table tfoot td {
   text-align: right;
@@ -485,7 +485,7 @@
     serif;
 }
 .mitkin-checkout .mitkin-review-table .order-total {
-  border-top: 1px solid #d3ccbf;
+  border-top: 1px solid #dedede;
 }
 .mitkin-checkout .mitkin-review-table .order-total th,
 .mitkin-checkout .mitkin-review-table .order-total td {
@@ -540,14 +540,14 @@
   white-space: normal;
 }
 .mitkin-checkout #place_order:hover {
-  background: #50591d !important;
+  background: #222427 !important;
 }
 .mitkin-checkout .woocommerce-checkout-payment .blockUI,
 .mitkin-checkout .mitkin-checkout-summary .blockUI {
   border-radius: 12px;
 }
 .mitkin-checkout .required {
-  color: #737c40;
+  color: #6b6d70;
 }
 @media (max-width: 1100px) {
   .mitkin-checkout-layout {
@@ -730,7 +730,7 @@
 }
 .mitkin-checkout-secure svg {
   flex: 0 0 24px;
-  color: #41433e;
+  color: #414348;
 }
 @media (max-width: 760px) {
   .mitkin-checkout .mitkin-review-table .product-total {
@@ -747,7 +747,7 @@
   min-height: 95px;
 }
 body.woocommerce-checkout .main-page-wrapper {
-  background: #fbf7f2;
+  background: #ffffff;
 }
 /* Compact Russia-only address. Native country selects remain in the form for carrier scripts. */
 .mitkin-checkout .mitkin-country-field {
@@ -844,17 +844,17 @@ body.woocommerce-checkout .main-page-wrapper {
 }
 .mitkin-checkout .mitkin-checkout-panel {
   border-radius: 10px !important;
-  background: #fbf8f4 !important;
-  box-shadow: 0 3px 18px #39362104;
+  background: #ffffff !important;
+  box-shadow: 0 3px 18px #22242704;
 }
 .mitkin-checkout .mitkin-checkout-summary {
   border-radius: 10px !important;
-  background: linear-gradient(145deg, #f4ede4, #eee6d9) !important;
+  background: linear-gradient(145deg, #f7f7f7, #f2f2f2) !important;
 }
 .mitkin-checkout .form-row .input-text,
 .mitkin-checkout .select2-container--default .select2-selection--single {
   border-radius: 6px !important;
-  background: #fffcf9 !important;
+  background: #ffffff !important;
   min-height: 48px;
 }
 .mitkin-checkout .form-row label {
@@ -924,7 +924,7 @@ body.woocommerce-checkout .main-page-wrapper {
   padding: 22px;
   border: 1px solid var(--mk-border);
   border-radius: 14px;
-  background: #fffcf9;
+  background: #ffffff;
 }
 .mitkin-checkout > form.checkout_coupon .form-row-first {
   float: left !important;
@@ -1054,16 +1054,16 @@ body.woocommerce-checkout .main-page-wrapper {
   background: transparent !important;
   border: 0 !important;
   border-radius: inherit;
-  color: #f8f5ef !important;
+  color: #ffffff !important;
   text-decoration: none !important;
   font: 16px/1.3 "Times New Roman", serif !important;
 }
-.mitkin-checkout .open-pvz-btn:hover { background: #606b43 !important; }
+.mitkin-checkout .open-pvz-btn:hover { background: #45484d !important; }
 .mitkin-checkout .cdek-office-info {
-  background: #eeeadd !important;
-  border: 1px solid #d9d3c4;
+  background: #f2f2f2 !important;
+  border: 1px solid #dedede;
   border-radius: 6px;
-  color: #292e24 !important;
+  color: #222427 !important;
   padding: 11px 12px !important;
   margin-top: 12px;
   font: 15px/1.4 "Times New Roman", serif;
@@ -1114,17 +1114,17 @@ body.woocommerce-checkout .main-page-wrapper {
 /* Compact order-item controls in the brand palette. */
 .mitkin-checkout .mitkin-review-quantity{display:inline-flex;align-items:center;border:1px solid var(--mk-border);border-radius:5px;margin-bottom:8px;overflow:hidden;}
 .mitkin-checkout .mitkin-qty-button{width:26px;height:30px;min-height:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--mk-olive);font:20px/1 "Times New Roman",serif;box-shadow:none;}
-.mitkin-checkout .mitkin-item-qty{width:30px;min-width:0;height:30px;padding:0;border:0;border-radius:0;background:transparent;text-align:center;font:15px/1 "Times New Roman",serif;color:#292e24;appearance:textfield;-moz-appearance:textfield;}
+.mitkin-checkout .mitkin-item-qty{width:30px;min-width:0;height:30px;padding:0;border:0;border-radius:0;background:transparent;text-align:center;font:15px/1 "Times New Roman",serif;color:#222427;appearance:textfield;-moz-appearance:textfield;}
 .mitkin-item-qty::-webkit-inner-spin-button,.mitkin-item-qty::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
 .mitkin-checkout .mitkin-qty-button:disabled{opacity:.35;cursor:default;}
 .mitkin-checkout .mitkin-review-size{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:9px 0 0;font:14px/1.3 "Times New Roman",serif;}
-.mitkin-checkout .mitkin-item-size{width:76px;min-width:0;max-width:100%;height:30px;min-height:0;padding:3px 25px 3px 8px;border:1px solid var(--mk-border);border-radius:5px;background-color:var(--mk-bg);font:14px/1.3 "Times New Roman",serif;color:#292e24;}
+.mitkin-checkout .mitkin-item-size{width:76px;min-width:0;max-width:100%;height:30px;min-height:0;padding:3px 25px 3px 8px;border:1px solid var(--mk-border);border-radius:5px;background-color:var(--mk-bg);font:14px/1.3 "Times New Roman",serif;color:#222427;}
 .mitkin-checkout .mitkin-edit-pending{opacity:.65;}
 .mitkin-checkout .mitkin-item-qty:focus-visible,.mitkin-checkout .mitkin-item-size:focus-visible,.mitkin-checkout .mitkin-qty-button:focus-visible{outline:2px solid var(--mk-olive);outline-offset:-2px;}
 
 /* Removal feedback stays in the order panel and uses the MITKIN palette. */
 .mitkin-checkout .mitkin-review-remove{padding:0;min-height:0;background:transparent;box-shadow:none;}
-.mitkin-checkout .mitkin-cart-feedback{margin:0 0 16px;padding:12px 14px;background:#eae5da;color:#414738;border:1px solid var(--mk-border);border-radius:5px;font:16px/1.5 "Times New Roman",serif;}
+.mitkin-checkout .mitkin-cart-feedback{margin:0 0 16px;padding:12px 14px;background:#f4f4f4;color:#414348;border:1px solid var(--mk-border);border-radius:5px;font:16px/1.5 "Times New Roman",serif;}
 .mitkin-checkout .mitkin-cart-feedback[hidden]{display:none;}
 .mitkin-checkout .mitkin-cart-undo{padding:0;min-height:0;border:0;background:transparent;color:var(--mk-olive);font:inherit;text-transform:none;text-decoration:underline;box-shadow:none;}
 .mitkin-checkout .mitkin-cart-undo:disabled{opacity:.5;cursor:wait;}

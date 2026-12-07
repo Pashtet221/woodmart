@@ -1,10 +1,10 @@
 .mitkin-product-slider{margin-top:48px;min-width:0;}
 .mitkin-product-slider[hidden]{display:none;}
 .mitkin-product-slider>header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;}
-.mitkin-product-slider h2{margin:0;font:36px/1.15 "Times New Roman",serif;color:#292e24;}
+.mitkin-product-slider h2{margin:0;font:36px/1.15 "Times New Roman",serif;color:#222427;}
 .mitkin-slider-controls{display:flex;gap:8px;flex-shrink:0;}
-.mitkin-slider-controls button{display:grid;place-items:center;width:36px;height:36px;min-height:0;padding:0;border:1px solid #ded6c8;border-radius:4px;background:transparent;color:#484f32;box-shadow:none;font:28px/1 "Times New Roman",serif;}
-.mitkin-slider-controls button:hover{background:#eae5da;}
+.mitkin-slider-controls button{display:grid;place-items:center;width:36px;height:36px;min-height:0;padding:0;border:1px solid #dedede;border-radius:4px;background:transparent;color:#303236;box-shadow:none;font:28px/1 "Times New Roman",serif;}
+.mitkin-slider-controls button:hover{background:#f4f4f4;}
 .mitkin-slider-controls button:disabled{opacity:.3;cursor:default;}
 .mitkin-slider-track{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:12px;}
 .mitkin-slider-track::-webkit-scrollbar{display:none;}
@@ -13,8 +13,8 @@
 .mitkin-product-slider .product-element-top,.mitkin-product-slider .wd-product-image{background:#e8e8e8;border-radius:5px;overflow:hidden;}
 .mitkin-product-slider .product-element-top img,.mitkin-product-slider .wd-product-image img{aspect-ratio:3/4;object-fit:contain;}
 .mitkin-product-slider .wd-entities-title{font:600 20px/1.2 "Times New Roman",serif;text-transform:none;margin-bottom:6px;}
-.mitkin-product-slider .price{font:600 19px/1.2 "Times New Roman",serif;color:#292e24;}
-.mitkin-slider-controls button:focus-visible,.mitkin-slider-track:focus-visible{outline:2px solid #484f32;outline-offset:3px;}
+.mitkin-product-slider .price{font:600 19px/1.2 "Times New Roman",serif;color:#222427;}
+.mitkin-slider-controls button:focus-visible,.mitkin-slider-track:focus-visible{outline:2px solid #303236;outline-offset:3px;}
 @media(max-width:1024px){.mitkin-slider-track .products>.wd-product{flex-basis:calc((100% - 40px)/3);width:calc((100% - 40px)/3);}.mitkin-product-slider h2{font-size:30px;}}
 @media(max-width:600px){.mitkin-product-slider{margin-top:32px;}.mitkin-product-slider>header{margin-bottom:16px;align-items:flex-start;}.mitkin-product-slider h2{font-size:27px;}.mitkin-slider-track .products{gap:14px!important;}.mitkin-slider-track .products>.wd-product{flex-basis:calc((100% - 14px)/2);width:calc((100% - 14px)/2);}.mitkin-product-slider .wd-entities-title{font-size:17px;}.mitkin-product-slider .price{font-size:17px;}}
 .mitkin-product-slider .products .wd-product .wd-entities-title{font:600 20px/1.2 "Times New Roman",serif;}

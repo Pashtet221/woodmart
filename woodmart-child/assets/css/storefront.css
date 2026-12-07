@@ -1,9 +1,9 @@
 /* Shared MITKIN palette, including WooCommerce surfaces outside Elementor. */
 :root {
-  --mitkin-olive: #484f32;
-  --mitkin-ink: #292e24;
-  --mitkin-paper: #f8f5ef;
-  --mitkin-sand: #eee7d9;
+  --mitkin-olive: #303236;
+  --mitkin-ink: #222427;
+  --mitkin-paper: #ffffff;
+  --mitkin-sand: #f4f4f4;
 }
 body {
   --wd-primary-color: var(--mitkin-olive);
@@ -12,7 +12,7 @@ body {
   --btn-accented-color: var(--mitkin-paper);
   --btn-accented-color-hover: #fff;
   --btn-default-bgcolor: var(--mitkin-sand);
-  --btn-default-bgcolor-hover: #ded6c8;
+  --btn-default-bgcolor-hover: #dedede;
   --btn-default-color: var(--mitkin-ink);
   --btn-default-color-hover: var(--mitkin-ink);
 }
@@ -25,7 +25,7 @@ body {
 .cart-widget-side { width: min(440px, 100vw); }
 .cart-widget-side .wd-heading {
   padding: 24px;
-  border-color: #ded6c8;
+  border-color: #dedede;
 }
 .cart-widget-side .wd-heading .title {
   font: 400 30px/1.15 "Times New Roman", Times, serif;
@@ -35,7 +35,7 @@ body {
 .cart-widget-side .close-side-widget a { color: var(--mitkin-olive); }
 .cart-widget-side .woocommerce-mini-cart-item {
   padding: 20px 24px;
-  border-color: #ded6c8;
+  border-color: #dedede;
 }
 .cart-widget-side .woocommerce-mini-cart-item img { border-radius: 8px; }
 .cart-widget-side .wd-entities-title { font-size: 18px; line-height: 1.3; font-weight: 400; }
@@ -44,9 +44,9 @@ body {
 .cart-widget-side .shopping-cart-widget-footer {
   padding: 24px;
   background: var(--mitkin-sand);
-  border-top: 1px solid #ded6c8;
+  border-top: 1px solid #dedede;
 }
-.cart-widget-side .woocommerce-mini-cart__total { border-color: #d6ccbc; font-size: 20px; }
+.cart-widget-side .woocommerce-mini-cart__total { border-color: #d8d8d8; font-size: 20px; }
 .cart-widget-side .woocommerce-mini-cart__buttons { display: block; margin-bottom: 0; }
 .cart-widget-side .woocommerce-mini-cart__buttons .checkout,
 .wd-dropdown-cart .woocommerce-mini-cart__buttons .checkout,
@@ -94,7 +94,7 @@ body {
 .woocommerce-info {
   background: var(--mitkin-sand);
   color: var(--mitkin-ink);
-  border-color: #ded6c8;
+  border-color: #dedede;
 }
 .woocommerce-message:before,
 .woocommerce-info:before { color: var(--mitkin-olive); }
@@ -107,11 +107,11 @@ body {
 
 .mitkin-form-legal-note {
   font: 400 14px/1.5 "Times New Roman", Times, serif;
-  color: #62665a;
+  color: #66686c;
   margin: 14px 0;
 }
 .mitkin-form-legal-note a {
-  color: #484f32;
+  color: #303236;
   text-decoration: underline;
   text-underline-offset: 3px;
   font-weight: 600;
@@ -130,5 +130,5 @@ body {
 .mitkin-product-details .mitkin-product-specifications {width:100%;margin:0;border-collapse:collapse;}
 .mitkin-product-details .mitkin-product-specifications th {width:34%;font-weight:400;vertical-align:top;}
 .mitkin-product-details .mitkin-product-specifications td {padding-inline-start:12px!important;vertical-align:top;overflow-wrap:anywhere;}
-.mitkin-product-details .mitkin-product-specifications tr {border-bottom:1px solid #ded6c8;}
+.mitkin-product-details .mitkin-product-specifications tr {border-bottom:1px solid #dedede;}
 .mitkin-product-details .mitkin-product-specifications th,.mitkin-product-details .mitkin-product-specifications td {text-align:start;font-family:"Times New Roman",serif;line-height:1.45;}

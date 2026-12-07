@@ -36,6 +36,7 @@ while ( have_posts() ) :
 		</div>
 		<?php mitkin_product_size_chart( $product ); ?>
 		<?php mitkin_single_looks( $product ); ?>
+		<?php if ( shortcode_exists( 'mitkin_product_look' ) ) { echo do_shortcode( '[mitkin_product_look]' ); } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<?php mitkin_product_discovery( $product ); ?>
 		<?php if ( WC()->structured_data ) { WC()->structured_data->generate_product_data( $product ); } ?>
 		<?php do_action( 'woocommerce_after_single_product' ); ?>

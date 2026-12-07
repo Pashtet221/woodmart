@@ -14,6 +14,7 @@ while ( have_posts() ) :
 		<?php do_action( 'woocommerce_before_single_product' ); ?>
 		<div class="mitkin-product-grid">
 			<?php mitkin_single_gallery( $product ); ?>
+			<div class="mitkin-product-info">
 			<section class="mitkin-product-purchase summary entry-summary" aria-labelledby="mitkin-product-title">
 				<?php if ( has_term( 'novinki', 'product_cat', $product->get_id() ) ) : ?><span class="mitkin-product-new"><?php esc_html_e( 'Новинка', 'woodmart-child' ); ?></span><?php endif; ?>
 				<h1 class="product_title entry-title" id="mitkin-product-title"><?php echo esc_html( $product->get_name() ); ?></h1>
@@ -31,6 +32,7 @@ while ( have_posts() ) :
 				<details><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 6a2 2 0 1 1 3 2l-1 1v3L3 18v2h18v-2l-9-6"/></svg><?php esc_html_e( 'Уход за изделием', 'woodmart-child' ); ?></summary><p><?php echo esc_html( mitkin_product_detail_value( $product, array( 'care', 'уход', 'уход за изделием' ) ) ); ?></p></details>
 				<details><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5-10-5Zm0 4 10 5 10-5M2 16l10 5 10-5"/></svg><?php esc_html_e( 'Доставка и возврат', 'woodmart-child' ); ?></summary><?php mitkin_product_delivery_details(); ?></details>
 			</aside>
+			</div>
 		</div>
 		<?php mitkin_product_size_chart( $product ); ?>
 		<?php mitkin_single_looks( $product ); ?>

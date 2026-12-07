@@ -61,31 +61,41 @@
         if ($cartRow.length) $page.find('.mitkin-product-wishlist').appendTo($cartRow);
         var $price = $page.find('.mitkin-product-purchase > .price');
         var originalPrice = $price.html();
-        var $photo = $page.find('.mitkin-product-photo');
+        var $photo = $page.find('.mitkin-product-photo').first();
         var $image = $photo.find('img');
         var original = {src:$image.attr('src'),srcset:$image.attr('srcset')||'',full:$photo.attr('href'),alt:$image.attr('alt')||''};
-        function image(data) {
-            if (!data.src) return;
-            $image.attr({src:data.src,srcset:data.srcset||'',alt:data.alt||original.alt});
-            $photo.attr('href',data.full||data.src);
+        function resetVariantPhoto() {
+            var $gallery = $page.find('.mitkin-product-gallery');
+            $gallery.find('.mitkin-product-variation-photo').remove();
+            $gallery.find('.mitkin-product-photo').removeClass('mitkin-variant-photo');
+            $gallery.toggleClass('mitkin-product-gallery--single', $gallery.find('.mitkin-product-photo').length === 1);
         }
-        $page.on('click','.mitkin-product-thumbnail',function () {
-            image(this.dataset);
-            $page.find('.mitkin-product-thumbnail').attr('aria-pressed','false');
-            $(this).attr('aria-pressed','true');
-        });
+        function image(data) {
+            resetVariantPhoto();
+            if (!data.src || !$photo.length) return;
+            var full = data.full || data.src;
+            var $matching = $page.find('.mitkin-product-photo').filter(function () {return this.href === full;}).first();
+            // Preserve every original grid photo; do not duplicate a variation image already in the gallery.
+            if (!$matching.length) {
+                $matching = $photo.clone().addClass('mitkin-product-variation-photo').attr({href:full,'aria-label':'Увеличить фото выбранного варианта'});
+                $matching.find('img').removeClass('mitkin-product-main-image').addClass('mitkin-product-grid-image').attr({src:data.src,srcset:data.srcset||'',alt:data.alt||original.alt,loading:'lazy',fetchpriority:'auto'});
+                $page.find('.mitkin-product-lightbox').before($matching);
+                $page.find('.mitkin-product-gallery').removeClass('mitkin-product-gallery--single');
+            }
+            $matching.addClass('mitkin-variant-photo');
+        }
         $page.find('.mitkin-product-purchase form.variations_form').on('found_variation',function (event,variation) {
             if (variation.price_html) {
                 var $html = $('<div>').html(variation.price_html);
                 $price.html($html.find('.price').html() || variation.price_html);
             }
             if (variation.image && variation.image.src) image({src:variation.image.src,srcset:variation.image.srcset,full:variation.image.full_src,alt:variation.image.alt});
-        }).on('reset_data',function () {$price.html(originalPrice);image(original);$page.find('.mitkin-product-thumbnail').attr('aria-pressed','false').first().attr('aria-pressed','true');});
+        }).on('reset_data',function () {$price.html(originalPrice);resetVariantPhoto();});
         var dialog = $page.find('.mitkin-product-lightbox')[0];
-        $photo.on('click',function (event) {
+        $page.on('click','.mitkin-product-photo',function (event) {
             if (!dialog || !dialog.showModal) return;
             event.preventDefault();
-            $(dialog).find('img').attr({src:this.href,alt:$image.attr('alt')});
+            $(dialog).find('img').attr({src:this.href,alt:$(this).find('img').attr('alt')});
             dialog.showModal();
         });
         $page.on('click','.mitkin-close-photo',function () {dialog.close();});

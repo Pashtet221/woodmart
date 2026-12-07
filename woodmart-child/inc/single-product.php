@@ -24,20 +24,15 @@ add_action( 'wp', function () {
 /** Gallery images retain WordPress srcset and use the original attachment for enlargement. */
 function mitkin_single_gallery( $product ) {
 	$ids = array_values( array_unique( array_filter( array_merge( array( $product->get_image_id() ), $product->get_gallery_image_ids() ) ) ) );
-	if ( ! $ids ) { echo '<div class="mitkin-product-gallery">' . wc_placeholder_img( 'woocommerce_single' ) . '</div>'; return; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	if ( ! $ids ) { echo '<div class="mitkin-product-gallery mitkin-product-gallery--empty">' . wc_placeholder_img( 'woocommerce_single' ) . '</div>'; return; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	?>
-	<div class="mitkin-product-gallery">
-		<div class="mitkin-product-thumbnails" aria-label="<?php esc_attr_e( 'Фотографии товара', 'woodmart-child' ); ?>">
-			<?php foreach ( $ids as $i => $id ) : ?>
-				<button type="button" class="mitkin-product-thumbnail" aria-label="<?php echo esc_attr( sprintf( __( 'Фото %d', 'woodmart-child' ), $i + 1 ) ); ?>" aria-pressed="<?php echo 0 === $i ? 'true' : 'false'; ?>" data-src="<?php echo esc_url( wp_get_attachment_image_url( $id, 'woocommerce_single' ) ); ?>" data-full="<?php echo esc_url( wp_get_attachment_image_url( $id, 'full' ) ); ?>" data-srcset="<?php echo esc_attr( wp_get_attachment_image_srcset( $id, 'woocommerce_single' ) ?: '' ); ?>" data-alt="<?php echo esc_attr( get_post_meta( $id, '_wp_attachment_image_alt', true ) ?: $product->get_name() ); ?>">
-					<?php echo wp_get_attachment_image( $id, 'woocommerce_gallery_thumbnail', false, array( 'alt' => '', 'loading' => 'lazy' ) ); ?>
-				</button>
-			<?php endforeach; ?>
-		</div>
-		<a class="mitkin-product-photo" href="<?php echo esc_url( wp_get_attachment_image_url( $ids[0], 'full' ) ); ?>" aria-label="<?php esc_attr_e( 'Увеличить фотографию товара', 'woodmart-child' ); ?>">
-			<?php echo wp_get_attachment_image( $ids[0], 'woocommerce_single', false, array( 'class' => 'mitkin-product-main-image', 'alt' => $product->get_name(), 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?>
-			<span class="mitkin-product-zoom" aria-hidden="true">⤢</span>
-		</a>
+	<div class="mitkin-product-gallery<?php echo 1 === count( $ids ) ? ' mitkin-product-gallery--single' : ''; ?>" aria-label="<?php esc_attr_e( 'Фотографии товара', 'woodmart-child' ); ?>">
+		<?php foreach ( $ids as $i => $id ) : ?>
+			<a class="mitkin-product-photo" href="<?php echo esc_url( wp_get_attachment_image_url( $id, 'full' ) ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Увеличить фото %d', 'woodmart-child' ), $i + 1 ) ); ?>">
+				<?php echo wp_get_attachment_image( $id, 'large', false, array( 'class' => 0 === $i ? 'mitkin-product-main-image' : 'mitkin-product-grid-image', 'alt' => get_post_meta( $id, '_wp_attachment_image_alt', true ) ?: $product->get_name(), 'fetchpriority' => 0 === $i ? 'high' : 'auto', 'loading' => 0 === $i ? 'eager' : 'lazy', 'sizes' => '(max-width: 600px) 46vw, (max-width: 900px) 27vw, 29vw' ) ); ?>
+				<span class="mitkin-product-zoom" aria-hidden="true">⤢</span>
+			</a>
+		<?php endforeach; ?>
 		<dialog class="mitkin-product-lightbox" aria-label="<?php esc_attr_e( 'Фотография товара', 'woodmart-child' ); ?>"><button type="button" class="mitkin-close-photo" aria-label="<?php esc_attr_e( 'Закрыть фотографию', 'woodmart-child' ); ?>">×</button><img alt=""></dialog>
 	</div>
 	<?php

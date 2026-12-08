@@ -94,3 +94,14 @@
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
+/* Header category links always perform native navigation, independent of shop PJAX state. */
+(function(){
+    'use strict';
+    if(window.mitkinMenuNavigation)return;window.mitkinMenuNavigation=true;
+    document.addEventListener('click',function(event){
+        var link=event.target.closest('.whb-header .mitkin-mega-category>a');
+        if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        // Keep the anchor's default action; prevent delegated shop/PJAX handlers from replacing it.
+        event.stopPropagation();
+    },true);
+})();

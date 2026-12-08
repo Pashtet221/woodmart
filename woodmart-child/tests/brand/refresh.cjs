@@ -13,7 +13,6 @@ const base=process.env.STOREFRONT_TEST_URL||'https://wpdevstudio.store';
  const collection=await rect('#collection .mk-state-media');assert(Math.abs(collection.x-15)<1);assert(Math.abs(collection.w/collection.h-.75)<.01);
  assert.notEqual(await page.locator('.elementor-element-0000027 .ml-card-media').first().evaluate(e=>getComputedStyle(e).display),'contents','Shared brand styles still override the outfit plugin layout');
  const about=await rect('.elementor-element-000002e');assert(Math.abs(about.x)<1&&Math.abs(about.w-width)<1);
- await page.locator('.whb-header .mitkin-mega-parent .mitkin-menu-photo').nth(9).waitFor({state:'attached'});
  const look=page.locator('.ml-card').first();await look.scrollIntoViewIfNeeded();
  const fonts=await page.evaluate(()=>[document.querySelector('#collection .mitkin-card-title .elementor-heading-title'),document.querySelector('.ml-card-heading>h3'),document.querySelector('#collection .price'),document.querySelector('.ml-card-price')].map(e=>getComputedStyle(e).font));assert.equal(fonts[0],fonts[1]);assert.equal(fonts[2],fonts[3]);
  await look.locator('.mitkin-look-title').click();assert.equal(await look.locator('dialog').getAttribute('open'),'');assert(await look.locator('.ml-add').isDisabled());assert.equal(await look.locator('.ml-totals').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');

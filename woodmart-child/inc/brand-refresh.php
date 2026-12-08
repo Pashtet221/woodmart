@@ -23,10 +23,3 @@ add_filter( 'gettext_woocommerce', function ( $translated, $text ) {
 /* Archive filters deliberately use WoodMart/WooCommerce's native contextual queries.
  * Do not query products or install global taxonomy filters from Elementor render hooks.
  */
-
-/** Server-render submenu photography so its layout is ready on the first hover. */
-add_filter( 'nav_menu_item_title', function ( $title, $item ) {
-	if ( 'product_cat' !== $item->object || ! in_array( 'mitkin-mega-category', (array) $item->classes, true ) ) { return $title; }
-	$image = absint( get_term_meta( $item->object_id, 'thumbnail_id', true ) );
-	return $image ? wp_get_attachment_image( $image, 'medium', false, array( 'class' => 'mitkin-menu-photo', 'alt' => '', 'loading' => 'lazy' ) ) . $title : $title;
-}, 20, 2 );

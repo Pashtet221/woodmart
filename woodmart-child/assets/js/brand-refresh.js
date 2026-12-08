@@ -77,7 +77,6 @@
         document.querySelectorAll('.cart-widget-side .checkout,.wd-dropdown-cart .checkout').forEach(function(a){if(a.textContent.trim()!=='Оформить заказ')a.textContent='Оформить заказ';});
         document.querySelectorAll('.woocommerce-ordering select.orderby').forEach(function(s){var o=s.querySelector('option[value="menu_order"]');if(o&&o.textContent!=='Сортировать')o.textContent='Сортировать';s.setAttribute('aria-label','Сортировать товары');});
         document.querySelectorAll('.wd-wishlist-head>h4.title,.wd-wishlist-title').forEach(function(e){if(e.textContent.trim()!=='Ваш список желаний')e.textContent='Ваш список желаний';});
-        document.querySelectorAll('.whb-header .mitkin-mega-category>a>img').forEach(function(img){img.classList.add('mitkin-menu-photo');});
         if(window.mkResetDraftFilters&&!window.mkResetDraftFilters.mitkinContext){var reset=window.mkResetDraftFilters;window.mkResetDraftFilters=function(){reset();var f=document.querySelector('.elementor-1396 form.wd-product-filters');if(f)f.action=location.origin+location.pathname.replace(/\/page\/\d+\/?$/,'/');};window.mkResetDraftFilters.mitkinContext=true;}
         var mobile=document.querySelector('.mobile-nav');
         if(mobile){mobile.querySelectorAll('.mobile-nav-tabs,.wd-nav-mob-tab').forEach(function(e){e.hidden=true;});var pages=mobile.querySelector('.mobile-pages-menu');if(pages){pages.classList.add('wd-active');pages.hidden=false;}}
@@ -88,26 +87,39 @@
         var queued=false;function schedule(){if(!queued){queued=true;requestAnimationFrame(function(){queued=false;enhance();});}}
         new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});enhance();
         document.addEventListener('click',function(e){var link=e.target.closest('a[href="#mitkin-about-details"]');if(link){e.preventDefault();var d=document.getElementById('mitkin-about-details')||infoDialog('mitkin-about-details','О MITKIN',['Характер в деталях.','MITKIN — современная мужская классика, вдохновлённая английскими традициями.','Мы создаём одежду для мужчин, которые ценят свободу, уверенность и характер в деталях.','Продуманные силуэты и вещи, которые легко сочетать, — для города и загородной жизни.']);d.showModal();}});
-        // Category photos use the category's media, never invented product assignments.
-        var loading=false;
-        document.querySelectorAll('.whb-header .mitkin-mega-parent').forEach(function(parent){function photos(){if(loading||Array.from(document.querySelectorAll('.whb-header .mitkin-mega-category>a')).every(function(a){return a.querySelector('img');}))return;loading=true;fetch('/wp-json/wc/store/v1/products/categories?per_page=100&hide_empty=false',{credentials:'same-origin'}).then(function(r){if(!r.ok)throw Error();return r.json();}).then(function(cats){document.querySelectorAll('.whb-header .mitkin-mega-parent a').forEach(function(a){var cat=cats.find(function(c){return c.permalink===a.href;});if(cat&&cat.image&&!a.querySelector('img')){var img=document.createElement('img');img.className='mitkin-menu-photo';img.src=cat.image.src;img.alt='';img.loading='lazy';a.prepend(img);}});}).catch(function(){loading=false;});}parent.addEventListener('mouseenter',photos,{once:true});parent.addEventListener('focusin',photos,{once:true});setTimeout(photos,400);});
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
-/* Header/menu page links never enter delegated AJAX/PJAX navigation. */
+/* Text-only click menus. Page links always use full document navigation. */
 (function(){
     'use strict';
-    if(window.mitkinMenuNavigation===2)return;window.mitkinMenuNavigation=2;
+    if(window.mitkinClickMenus)return;window.mitkinClickMenus=true;window.mitkinMenuNavigation=3;
+    var headers='.whb-header,.whb-clone,.whb-sticky-header';
+    function closeMenus(except){document.querySelectorAll('.mitkin-mega-parent.mitkin-menu-open').forEach(function(item){if(item!==except){item.classList.remove('mitkin-menu-open');var a=item.querySelector(':scope>a');if(a)a.setAttribute('aria-expanded','false');}});}
+    function init(){
+        document.querySelectorAll('.mitkin-mega-parent').forEach(function(item){
+            if(!item.closest(headers))return;
+            item.classList.remove('wd-event-hover','wd-event-click','wd-opened');item.classList.add('mitkin-click-menu');
+            item.querySelectorAll('.wd-dropdown-menu img').forEach(function(img){img.remove();});
+            var a=item.querySelector(':scope>a'),menu=item.querySelector(':scope>.wd-dropdown-menu');if(!a||!menu)return;
+            if(!a.dataset.mitkinCatalogHref){a.dataset.mitkinCatalogHref=a.href;a.href='#';a.setAttribute('role','button');a.setAttribute('aria-haspopup','true');a.setAttribute('aria-expanded','false');}
+            var list=menu.querySelector('.wd-sub-menu');
+            if(list&&!list.querySelector('.mitkin-menu-all')){var li=document.createElement('li'),all=document.createElement('a');li.className='mitkin-menu-all';all.href=a.dataset.mitkinCatalogHref;all.textContent=/новинки/i.test(a.textContent)?'Все новинки':'Вся одежда';li.append(all);list.prepend(li);}
+        });
+    }
+    function boot(){init();var queued=false;new MutationObserver(function(){if(!queued){queued=true;requestAnimationFrame(function(){queued=false;init();});}}).observe(document.body,{childList:true,subtree:true});}
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
     window.addEventListener('click',function(event){
         if(!(event.target instanceof Element))return;
-        var link=event.target.closest('.whb-header .wd-nav a,.whb-clone .wd-nav a,.whb-sticky-header .wd-nav a,.whb-header .site-logo a,.whb-clone .site-logo a,.whb-sticky-header .site-logo a,.mobile-nav .mobile-pages-menu a');
-        if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return;
-        var href=link.getAttribute('href');
-        if(!href||href==='#')return;
-        var target=new URL(href,location.href);
-        if(!/^https?:$/.test(target.protocol))return;
+        var link=event.target.closest('a'),toggle=link&&link.matches('.mitkin-mega-parent>a')&&link.closest(headers);
+        if(toggle&&event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();event.stopImmediatePropagation();var item=link.parentElement,open=!item.classList.contains('mitkin-menu-open');closeMenus(item);item.classList.toggle('mitkin-menu-open',open);link.setAttribute('aria-expanded',String(open));return;}
+        if(!event.target.closest('.mitkin-mega-parent'))closeMenus();
+        if(!link||!link.matches('.wd-nav a,.site-logo a,.mobile-nav .mobile-pages-menu a')||(!link.closest(headers)&&!link.closest('.mobile-nav'))||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return;
+        var href=link.getAttribute('href');if(!href||href==='#')return;
+        var target=new URL(href,location.href);if(!/^https?:$/.test(target.protocol))return;
         event.preventDefault();event.stopImmediatePropagation();
         if(target.origin===location.origin&&target.pathname===location.pathname&&target.search===location.search&&target.hash){location.hash=target.hash;return;}
         location.assign(target.href);
     },true);
+    window.addEventListener('keydown',function(event){if(event.key==='Escape'){var a=document.querySelector('.mitkin-menu-open>a');closeMenus();if(a)a.focus();}if(event.key===' '&&event.target.matches('.mitkin-mega-parent>a')){event.preventDefault();event.target.click();}},true);
 })();

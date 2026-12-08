@@ -20,29 +20,9 @@ add_filter( 'gettext_woocommerce', function ( $translated, $text ) {
 	return 'Checkout' === $text ? 'Оформить заказ' : $translated;
 }, 30, 2 );
 
-/** Scope category choices to the products in the current archive, like native attribute counts. */
-add_action( 'elementor/frontend/widget/before_render', function ( $widget ) {
-	if ( 'wd_product_filters' !== $widget->get_name() || ! is_product_category() ) { return; }
-	$term = get_queried_object();
-	if ( ! $term instanceof WP_Term ) { return; }
-	$products = wc_get_products( array( 'status' => 'publish', 'category' => array( $term->slug ), 'visibility' => 'catalog', 'limit' => -1, 'return' => 'ids' ) );
-	$GLOBALS['mitkin_filter_category_terms'] = $products ? wp_get_object_terms( $products, 'product_cat', array( 'fields' => 'ids' ) ) : array();
-	add_filter( 'wp_list_categories', 'mitkin_filter_category_terms', 20, 2 );
-} );
-function mitkin_filter_category_terms( $output, $args ) {
-	if ( 'product_cat' !== ( $args['taxonomy'] ?? '' ) || ! empty( $args['hierarchical'] ) || ! isset( $GLOBALS['mitkin_filter_category_terms'] ) || is_wp_error( $GLOBALS['mitkin_filter_category_terms'] ) ) { return $output; }
-	$allowed = array_map( 'intval', $GLOBALS['mitkin_filter_category_terms'] );
-	// The configured flat list contains sibling <li> nodes. Do not alter native taxonomy queries/caches.
-	return preg_replace_callback( '/<li\b(?=[^>]*\bcat-item-(\d+)\b)[^>]*>.*?<\/li>/s', function ( $match ) use ( $allowed ) {
-		return in_array( (int) $match[1], $allowed, true ) ? $match[0] : '';
-	}, $output );
-}
-add_action( 'elementor/frontend/widget/after_render', function ( $widget ) {
-	if ( 'wd_product_filters' === $widget->get_name() ) {
-		remove_filter( 'wp_list_categories', 'mitkin_filter_category_terms', 20 );
-		unset( $GLOBALS['mitkin_filter_category_terms'] );
-	}
-} );
+/* Archive filters deliberately use WoodMart/WooCommerce's native contextual queries.
+ * Do not query products or install global taxonomy filters from Elementor render hooks.
+ */
 
 /** Server-render submenu photography so its layout is ready on the first hover. */
 add_filter( 'nav_menu_item_title', function ( $title, $item ) {

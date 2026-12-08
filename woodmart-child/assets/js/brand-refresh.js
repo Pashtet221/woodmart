@@ -94,14 +94,20 @@
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
-/* Header category links always perform native navigation, independent of shop PJAX state. */
+/* Header/menu page links never enter delegated AJAX/PJAX navigation. */
 (function(){
     'use strict';
-    if(window.mitkinMenuNavigation)return;window.mitkinMenuNavigation=true;
-    document.addEventListener('click',function(event){
-        var link=event.target.closest('.whb-header .mitkin-mega-category>a');
-        if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-        // Keep the anchor's default action; prevent delegated shop/PJAX handlers from replacing it.
-        event.stopPropagation();
+    if(window.mitkinMenuNavigation===2)return;window.mitkinMenuNavigation=2;
+    window.addEventListener('click',function(event){
+        if(!(event.target instanceof Element))return;
+        var link=event.target.closest('.whb-header .wd-nav a,.whb-clone .wd-nav a,.whb-sticky-header .wd-nav a,.whb-header .site-logo a,.whb-clone .site-logo a,.whb-sticky-header .site-logo a,.mobile-nav .mobile-pages-menu a');
+        if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return;
+        var href=link.getAttribute('href');
+        if(!href||href==='#')return;
+        var target=new URL(href,location.href);
+        if(!/^https?:$/.test(target.protocol))return;
+        event.preventDefault();event.stopImmediatePropagation();
+        if(target.origin===location.origin&&target.pathname===location.pathname&&target.search===location.search&&target.hash){location.hash=target.hash;return;}
+        location.assign(target.href);
     },true);
 })();

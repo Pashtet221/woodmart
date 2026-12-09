@@ -64,48 +64,6 @@ body .mitkin-checkout .form-row .input-text:focus,body .mitkin-checkout select:f
 /* Only the outfit page's outer gutters: the plugin owns its cards and internal composition. */
 body.page-id-2185 #main-content{width:100%;max-width:none;padding-inline:0;}
 @media(min-width:768px){body.page-id-2185 .elementor-element-mlpage1{width:100%;max-width:none;padding-inline:15px;}body.page-id-2185 .elementor-element-mlpage1>.e-con-inner{max-width:none;width:100%;}}
-/* Shared card controls and compact merchandising headings. */
-body .elementor .mk-state-card .mk-state-media .mk-gallery-arrow,
-body .elementor .mk-state-card.mk-card-expanded .mk-state-media .mk-gallery-arrow{top:50%!important;transform:translateY(-50%)!important;}
-@media(min-width:768px){
- body.home .elementor-element-0000018 .elementor-heading-title,body.home .elementor-element-000001d .elementor-heading-title{font-size:32px!important;line-height:1.15!important;}
- body .ml-looks .ml-card-price{font:600 17px/1.2 "Times New Roman",serif!important;}
- body .ml-looks .ml-card-price strong,body .ml-looks .ml-card-price del{font-size:inherit!important;}
-}
-body .ml-dialog h2{font-size:28px!important;line-height:1.2!important;}
-body .ml-dialog .ml-subtitle{font-size:18px!important;}
-body .ml-dialog .ml-offer{display:none!important;}
-body .ml-dialog .ml-totals{background:#fff!important;}
-body .ml-dialog .ml-add:disabled{opacity:.45!important;cursor:not-allowed;}
-body .ml-cover .ml-cover-dots{display:none!important;}
-body .ml-cover,body .ml-look-photo{position:relative;}
-body .mitkin-look-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:36px;height:44px;min-height:0;padding:0;background:transparent!important;color:#222427;border:0;font:32px/1 Arial,sans-serif;opacity:0;transition:opacity .15s;}
-body .mitkin-look-arrow-prev{left:6px;}body .mitkin-look-arrow-next{right:6px;}
-body .ml-cover:hover>.mitkin-look-arrow,body .ml-cover:focus-within>.mitkin-look-arrow,body .ml-look-photo:hover>.mitkin-look-arrow,body .ml-look-photo:focus-within>.mitkin-look-arrow{opacity:1;}
-body .ml-card .mitkin-look-title{font:inherit;color:inherit;background:transparent;border:0;padding:0;text-align:inherit;min-height:0;text-transform:none;}
-body .ml-cover .ml-slide{cursor:pointer;}
-@media(hover:none){body .mitkin-look-arrow{opacity:1;}}
-@media(max-width:767px){body.home .mk-state-card{padding-bottom:44px!important;}body.home .elementor .elementor-element .mk-state-card .mk-card-price-row>.mk-card-open{position:absolute!important;bottom:0;right:4px;width:40px!important;margin:0!important;}}
-/* Same expanded filter groups on each archive; WooCommerce supplies context-aware values. */
-body .elementor-element-mfilter .wd-pf-dropdown{position:static!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;box-shadow:none!important;width:100%!important;background:#fff!important;}
-body .elementor-element-mfilter .wd-pf-title{padding-bottom:10px;font-weight:600;}
-body .elementor-element-mfilter .wd-pf-title:after{display:none;}
-body .elementor-element-mfilter .wd-pf-element{width:100%;margin-bottom:20px;border-bottom:1px solid #eee;padding-bottom:16px;}
-body .elementor-element-mfilter .wd-scroll-content{max-height:230px;}
-body .elementor-element-mfilter .wd-pf-categories .children{padding-inline-start:16px;}
-body .mobile-nav .mitkin-menu-photo,body .mobile-nav .wd-nav-mob-tab,body .mobile-nav .mobile-categories-menu,body .mobile-nav .wd-compare-btn{display:none!important;}
-body .mobile-nav .mobile-pages-menu{display:block!important;}
-body .mitkin-info-dialog{width:min(560px,calc(100vw - 32px));max-height:85svh;padding:32px;border:1px solid #dedede;background:#fff;color:#222427;}
-body .mitkin-info-dialog::backdrop{background:#0007;}
-body .mitkin-info-dialog h2{font:400 30px/1.2 "Times New Roman",serif;}
-body .mitkin-info-close{float:right;padding:0;min-height:28px;background:transparent;color:inherit;border:0;font-size:26px;}
-body .mobile-nav .menu-item-compare{display:none!important;}
-@media(min-width:768px){body .elementor .elementor-element .ml-looks .ml-card .ml-card-price{font:600 17px/1.2 "Times New Roman",serif!important;}}
-/* Elementor's legacy scoped rules include an extra element class and override generic controls. */
-html body .elementor .elementor-element.elementor-element-39a8a80 .mk-state-card .mk-state-media>.mk-gallery-arrow,
-html body #collection .mk-state-card .mk-state-media>.mk-gallery-arrow{top:50%!important;transform:translateY(-50%)!important;}
-
-@media(min-width:768px){body .elementor .elementor-element .ml-looks .ml-card .ml-card-heading>h3,body .elementor .elementor-element .ml-looks .ml-card .ml-card-body>h3{font:600 21px/1.2 "Times New Roman",serif!important;}}
 
 /* Compact, text-only menus open exclusively on click. */
 body :is(.whb-header,.whb-clone,.whb-sticky-header) .mitkin-mega-parent.mitkin-click-menu{position:relative!important;}

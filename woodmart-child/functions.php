@@ -21,4 +21,3 @@ require_once get_stylesheet_directory() . '/inc/single-product.php';
 require_once get_stylesheet_directory() . '/inc/product-extras.php';
 require_once get_stylesheet_directory() . '/inc/product-discovery.php';
 require_once get_stylesheet_directory() . '/inc/brand-refresh.php';
-require_once get_stylesheet_directory() . '/inc/checkout-delivery.php';

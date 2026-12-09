@@ -21,7 +21,7 @@ if ( ! $checkout->is_registration_enabled() && $checkout->is_registration_requir
 ?>
 	<div class="mitkin-checkout-heading">
 		<h1><?php esc_html_e( 'Оформление заказа', 'woodmart-child' ); ?></h1>
-		<details class="mitkin-checkout-secure"><summary><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/></svg> <?php esc_html_e( 'Безопасное оформление', 'woodmart-child' ); ?></summary><p>Соединение с сайтом защищено HTTPS. Для онлайн-оплаты вы перейдёте на защищённую страницу платёжного сервиса. Доступный способ оплаты можно выбрать в блоке «Оплата».</p></details>
+		<p class="mitkin-checkout-secure"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/></svg> <?php esc_html_e( 'Безопасное оформление', 'woodmart-child' ); ?></p>
 	</div>
 	<div class="mitkin-checkout-body">
 	<form name="checkout" method="post" class="checkout woocommerce-checkout mitkin-checkout-form" action="<?php echo esc_url( apply_filters( 'woocommerce_get_checkout_url', wc_get_checkout_url() ) ); ?>" enctype="multipart/form-data" aria-label="<?php esc_attr_e( 'Checkout', 'woocommerce' ); ?>">

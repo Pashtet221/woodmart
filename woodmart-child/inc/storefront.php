@@ -66,7 +66,7 @@ add_filter( 'woocommerce_get_script_data', 'mitkin_storefront_script_data', 20, 
 
 /** Rename the label only while the mini-cart template is rendering. */
 function mitkin_mini_cart_total_label( $translation, $text, $domain ) {
-	if ( 'Checkout' === $text ) { return 'ОФОРМЛЕНИЕ ЗАКАЗА'; }
+	if ( 'Checkout' === $text ) { return 'Оформление заказа'; }
 	if ( 'Subtotal:' === $text ) {
 		return 'Итого:';
 	}

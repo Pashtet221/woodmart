@@ -38,6 +38,7 @@
   margin-bottom: 28px;
 }
 .mitkin-checkout-secure {
+  text-decoration: none;
   display: flex;
   align-items: center;
   gap: 12px;

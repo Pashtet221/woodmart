@@ -33,7 +33,13 @@
         $('.wd-close-side').addClass('wd-close-side-opened');
     }
 
+    function updateCartLabel() {
+        $('.cart-widget-side .checkout,.wd-dropdown-cart .checkout').text('ОФОРМЛЕНИЕ ЗАКАЗА');
+    }
+
     $(function () {
+        updateCartLabel();
+        $(document.body).on('wc_fragments_loaded.mitkinLabel wc_fragments_refreshed.mitkinLabel added_to_cart.mitkinLabel', updateCartLabel);
         $(document.body).on('adding_to_cart.mitkin', function (event, button, data) {
             cardRequest = button && $(button).closest('.mk-state-card').length ? data : null;
             pending += 1;

@@ -221,8 +221,10 @@ function mitkin_checkout_assets() {
 	$directory = get_stylesheet_directory();
 	$uri       = get_stylesheet_directory_uri();
 	wp_enqueue_style( 'mitkin-checkout', $uri . '/assets/css/checkout.css', array( 'child-style' ), filemtime( $directory . '/assets/css/checkout.css' ) );
-	wp_enqueue_script( 'mitkin-checkout', $uri . '/assets/js/checkout.js', array( 'jquery', 'wc-checkout' ), filemtime( $directory . '/assets/js/checkout.js' ), true );
-	wp_localize_script( 'mitkin-checkout', 'mitkinCheckout', array( 'emptyCartUrl' => wc_get_page_permalink( 'shop' ), 'editNonce' => wp_create_nonce( 'woocommerce-cart' ) ) );
+	$dependencies = array( 'jquery', 'wc-checkout' );
+	if ( wp_script_is( 'cdek-map', 'enqueued' ) ) { $dependencies[] = 'cdek-map'; }
+	wp_enqueue_script( 'mitkin-checkout', $uri . '/assets/js/checkout.js', $dependencies, filemtime( $directory . '/assets/js/checkout.js' ), true );
+	wp_localize_script( 'mitkin-checkout', 'mitkinCheckout', array( 'citiesUrl' => WC_AJAX::get_endpoint( 'mitkin_checkout_cities' ), 'emptyCartUrl' => wc_get_page_permalink( 'shop' ), 'editNonce' => wp_create_nonce( 'woocommerce-cart' ) ) );
 }
 add_action( 'wp_enqueue_scripts', 'mitkin_checkout_assets', 10020 );
 

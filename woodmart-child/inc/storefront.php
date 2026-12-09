@@ -90,3 +90,9 @@ function mitkin_storefront_add_to_cart_response() {
 	}
 }
 add_action( 'wc_ajax_mitkin_add_to_cart', 'mitkin_storefront_add_to_cart_response' );
+
+/** Render the wishlist heading correctly in the initial HTML and AJAX responses. */
+function mitkin_wishlist_heading_translation( $translation, $text, $domain ) {
+	return 'Your products wishlist' === $text ? __( 'Ваш список желаний', 'woodmart-child' ) : $translation;
+}
+add_filter( 'gettext_woodmart', 'mitkin_wishlist_heading_translation', 20, 3 );

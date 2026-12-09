@@ -77,3 +77,16 @@ body :is(.whb-header,.whb-clone,.whb-sticky-header) .mitkin-mega-parent.mitkin-c
 body .mitkin-menu-all{border-bottom:1px solid #eee;margin-bottom:4px;padding-bottom:4px;}
 body :is(.whb-header,.whb-clone,.whb-sticky-header) .mitkin-mega-parent.mitkin-click-menu .wd-sub-menu>li{margin:0!important;padding:0!important;min-height:0!important;}
 body :is(.whb-header,.whb-clone,.whb-sticky-header) .mitkin-mega-parent.mitkin-click-menu .wd-sub-menu img.mitkin-menu-photo{display:none!important;}
+
+/* Shared mobile product-card action; desktop catalogue toolbar keeps its sticky behaviour. */
+@media (max-width:767px) {
+  body .mk-state-card { position:relative!important; padding-bottom:44px!important; }
+  body .elementor .elementor-element .mk-state-card .mk-card-price-row>.mk-card-open {
+    position:absolute!important; bottom:0!important; right:4px!important;
+    width:40px!important; margin:0!important;
+  }
+  body .elementor-1396 .elementor-element-dd8911d {
+    position:static!important; top:auto!important; z-index:auto!important;
+    box-shadow:none!important;
+  }
+}

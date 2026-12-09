@@ -81,6 +81,7 @@ body :is(.whb-header,.whb-clone,.whb-sticky-header) .mitkin-mega-parent.mitkin-c
 /* Shared mobile product-card action; desktop catalogue toolbar keeps its sticky behaviour. */
 @media (max-width:767px) {
   body .mk-state-card { position:relative!important; padding-bottom:44px!important; }
+  body .elementor .mk-state-card>.product-wrapper,
   body .elementor .mk-state-card .product-element-bottom,
   body .elementor .mk-state-card .mk-card-price-row { position:static!important; }
   body .elementor .elementor-element .mk-state-card .mk-card-price-row>.mk-card-open {

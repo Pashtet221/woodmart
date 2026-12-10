@@ -24,21 +24,6 @@
         window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
         document.querySelectorAll('.whb-header,.whb-clone').forEach(function(h){new MutationObserver(schedule).observe(h,{attributes:true,subtree:true,attributeFilter:['class','style']});});
         document.addEventListener('transitionend',schedule,true);sync();
-        function wake(card){
-            document.querySelectorAll('.mk-gallery-awake').forEach(function(other){if(other!==card)other.classList.remove('mk-gallery-awake');});
-            card.classList.add('mk-gallery-awake');clearTimeout(card.mkGallerySleep);
-            card.mkGallerySleep=setTimeout(function(){card.classList.remove('mk-gallery-awake');},3000);
-        }
-        document.addEventListener('pointerdown',function(e){
-            if(!matchMedia('(hover:none),(pointer:coarse)').matches)return;
-            var card=e.target.closest('.mk-state-card');
-            if(!card){document.querySelectorAll('.mk-gallery-awake').forEach(function(c){c.classList.remove('mk-gallery-awake');});return;}
-            var sleeping=!card.classList.contains('mk-gallery-awake');wake(card);
-            // A first tap on the photograph reveals controls; a second tap follows its native product link.
-            if(sleeping&&e.target.closest('.product-image-link,.mitkin-card-image a')&&!e.target.closest('button'))card.mkRevealClick=true;
-        },{passive:true});
-        document.addEventListener('click',function(e){var c=e.target.closest('.mk-state-card');if(c&&c.mkRevealClick&&e.target.closest('.product-image-link,.mitkin-card-image a')){c.mkRevealClick=false;e.preventDefault();}},true);
-        window.addEventListener('scroll',function(){document.querySelectorAll('.mk-gallery-awake').forEach(function(c){c.classList.remove('mk-gallery-awake');});},{passive:true});
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
@@ -94,4 +79,51 @@
         location.assign(target.href);
     },true);
     window.addEventListener('keydown',function(event){if(event.key==='Escape'){var a=document.querySelector('.mitkin-menu-open>a');closeMenus();if(a)a.focus();}if(event.key===' '&&event.target.matches('.mitkin-mega-parent>a')){event.preventDefault();event.target.click();}},true);
+})();
+/* Touch cards: swipe photographs, tap once to open the product or its size selector. */
+(function(){
+    'use strict';
+    if(window.mitkinMobileCardSwipe)return;window.mitkinMobileCardSwipe=true;
+    function mobile(){return matchMedia('(max-width:767px), (hover:none) and (pointer:coarse)').matches;}
+    function photo(target){
+        if(target.closest('button,input,select,label,.mk-card-overlay,.mk-card-colors,.wd-wishlist-btn,.wd-quick-view-btn'))return null;
+        return target.closest('.product-image-link,.mitkin-card-image,.mk-gallery-image');
+    }
+    var gesture=null;
+    // Legacy theme scripts must not turn a tap on a control into a gallery-hover state.
+    window.addEventListener('pointerdown',function(event){
+        if(!mobile()||!(event.target instanceof Element))return;
+        var card=event.target.closest('.mk-state-card');if(!card)return;
+        card.mkRevealClick=false;card.classList.remove('mk-gallery-awake');
+        event.stopPropagation();
+    },true);
+    window.addEventListener('touchstart',function(event){
+        gesture=null;if(!mobile()||event.touches.length!==1||!photo(event.target))return;
+        var card=event.target.closest('.mk-state-card');if(!card||!card.querySelector('.mk-gallery-next'))return;
+        gesture={card:card,x:event.touches[0].clientX,y:event.touches[0].clientY,dx:0,dy:0,swiping:false};
+    },{capture:true,passive:true});
+    window.addEventListener('touchmove',function(event){
+        if(!gesture||event.touches.length!==1)return;
+        gesture.dx=event.touches[0].clientX-gesture.x;gesture.dy=event.touches[0].clientY-gesture.y;
+        if(Math.abs(gesture.dy)>Math.abs(gesture.dx)&&!gesture.swiping){gesture=null;return;}
+        if(Math.abs(gesture.dx)>12&&Math.abs(gesture.dx)>Math.abs(gesture.dy)){gesture.swiping=true;event.preventDefault();}
+    },{capture:true,passive:false});
+    window.addEventListener('touchend',function(){
+        if(!gesture)return;var g=gesture;gesture=null;
+        if(!g.swiping||Math.abs(g.dx)<35)return;
+        g.card.mkSwipedAt=Date.now();
+        var arrow=g.card.querySelector(g.dx<0?'.mk-gallery-next':'.mk-gallery-prev');
+        if(arrow)arrow.click();
+    },{capture:true,passive:true});
+    window.addEventListener('touchcancel',function(){gesture=null;},{passive:true});
+    window.addEventListener('click',function(event){
+        if(!mobile()||!(event.target instanceof Element))return;
+        var card=event.target.closest('.mk-state-card');if(!card)return;
+        card.mkRevealClick=false;
+        if(!photo(event.target))return;
+        event.preventDefault();event.stopImmediatePropagation();
+        if(Date.now()-(card.mkSwipedAt||0)<600)return;
+        var link=card.querySelector('.product-image-link,.mitkin-card-image a');
+        if(link&&link.href)location.assign(link.href);
+    },true);
 })();

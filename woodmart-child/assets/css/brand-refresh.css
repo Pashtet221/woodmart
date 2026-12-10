@@ -102,3 +102,15 @@ body .mobile-nav .mobile-pages-menu>.mitkin-mobile-parent>.wd-sub-menu{display:n
 body .mobile-nav .mobile-pages-menu>.mitkin-mobile-parent.mitkin-mobile-open>.wd-sub-menu{display:block!important;}
 body .mobile-nav .mobile-pages-menu>.mitkin-mobile-parent>.wd-sub-menu>li>a{padding:12px 24px!important;font:400 16px/1.4 "Times New Roman",serif;color:#303236;}
 body .mobile-nav .mobile-pages-menu>.mitkin-mobile-parent>.wd-nav-opener{display:none!important;}
+/* Mobile product cards use swipes; the bag remains aligned with the price. */
+@media (max-width:767px), (hover:none) and (pointer:coarse) {
+ body .mk-state-card .mk-gallery-arrow,body .mk-state-card.mk-gallery-awake .mk-gallery-arrow{display:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;}
+ body.home .mk-state-card,body .elementor .mk-state-card{padding-bottom:0!important;}
+ body.home .elementor .elementor-element .mk-state-card .mk-card-price-row>button.mk-card-open,
+ body .elementor .elementor-element .mk-state-card .mk-card-price-row>button.mk-card-open{position:static!important;inset:auto!important;margin:0 0 0 auto!important;flex:0 0 36px!important;align-self:center!important;width:36px!important;height:36px!important;min-height:36px!important;padding:4px!important;}
+ body .elementor .elementor-element .mk-state-card .mk-card-price-row.mk-card-price-row{display:grid!important;grid-template-columns:minmax(0,1fr) 36px!important;align-items:center!important;width:100%!important;}
+ body .mk-state-card .mk-card-price-row>.mk-card-colors{grid-column:1/-1;grid-row:2;}
+ body .mk-state-card .mk-card-price-row>.mk-card-open{grid-column:2;grid-row:1;}
+ body .mk-state-card .mk-card-price-row>.mitkin-card-price,body .mk-state-card .mk-card-price-row>.price{grid-column:1;grid-row:1;}
+ body .mk-state-card .mk-state-media{touch-action:pan-y pinch-zoom;}
+}

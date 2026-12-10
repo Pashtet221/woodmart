@@ -282,7 +282,7 @@ function mitkin_checkout_order_button_text( $text ) {
 		return __( 'Оформить заказ', 'woodmart-child' );
 	}
 	if ( 'yookassa_epl' === $method ) {
-		return __( 'Перейти к оплате', 'woodmart-child' );
+		return __( 'Оформить заказ', 'woodmart-child' );
 	}
 	return $text;
 }

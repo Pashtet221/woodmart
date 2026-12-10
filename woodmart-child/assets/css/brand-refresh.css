@@ -114,3 +114,13 @@ body .mobile-nav .mobile-pages-menu>.mitkin-mobile-parent>.wd-nav-opener{display
  body .mk-state-card .mk-card-price-row>.mitkin-card-price,body .mk-state-card .mk-card-price-row>.price{grid-column:1;grid-row:1;}
  body .mk-state-card .mk-state-media{touch-action:pan-y pinch-zoom;}
 }
+/* Native sorting dropdown: clear chevron, no underlined field styling. */
+body .woocommerce-ordering select.orderby{
+ border:0!important;box-shadow:none!important;text-decoration:none!important;
+ appearance:none!important;-webkit-appearance:none!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 5 5 5 5-5' fill='none' stroke='%23303236' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+ background-repeat:no-repeat!important;background-position:right 8px center!important;background-size:16px 16px!important;
+ padding-inline-end:34px!important;cursor:pointer;
+}
+body .woocommerce-ordering select.orderby:focus-visible{outline:2px solid #303236;outline-offset:3px;}
+@media(max-width:768.98px){body .woocommerce-ordering.wd-ordering-mb-icon select.orderby{background-image:none!important;padding:0!important;}}

@@ -34,6 +34,7 @@
                 });
             }
             var submit = form.querySelector('.b-unisender-form__submit-button');
+            if (submit) submit.textContent = 'Получить приглашение';
             if (submit && submit.tagName !== 'BUTTON') {
                 submit.setAttribute('role', 'button');
                 submit.tabIndex = 0;

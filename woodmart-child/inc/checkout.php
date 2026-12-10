@@ -224,7 +224,7 @@ function mitkin_checkout_assets() {
 	$dependencies = array( 'jquery', 'wc-checkout' );
 	if ( wp_script_is( 'cdek-map', 'enqueued' ) ) { $dependencies[] = 'cdek-map'; }
 	wp_enqueue_script( 'mitkin-checkout', $uri . '/assets/js/checkout.js', $dependencies, filemtime( $directory . '/assets/js/checkout.js' ), true );
-	wp_localize_script( 'mitkin-checkout', 'mitkinCheckout', array( 'citiesUrl' => WC_AJAX::get_endpoint( 'mitkin_checkout_cities' ), 'emptyCartUrl' => wc_get_page_permalink( 'shop' ), 'editNonce' => wp_create_nonce( 'woocommerce-cart' ) ) );
+	wp_localize_script( 'mitkin-checkout', 'mitkinCheckout', array( 'inlineOfficeReset' => true, 'citiesUrl' => WC_AJAX::get_endpoint( 'mitkin_checkout_cities' ), 'emptyCartUrl' => wc_get_page_permalink( 'shop' ), 'editNonce' => wp_create_nonce( 'woocommerce-cart' ) ) );
 }
 add_action( 'wp_enqueue_scripts', 'mitkin_checkout_assets', 10020 );
 
@@ -238,7 +238,7 @@ function mitkin_checkout_is_address_field( $key, $field ) {
 /** Native package/rate markup includes shipping_method[], rate hooks and carrier pickup widgets. */
 function mitkin_checkout_shipping_methods() {
 	?>
-	<div class="mitkin-checkout-shipping-methods">
+	<div class="mitkin-checkout-shipping-methods" data-mitkin-shipping-key="<?php echo esc_attr( mitkin_checkout_shipping_key() ); ?>">
 		<?php if ( WC()->cart && WC()->cart->needs_shipping() ) : ?>
 			<table class="mitkin-shipping-table"><tbody>
 				<?php do_action( 'woocommerce_review_order_before_shipping' ); ?>
@@ -262,9 +262,11 @@ function mitkin_checkout_fragments( $fragments ) {
 		return $fragments;
 	}
 
-	ob_start();
-	mitkin_checkout_shipping_methods();
-	$fragments['.mitkin-checkout-shipping-methods'] = ob_get_clean();
+	if ( ! mitkin_checkout_shipping_panel_unchanged() ) {
+		ob_start();
+		mitkin_checkout_shipping_methods();
+		$fragments['.mitkin-checkout-shipping-methods'] = ob_get_clean();
+	}
 	ob_start();
 	mitkin_checkout_place_order();
 	$fragments['.mitkin-checkout-place-order'] = ob_get_clean();

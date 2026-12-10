@@ -100,6 +100,10 @@
 
     function decorateMethods() {
         var $form = $('.mitkin-checkout-form');
+        var shippingKey = $form.find('.mitkin-checkout-shipping-methods').attr('data-mitkin-shipping-key') || '';
+        var $key = $form.find('input[name="mitkin_shipping_key"]');
+        if (!$key.length) $key = $('<input>',{type:'hidden',name:'mitkin_shipping_key'}).appendTo($form);
+        $key.val(shippingKey);
         // Known gateway IDs only; WooCommerce still owns availability and submission.
         var labels = {cod: 'Оформить заказ', yookassa_epl: 'Оформить заказ'};
         var method = $form.find('input[name="payment_method"]:checked').val();
@@ -257,7 +261,7 @@
             list.id=input.id+'-suggestions';list.className='mitkin-city-list';list.hidden=true;list.setAttribute('role','listbox');input.after(list);
             input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('aria-controls',list.id);input.setAttribute('aria-expanded','false');input.autocomplete='off';
             function close(){list.hidden=true;input.setAttribute('aria-expanded','false');}
-            function commit(){clearTimeout(refresh);if(list.contains(document.activeElement)||input.value===committed)return;committed=input.value;$('.cdek-office-code').val('');$('.cdek-office-info').remove();if(window.cdek&&window.cdek.saver){var destination=committed;$.post(window.cdek.saver,{code:null}).always(function(){if(committed===destination)$(document.body).trigger('update_checkout');});}else $(document.body).trigger('update_checkout');}
+            function commit(){clearTimeout(refresh);if(list.contains(document.activeElement)||input.value===committed)return;committed=input.value;$('.cdek-office-code').val('');$('.cdek-office-info').remove();if(window.mitkinCheckout&&mitkinCheckout.inlineOfficeReset){$(document.body).trigger('update_checkout');}else if(window.cdek&&window.cdek.saver){var destination=committed;$.post(window.cdek.saver,{code:null}).always(function(){if(committed===destination)$(document.body).trigger('update_checkout');});}else $(document.body).trigger('update_checkout');}
             function choose(city){input.value=city.city;var region=document.getElementById(input.id.replace('_city','_state'));if(region&&city.region)region.value=city.region;close();input.focus();commit();}
             input.addEventListener('change',function(e){e.stopPropagation();commit();});
             input.addEventListener('keydown',function(e){

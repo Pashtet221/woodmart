@@ -60,3 +60,45 @@ function mitkin_checkout_cities() {
 	wp_send_json_success( $items );
 }
 add_action( 'wc_ajax_mitkin_checkout_cities', 'mitkin_checkout_cities' );
+
+/** Clear the carrier's own pickup session value inside the nonce-verified review update. */
+function mitkin_checkout_reset_office_during_review( $posted ) {
+	parse_str( $posted, $fields );
+	if ( ! WC()->session || ! WC()->customer || ! class_exists( '\Cdek\Config' ) ) { return; }
+	$prefix = ! empty( $fields['ship_to_different_address'] ) && ! wc_ship_to_billing_address_only() ? 'shipping_' : 'billing_';
+	foreach ( array( 'city', 'state', 'postcode', 'country' ) as $part ) {
+		$name = $prefix . $part;
+		if ( ! isset( $fields[ $name ] ) || ! is_string( $fields[ $name ] ) ) { continue; }
+		$getter = 'get_' . $name;
+		if ( trim( wc_clean( $fields[ $name ] ) ) !== trim( WC()->customer->$getter( 'edit' ) ) ) {
+			WC()->session->set( \Cdek\Config::DELIVERY_NAME . '_office_code', '' );
+			break;
+		}
+	}
+}
+add_action( 'woocommerce_checkout_update_order_review', 'mitkin_checkout_reset_office_during_review', 1 );
+
+/** Reuse only an unchanged CDEK shipping panel; native totals/payment always recalculate. */
+function mitkin_checkout_shipping_key() {
+	if ( ! WC()->cart || ! WC()->cart->needs_shipping() || ! WC()->session ) { return ''; }
+	$packages = WC()->shipping()->get_packages();
+	if ( ! $packages ) { return ''; }
+	$data = array( WC()->customer->get_is_vat_exempt(), WC()->cart->display_prices_including_tax(), get_locale(), get_woocommerce_currency(), WC()->session->get( 'chosen_shipping_methods' ), WC()->customer->get_billing_city( 'edit' ), WC()->customer->get_shipping_city( 'edit' ) );
+	foreach ( $packages as $package ) {
+		if ( empty( $package['rates'] ) ) { return ''; }
+		$rates = array();
+		foreach ( $package['rates'] as $rate ) {
+			// Other carriers may render cart-dependent custom fields: keep their native refresh.
+			if ( 'official_cdek' !== $rate->get_method_id() ) { return ''; }
+			$rates[] = array( $rate->get_id(), $rate->get_label(), $rate->get_cost(), $rate->get_taxes(), $rate->get_meta_data() );
+		}
+		$data[] = array( $package['destination'] ?? array(), $rates );
+	}
+	return hash( 'sha256', wp_json_encode( $data ) );
+}
+function mitkin_checkout_shipping_panel_unchanged() {
+	$key = mitkin_checkout_shipping_key();
+	if ( ! $key || empty( $_POST['post_data'] ) || ! is_string( $_POST['post_data'] ) ) { return false; } // Context only; WooCommerce validates the enclosing review request.
+	parse_str( wp_unslash( $_POST['post_data'] ), $fields );
+	return isset( $fields['mitkin_shipping_key'] ) && is_string( $fields['mitkin_shipping_key'] ) && hash_equals( $key, $fields['mitkin_shipping_key'] );
+}

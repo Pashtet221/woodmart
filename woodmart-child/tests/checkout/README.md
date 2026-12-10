@@ -37,3 +37,14 @@ node wp-content/themes/woodmart-child/tests/checkout/delivery.cjs
 ```
 
 Проверяет изоляцию кеша по городу/корзине/аккаунту, нативный тип HTTP-заголовков при попадании в кеш (регрессия PHP 8), запрет кеширования заказов/ошибок, подсказки, единственный пересчёт и передачу координат карте. Подсказки и ПВЗ в браузерном тесте — фикстуры; доступность внешнего СДЭК проверяется отдельно на хостинге.
+
+Проверка оптимизации обновлений (после seed, только локально):
+
+```sh
+wp eval-file wp-content/themes/woodmart-child/tests/checkout/performance.php
+node wp-content/themes/woodmart-child/tests/checkout/delivery.cjs
+node wp-content/themes/woodmart-child/tests/checkout/cart-edit.cjs
+node wp-content/themes/woodmart-child/tests/checkout/cart-undo.cjs
+```
+
+Сброс ПВЗ при смене города выполняется внутри нативного `update_order_review` вместо отдельного последовательного запроса. Для неизменившейся панели СДЭК пропускается только повторный рендер HTML: расчёт итогов, доступность оплаты и проверка заказа остаются нативными. Изменение города, тарифа, цены, налогов, выбранного ПВЗ или валюты обновляет панель; для других служб доставки оптимизация не применяется.

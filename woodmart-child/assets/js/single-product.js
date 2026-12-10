@@ -83,6 +83,10 @@
                 $page.find('.mitkin-product-gallery').removeClass('mitkin-product-gallery--single');
             }
             $matching.addClass('mitkin-variant-photo');
+            if (matchMedia('(max-width:767px)').matches) {
+                var gallery = $page.find('.mitkin-product-gallery')[0];
+                gallery.scrollTo({left:gallery.scrollLeft + $matching[0].getBoundingClientRect().left - gallery.getBoundingClientRect().left,behavior:'smooth'});
+            }
         }
         $page.find('.mitkin-product-purchase form.variations_form').on('found_variation',function (event,variation) {
             if (variation.price_html) {
@@ -92,13 +96,41 @@
             if (variation.image && variation.image.src) image({src:variation.image.src,srcset:variation.image.srcset,full:variation.image.full_src,alt:variation.image.alt});
         }).on('reset_data',function () {$price.html(originalPrice);resetVariantPhoto();});
         var dialog = $page.find('.mitkin-product-lightbox')[0];
+        var activePhoto = 0, returnFocus = null, touchX = null;
+        function photos() { return $page.find('.mitkin-product-gallery > .mitkin-product-photo').toArray(); }
+        function showPhoto(index) {
+            var items = photos();
+            if (!items.length || !dialog) return;
+            activePhoto = (index + items.length) % items.length;
+            var item = items[activePhoto];
+            $(dialog).find('img').attr({src:item.href,alt:$(item).find('img').attr('alt') || ''});
+            $(dialog).find('.mitkin-photo-counter').text((activePhoto + 1) + ' / ' + items.length);
+            $(dialog).find('.mitkin-photo-prev,.mitkin-photo-next').prop('hidden',items.length < 2);
+        }
         $page.on('click','.mitkin-product-photo',function (event) {
             if (!dialog || !dialog.showModal) return;
-            event.preventDefault();
-            $(dialog).find('img').attr({src:this.href,alt:$(this).find('img').attr('alt')});
-            dialog.showModal();
+            event.preventDefault();returnFocus = this;
+            showPhoto(photos().indexOf(this));
+            if (!dialog.open) dialog.showModal();
         });
         $page.on('click','.mitkin-close-photo',function () {dialog.close();});
-        $(dialog).on('click',function (event) {if(event.target===dialog)dialog.close();});
+        $(dialog).on('click',function (event) {if(event.target===dialog)dialog.close();})
+            .on('click','.mitkin-photo-prev',function(){showPhoto(activePhoto-1);})
+            .on('click','.mitkin-photo-next',function(){showPhoto(activePhoto+1);})
+            .on('keydown',function(event){
+                if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();showPhoto(activePhoto+(event.key==='ArrowRight'?1:-1));}
+            }).on('close',function(){if(returnFocus&&returnFocus.isConnected)returnFocus.focus({preventScroll:true});});
+        if(dialog){
+            dialog.addEventListener('touchstart',function(event){touchX=event.touches[0].clientX;},{passive:true});
+            dialog.addEventListener('touchend',function(event){if(touchX===null)return;var delta=event.changedTouches[0].clientX-touchX;touchX=null;if(Math.abs(delta)>45)showPhoto(activePhoto+(delta<0?1:-1));},{passive:true});
+        }
+        function cartState(){
+            $page.find('.mitkin-product-purchase form.variations_form').each(function(){
+                var ready=Array.from(this.querySelectorAll('select')).every(function(select){return !!select.value;});
+                $(this).find('.single_add_to_cart_button').toggleClass('mitkin-awaiting-size',!ready);
+            });
+        }
+        $page.find('.mitkin-product-purchase form.variations_form').on('change found_variation reset_data',cartState);
+        cartState();
     });
 })(jQuery);

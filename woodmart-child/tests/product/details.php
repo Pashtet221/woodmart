@@ -12,6 +12,9 @@ $product->set_attributes( $attributes );
 $GLOBALS['product'] = $product;
 ob_start(); mitkin_product_details_table(); $html = ob_get_clean();
 foreach ( array( 'Состав', 'Артикул', 'Крой', 'Сезон', 'Уход', 'UNIT-MIT-042', '98% хлопок, 2% эластан', 'Классический крой', 'Весна / Осень', 'Ручная стирка, Не отбеливать' ) as $text ) { mitkin_details_assert( false !== strpos( $html, $text ), 'Missing: ' . $text ); }
+$product->update_meta_data( '_mitkin_declaration_url', 'https://example.invalid/declaration.pdf' );
+ob_start(); mitkin_product_details_table(); $document_html = ob_get_clean();
+mitkin_details_assert( false !== strpos( $document_html, 'https://example.invalid/declaration.pdf' ) && false !== strpos( $document_html, 'Декларация соответствия' ), 'Product declaration link missing.' );
 $product->set_attributes( array() );
 mitkin_details_assert( 'Информация уточняется' === mitkin_product_detail_value( $product, array( 'care' ) ), 'Invented care instruction.' );
 $tabs = mitkin_product_information_tabs( array( 'brand' => array( 'title' => 'Фирменные детали' ), 'reviews' => array( 'title' => 'Отзывы' ) ) );

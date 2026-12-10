@@ -45,18 +45,23 @@ function mitkin_product_details_table( $include_care = true ) {
 		__( 'Артикул', 'woodmart-child' ) => $product->get_sku() ?: __( 'Не указан', 'woodmart-child' ),
 		__( 'Крой', 'woodmart-child' ) => mitkin_product_detail_value( $product, array( 'fit', 'cut', 'крой', 'посадка' ) ),
 		__( 'Сезон', 'woodmart-child' ) => mitkin_product_detail_value( $product, array( 'season', 'сезон' ) ),
-		__( 'Уход', 'woodmart-child' ) => mitkin_product_detail_value( $product, array( 'care', 'уход', 'уход за изделием' ) ),
+		__( 'Уход за изделием', 'woodmart-child' ) => mitkin_product_detail_value( $product, array( 'care', 'уход', 'уход за изделием' ) ),
 	);
-	if ( false === $include_care ) { unset( $rows[ __( 'Уход', 'woodmart-child' ) ] ); }
+	if ( false === $include_care ) { unset( $rows[ __( 'Уход за изделием', 'woodmart-child' ) ] ); }
 	echo '<table class="mitkin-product-specifications"><tbody>';
 	foreach ( $rows as $label => $value ) {
 		echo '<tr><th scope="row">' . esc_html( $label ) . '</th><td>' . esc_html( $value ) . '</td></tr>';
 	}
+	$declaration = $product->get_meta( '_mitkin_declaration_url' );
+	echo '<tr><th scope="row">' . esc_html__( 'Разрешительная документация', 'woodmart-child' ) . '</th><td>';
+	if ( $declaration ) { echo '<a href="' . esc_url( $declaration ) . '" target="_blank" rel="noopener">' . esc_html__( 'Декларация соответствия', 'woodmart-child' ) . '</a>'; }
+	else { echo esc_html__( 'Документ пока не добавлен', 'woodmart-child' ); }
+	echo '</td></tr>';
 	echo '</tbody></table>';
 }
 
 function mitkin_product_delivery_details() {
-	$delivery = get_page_by_path( 'delivery-payment' );
+	$delivery = get_page_by_path( 'delivery-and-payment' );
 	$returns = get_page_by_path( 'refund_returns' );
 	echo '<p>' . esc_html__( 'Выберите доставку в пункт выдачи СДЭК или курьером при оформлении заказа. Доступные способы, стоимость и срок рассчитываются для вашего города.', 'woodmart-child' ) . '</p>';
 	foreach ( array( array( $delivery, __( 'Доставка и оплата', 'woodmart-child' ) ), array( $returns, __( 'Обмен и возврат', 'woodmart-child' ) ) ) as $link ) {
@@ -79,3 +84,13 @@ function mitkin_product_information_tabs( $tabs ) {
 	return woocommerce_sort_product_tabs( $tabs );
 }
 add_filter( 'woocommerce_product_tabs', 'mitkin_product_information_tabs', 100 );
+
+/** Product-specific compliance document, maintained by the shop administrator. */
+add_action( 'woocommerce_product_options_general_product_data', function () {
+	woocommerce_wp_text_input( array( 'id' => '_mitkin_declaration_url', 'label' => __( 'Декларация соответствия — ссылка', 'woodmart-child' ), 'type' => 'url', 'desc_tip' => true, 'description' => __( 'Ссылка на документ для раздела «Детали» на странице товара.', 'woodmart-child' ) ) );
+} );
+add_action( 'woocommerce_admin_process_product_object', function ( $product ) {
+	if ( isset( $_POST['_mitkin_declaration_url'] ) ) { // WooCommerce verifies the product-edit nonce and capability before this hook.
+		$product->update_meta_data( '_mitkin_declaration_url', esc_url_raw( wp_unslash( $_POST['_mitkin_declaration_url'] ) ) );
+	}
+} );

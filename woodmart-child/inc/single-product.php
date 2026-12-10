@@ -29,11 +29,11 @@ function mitkin_single_gallery( $product ) {
 	<div class="mitkin-product-gallery<?php echo 1 === count( $ids ) ? ' mitkin-product-gallery--single' : ''; ?>" aria-label="<?php esc_attr_e( 'Фотографии товара', 'woodmart-child' ); ?>">
 		<?php foreach ( $ids as $i => $id ) : ?>
 			<a class="mitkin-product-photo" href="<?php echo esc_url( wp_get_attachment_image_url( $id, 'full' ) ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Увеличить фото %d', 'woodmart-child' ), $i + 1 ) ); ?>">
-				<?php echo wp_get_attachment_image( $id, 'large', false, array( 'class' => 0 === $i ? 'mitkin-product-main-image' : 'mitkin-product-grid-image', 'alt' => get_post_meta( $id, '_wp_attachment_image_alt', true ) ?: $product->get_name(), 'fetchpriority' => 0 === $i ? 'high' : 'auto', 'loading' => 0 === $i ? 'eager' : 'lazy', 'sizes' => '(max-width: 600px) 46vw, (max-width: 900px) 27vw, 29vw' ) ); ?>
-				<span class="mitkin-product-zoom" aria-hidden="true">⤢</span>
+				<?php echo wp_get_attachment_image( $id, 'large', false, array( 'class' => 0 === $i ? 'mitkin-product-main-image' : 'mitkin-product-grid-image', 'alt' => get_post_meta( $id, '_wp_attachment_image_alt', true ) ?: $product->get_name(), 'fetchpriority' => 0 === $i ? 'high' : 'auto', 'loading' => 0 === $i ? 'eager' : 'lazy', 'sizes' => '(max-width: 767px) 100vw, 32vw' ) ); ?>
+				<span class="mitkin-product-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 6v8M6 10h8"/></svg></span>
 			</a>
 		<?php endforeach; ?>
-		<dialog class="mitkin-product-lightbox" aria-label="<?php esc_attr_e( 'Фотография товара', 'woodmart-child' ); ?>"><button type="button" class="mitkin-close-photo" aria-label="<?php esc_attr_e( 'Закрыть фотографию', 'woodmart-child' ); ?>">×</button><img alt=""></dialog>
+		<dialog class="mitkin-product-lightbox" aria-label="<?php esc_attr_e( 'Фотография товара', 'woodmart-child' ); ?>"><button type="button" class="mitkin-close-photo" aria-label="<?php esc_attr_e( 'Закрыть фотографию', 'woodmart-child' ); ?>">×</button><button type="button" class="mitkin-photo-prev" aria-label="Предыдущее фото">‹</button><img alt=""><button type="button" class="mitkin-photo-next" aria-label="Следующее фото">›</button><output class="mitkin-photo-counter" aria-live="polite"></output></dialog>
 	</div>
 	<?php
 }

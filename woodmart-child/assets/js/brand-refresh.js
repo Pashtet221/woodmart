@@ -55,14 +55,34 @@
             item.querySelectorAll('.wd-dropdown-menu img').forEach(function(img){img.remove();});
             var a=item.querySelector(':scope>a'),menu=item.querySelector(':scope>.wd-dropdown-menu');if(!a||!menu)return;
             if(!a.dataset.mitkinCatalogHref){a.dataset.mitkinCatalogHref=a.href;a.href='#';a.setAttribute('role','button');a.setAttribute('aria-haspopup','true');a.setAttribute('aria-expanded','false');}
+            if(!item.dataset.mitkinHoverBound){
+                item.dataset.mitkinHoverBound='1';
+                function open(){clearTimeout(item.mitkinCloseTimer);closeMenus(item);item.classList.add('mitkin-menu-open');a.setAttribute('aria-expanded','true');}
+                function close(){item.classList.remove('mitkin-menu-open');a.setAttribute('aria-expanded','false');}
+                item.addEventListener('mouseenter',function(){if(matchMedia('(min-width:1025px) and (hover:hover)').matches)open();});
+                item.addEventListener('mouseleave',function(){if(matchMedia('(min-width:1025px) and (hover:hover)').matches)item.mitkinCloseTimer=setTimeout(close,180);});
+                item.addEventListener('focusin',open);
+                item.addEventListener('focusout',function(e){if(!item.contains(e.relatedTarget))close();});
+            }
             var list=menu.querySelector('.wd-sub-menu');
             if(list&&!list.querySelector('.mitkin-menu-all')){var li=document.createElement('li'),all=document.createElement('a');li.className='mitkin-menu-all';all.href=a.dataset.mitkinCatalogHref;all.textContent=/новинки/i.test(a.textContent)?'Все новинки':'Вся одежда';li.append(all);list.prepend(li);}
+        });
+        document.querySelectorAll('.mobile-nav .mobile-pages-menu>li').forEach(function(item){
+            var menu=item.querySelector(':scope>.wd-sub-menu'),link=item.querySelector(':scope>a');if(!menu||!link)return;
+            item.classList.add('mitkin-mobile-parent');
+            if(!item.querySelector(':scope>.mitkin-mobile-toggle')){
+                var button=document.createElement('button');button.type='button';button.className='mitkin-mobile-toggle';button.textContent='⌄';
+                button.setAttribute('aria-label','Разделы: '+link.textContent.trim());button.setAttribute('aria-expanded','false');
+                menu.id=menu.id||'mitkin-submenu-'+item.id;button.setAttribute('aria-controls',menu.id);link.after(button);
+            }
         });
     }
     function boot(){init();var queued=false;new MutationObserver(function(){if(!queued){queued=true;requestAnimationFrame(function(){queued=false;init();});}}).observe(document.body,{childList:true,subtree:true});}
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
     window.addEventListener('click',function(event){
         if(!(event.target instanceof Element))return;
+        var mobileToggle=event.target.closest('.mitkin-mobile-toggle');
+        if(mobileToggle){event.preventDefault();event.stopImmediatePropagation();var parent=mobileToggle.parentElement,expanded=!parent.classList.contains('mitkin-mobile-open');parent.classList.toggle('mitkin-mobile-open',expanded);mobileToggle.setAttribute('aria-expanded',String(expanded));return;}
         var link=event.target.closest('a'),toggle=link&&link.matches('.mitkin-mega-parent>a')&&link.closest(headers);
         if(toggle&&event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();event.stopImmediatePropagation();var item=link.parentElement,open=!item.classList.contains('mitkin-menu-open');closeMenus(item);item.classList.toggle('mitkin-menu-open',open);link.setAttribute('aria-expanded',String(open));return;}
         if(!event.target.closest('.mitkin-mega-parent'))closeMenus();

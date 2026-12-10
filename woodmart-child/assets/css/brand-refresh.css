@@ -93,3 +93,12 @@ body :is(.whb-header,.whb-clone,.whb-sticky-header) .mitkin-mega-parent.mitkin-c
     box-shadow:none!important;
   }
 }
+/* Native mobile menu categories use independent, keyboard-accessible expand buttons. */
+body .mobile-nav .mobile-pages-menu>.mitkin-mobile-parent{position:relative;}
+body .mobile-nav .mobile-pages-menu>.mitkin-mobile-parent>a{padding-right:56px!important;}
+body .mobile-nav .mobile-pages-menu>.mitkin-mobile-parent>.mitkin-mobile-toggle{position:absolute;top:0;right:0;width:50px;height:50px;min-height:0;padding:0;border:0;background:transparent;color:#303236;box-shadow:none;font:24px/1 sans-serif;cursor:pointer;z-index:2;}
+body .mobile-nav .mobile-pages-menu>.mitkin-mobile-parent>.mitkin-mobile-toggle[aria-expanded=true]{transform:rotate(180deg);}
+body .mobile-nav .mobile-pages-menu>.mitkin-mobile-parent>.wd-sub-menu{display:none!important;padding:4px 0 10px!important;background:#f8f8f8;}
+body .mobile-nav .mobile-pages-menu>.mitkin-mobile-parent.mitkin-mobile-open>.wd-sub-menu{display:block!important;}
+body .mobile-nav .mobile-pages-menu>.mitkin-mobile-parent>.wd-sub-menu>li>a{padding:12px 24px!important;font:400 16px/1.4 "Times New Roman",serif;color:#303236;}
+body .mobile-nav .mobile-pages-menu>.mitkin-mobile-parent>.wd-nav-opener{display:none!important;}

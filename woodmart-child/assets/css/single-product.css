@@ -108,5 +108,5 @@ body.single-product .wd-content-layout:has(.mitkin-single-product){display:block
   body.single-product #main-content:has(.mitkin-single-product) {
     width:100%!important;max-width:none!important;padding-inline:var(--mitkin-gutter,15px)!important;
   }
-  body.single-product .mitkin-single-product {width:100%!important;max-width:none!important;}
+  body.single-product .mitkin-single-product {width:100%!important;max-width:none!important;padding-inline:0!important;}
 }

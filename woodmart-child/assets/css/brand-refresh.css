@@ -118,3 +118,9 @@ body .mobile-nav .mobile-pages-menu>.mitkin-mobile-parent>.wd-nav-opener{display
 body .woocommerce-ordering{width:fit-content!important;max-width:100%;}
 body .woocommerce-ordering select.orderby{field-sizing:content;width:auto!important;min-width:0!important;max-width:100%!important;height:42px!important;min-height:42px!important;box-sizing:border-box!important;border:1px solid #d6d6d6!important;border-radius:4px!important;box-shadow:none!important;text-decoration:none!important;outline:none!important;appearance:none!important;-webkit-appearance:none!important;padding:9px 36px 9px 14px!important;background-color:#fff!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 5 5 5 5-5' fill='none' stroke='%23303236' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:16px 16px!important;cursor:pointer;}
 @supports not (field-sizing:content){body .woocommerce-ordering select.orderby{width:190px!important;}}
+/* The active photograph is a short capsule; the remaining photographs are dots. */
+body .mk-state-media>.mk-gallery-pagination{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;justify-content:center;gap:5px;height:8px;pointer-events:none;transition:opacity .15s;}
+body .mk-gallery-pagination>.mk-gallery-dot{display:block;width:4px;height:4px;flex:0 0 auto;border-radius:20px;background:#303236;opacity:.3;transition:width .2s ease,opacity .2s ease;}
+body .mk-gallery-pagination>.mk-gallery-dot-active{width:20px;opacity:.85;}
+body .mk-card-expanded .mk-gallery-pagination{opacity:0;}
+@media(prefers-reduced-motion:reduce){body .mk-gallery-pagination,body .mk-gallery-dot{transition:none!important;}}

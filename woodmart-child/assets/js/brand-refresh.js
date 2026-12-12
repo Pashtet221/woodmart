@@ -127,3 +127,34 @@
         if(link&&link.href)location.assign(link.href);
     },true);
 })();
+/* Gallery indicators use the existing gallery state, without extra product requests. */
+(function(){
+    'use strict';
+    if(window.mitkinCardGalleryDots)return;window.mitkinCardGalleryDots=true;
+    function boot(){
+        var queued=false;
+        function sync(){
+            queued=false;
+            document.querySelectorAll('body.home .mk-state-card,.elementor-1396 .mk-state-card').forEach(function(card){
+                var count=Number(card.dataset.mkGalleryCount)||0,media=card.querySelector('.mk-state-media');
+                if(!media)return;
+                var dots=media.querySelector('.mk-gallery-pagination');
+                if(count<2){if(dots)dots.remove();return;}
+                if(!dots){dots=document.createElement('div');dots.className='mk-gallery-pagination';dots.setAttribute('role','img');media.appendChild(dots);}
+                if(dots.children.length!==count){
+                    dots.replaceChildren();dots.removeAttribute('data-active');
+                    for(var i=0;i<count;i++){var dot=document.createElement('span');dot.className='mk-gallery-dot';dot.setAttribute('aria-hidden','true');dots.appendChild(dot);}
+                }
+                var index=((Number(card.dataset.mkGalleryIndex)||0)%count+count)%count;
+                if(dots.dataset.active===String(index))return;
+                dots.dataset.active=String(index);
+                dots.setAttribute('aria-label','Фото '+(index+1)+' из '+count);
+                Array.from(dots.children).forEach(function(dot,i){dot.classList.toggle('mk-gallery-dot-active',i===index);});
+            });
+        }
+        function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
+        new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-mk-gallery-count','data-mk-gallery-index']});
+        sync();
+    }
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();

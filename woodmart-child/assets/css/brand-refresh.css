@@ -108,9 +108,9 @@ body .mobile-nav .mobile-pages-menu>.mitkin-mobile-parent>.wd-nav-opener{display
  body.home .mk-state-card,body .elementor .mk-state-card{padding-bottom:0!important;}
  body.home .elementor .elementor-element .mk-state-card .mk-card-price-row>button.mk-card-open,
  body .elementor .elementor-element .mk-state-card .mk-card-price-row>button.mk-card-open{position:static!important;inset:auto!important;margin:0 0 0 auto!important;flex:0 0 36px!important;align-self:center!important;width:36px!important;height:36px!important;min-height:36px!important;padding:4px!important;}
- body .elementor .elementor-element .mk-state-card .mk-card-price-row.mk-card-price-row{display:grid!important;grid-template-columns:minmax(0,1fr) 36px!important;align-items:center!important;width:100%!important;}
- body .mk-state-card .mk-card-price-row>.mk-card-colors{grid-column:1/-1;grid-row:2;}
- body .mk-state-card .mk-card-price-row>.mk-card-open{grid-column:2;grid-row:1;}
+ body .elementor .elementor-element .mk-state-card .mk-card-price-row.mk-card-price-row{display:grid!important;grid-template-columns:minmax(0,max-content) minmax(18px,1fr) 36px!important;align-items:center!important;width:100%!important;}
+ body .mk-state-card .mk-card-price-row>.mk-card-colors{grid-column:2;grid-row:1;min-width:0!important;justify-content:center!important;flex-wrap:wrap!important;gap:4px!important;}
+ body .mk-state-card .mk-card-price-row>.mk-card-open{grid-column:3;grid-row:1;}
  body .mk-state-card .mk-card-price-row>.mitkin-card-price,body .mk-state-card .mk-card-price-row>.price{grid-column:1;grid-row:1;}
  body .mk-state-card .mk-state-media{touch-action:pan-y pinch-zoom;}
 }

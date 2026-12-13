@@ -90,3 +90,22 @@ function mitkin_single_colours( $product ) {
 		return;
 	}
 }
+
+/** Restore WoodMart's native bundle purchase flow in the independent PHP template. */
+function mitkin_single_native_bundles( $current_product ) {
+	if ( ! $current_product instanceof WC_Product || ! class_exists( '\XTS\Modules\Frequently_Bought_Together\Frontend' ) || ! woodmart_get_opt( 'bought_together_enabled' ) ) { return; }
+	$bundles = get_post_meta( $current_product->get_id(), 'woodmart_fbt_bundles_id', true );
+	if ( ! is_array( $bundles ) || ! array_filter( $bundles ) ) { return; }
+	$previous_product = $GLOBALS['product'] ?? null;
+	$GLOBALS['product'] = $current_product;
+	ob_start();
+	try {
+		\XTS\Modules\Frequently_Bought_Together\Frontend::get_instance()->get_bought_together_products( array( 'is_builder' => true, 'title' => '' ) );
+	} finally {
+		$html = ob_get_clean();
+		$GLOBALS['product'] = $previous_product;
+	}
+	if ( trim( $html ) ) {
+		echo '<section class="mitkin-native-bundles wd-fbt-wrap" aria-label="' . esc_attr__( 'Часто покупают вместе', 'woodmart-child' ) . '"><h2>' . esc_html__( 'Часто покупают вместе', 'woodmart-child' ) . '</h2>' . $html . '</section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WoodMart's native bundle renderer.
+	}
+}

@@ -123,3 +123,6 @@ body .mitkin-product-purchase .single_add_to_cart_button:is(.disabled,:disabled,
 }
 
 .mitkin-product-looks .ml-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px;}
+
+.mitkin-native-bundles{width:100%;margin:40px 0;}
+.mitkin-native-bundles>h2{font-size:28px;font-weight:400;margin:0 0 20px;}

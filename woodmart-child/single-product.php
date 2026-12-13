@@ -34,6 +34,7 @@ while ( have_posts() ) :
 			</div>
 		</div>
 		<?php mitkin_product_size_chart( $product ); ?>
+		<?php mitkin_single_native_bundles( $product ); ?>
 		<?php
 		$look_offer = shortcode_exists( 'mitkin_product_look' ) ? do_shortcode( '[mitkin_product_look]' ) : '';
 		if ( trim( $look_offer ) ) {

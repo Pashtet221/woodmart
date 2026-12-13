@@ -34,7 +34,7 @@
     }
 
     function updateCartLabel() {
-        $('.cart-widget-side .checkout,.wd-dropdown-cart .checkout').text('Оформление заказа');
+        $('.cart-widget-side .checkout,.wd-dropdown-cart .checkout').text('Оформить заказ');
     }
 
     $(function () {

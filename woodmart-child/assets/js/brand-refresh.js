@@ -27,7 +27,7 @@
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
-/* Text-only click menus. Page links always use full document navigation. */
+/* Text-only hover menus with clickable parent links. Page links always use full document navigation. */
 (function(){
     'use strict';
     if(window.mitkinClickMenus)return;window.mitkinClickMenus=true;window.mitkinMenuNavigation=3;
@@ -39,7 +39,7 @@
             item.classList.remove('wd-event-hover','wd-event-click','wd-opened');item.classList.add('mitkin-click-menu');
             item.querySelectorAll('.wd-dropdown-menu img').forEach(function(img){img.remove();});
             var a=item.querySelector(':scope>a'),menu=item.querySelector(':scope>.wd-dropdown-menu');if(!a||!menu)return;
-            if(!a.dataset.mitkinCatalogHref){a.dataset.mitkinCatalogHref=a.href;a.href='#';a.setAttribute('role','button');a.setAttribute('aria-haspopup','true');a.setAttribute('aria-expanded','false');}
+            if(!a.dataset.mitkinCatalogHref){a.dataset.mitkinCatalogHref=a.href;a.setAttribute('aria-haspopup','true');a.setAttribute('aria-expanded','false');}if(a.getAttribute('href')!==a.dataset.mitkinCatalogHref)a.href=a.dataset.mitkinCatalogHref;a.removeAttribute('role');
             if(!item.dataset.mitkinHoverBound){
                 item.dataset.mitkinHoverBound='1';
                 function open(){clearTimeout(item.mitkinCloseTimer);closeMenus(item);item.classList.add('mitkin-menu-open');a.setAttribute('aria-expanded','true');}
@@ -68,8 +68,7 @@
         if(!(event.target instanceof Element))return;
         var mobileToggle=event.target.closest('.mitkin-mobile-toggle');
         if(mobileToggle){event.preventDefault();event.stopImmediatePropagation();var parent=mobileToggle.parentElement,expanded=!parent.classList.contains('mitkin-mobile-open');parent.classList.toggle('mitkin-mobile-open',expanded);mobileToggle.setAttribute('aria-expanded',String(expanded));return;}
-        var link=event.target.closest('a'),toggle=link&&link.matches('.mitkin-mega-parent>a')&&link.closest(headers);
-        if(toggle&&event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();event.stopImmediatePropagation();var item=link.parentElement,open=!item.classList.contains('mitkin-menu-open');closeMenus(item);item.classList.toggle('mitkin-menu-open',open);link.setAttribute('aria-expanded',String(open));return;}
+        var link=event.target.closest('a');
         if(!event.target.closest('.mitkin-mega-parent'))closeMenus();
         if(!link||!link.matches('.wd-nav a,.site-logo a,.mobile-nav .mobile-pages-menu a')||(!link.closest(headers)&&!link.closest('.mobile-nav'))||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return;
         var href=link.getAttribute('href');if(!href||href==='#')return;

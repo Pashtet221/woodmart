@@ -5,4 +5,5 @@ add_action( 'wp_enqueue_scripts', function () {
 	$root = get_stylesheet_directory(); $uri = get_stylesheet_directory_uri();
 	wp_enqueue_style( 'mitkin-brand-refresh', $uri . '/assets/css/brand-refresh.css', array( 'child-style' ), filemtime( $root . '/assets/css/brand-refresh.css' ) );
 	wp_enqueue_script( 'mitkin-brand-refresh', $uri . '/assets/js/brand-refresh.js', array(), filemtime( $root . '/assets/js/brand-refresh.js' ), true );
+	wp_enqueue_script( 'mitkin-card-color-preview', $uri . '/assets/js/card-color-preview.js', array( 'mitkin-brand-refresh' ), filemtime( $root . '/assets/js/card-color-preview.js' ), true );
 }, 10100 );

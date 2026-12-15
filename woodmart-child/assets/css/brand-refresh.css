@@ -130,12 +130,16 @@ body .mk-card-expanded .mk-gallery-pagination{opacity:0;}
     display: none !important;
 }
 
-/* Match card pagination in the product photo viewer. */
-.mitkin-product-lightbox .mitkin-photo-dots{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:2px;max-width:calc(100% - 80px);overflow-x:auto;padding:2px 6px;}
-.mitkin-product-lightbox .mitkin-photo-dots[hidden]{display:none;}
-.mitkin-photo-dots button{display:flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:16px;width:16px;height:24px;min-height:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;}
-.mitkin-photo-dots button::before{content:'';display:block;width:5px;height:5px;border-radius:8px;background:#aeb0b1;transition:width .2s ease,background .2s ease;}
-.mitkin-photo-dots button[aria-current="true"]{width:28px;}
-.mitkin-photo-dots button[aria-current="true"]::before{width:22px;background:#4b4e50;}
-.mitkin-photo-dots button:focus-visible{outline:2px solid #4b4e50;outline-offset:0;}
-.mitkin-product-lightbox:has(.mitkin-photo-dots:not([hidden])) .mitkin-photo-counter{bottom:38px;}
+/* Pagination belongs to the mobile gallery, directly over the photo. */
+.mitkin-product-gallery-wrap{position:relative;min-width:0;}
+.mitkin-gallery-dots{display:none;}
+.mitkin-product-lightbox .mitkin-photo-counter,.mitkin-product-lightbox .mitkin-photo-dots{display:none!important;}
+@media(max-width:767px){
+ .mitkin-gallery-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;justify-content:center;gap:2px;max-width:calc(100% - 32px);overflow-x:auto;padding:2px 6px;}
+ .mitkin-gallery-dots[hidden]{display:none;}
+ .mitkin-gallery-dots button{display:flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:16px;width:16px;height:24px;min-height:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;}
+ .mitkin-gallery-dots button::before{content:'';display:block;width:5px;height:5px;border-radius:8px;background:#aeb0b1;transition:width .2s ease,background .2s ease;}
+ .mitkin-gallery-dots button[aria-current="true"]{width:28px;}
+ .mitkin-gallery-dots button[aria-current="true"]::before{width:22px;background:#4b4e50;}
+ .mitkin-gallery-dots button:focus-visible{outline:2px solid #4b4e50;outline-offset:0;}
+}

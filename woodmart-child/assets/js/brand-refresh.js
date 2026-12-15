@@ -50,7 +50,7 @@
                 item.addEventListener('focusout',function(e){if(!item.contains(e.relatedTarget))close();});
             }
             var list=menu.querySelector('.wd-sub-menu');
-            if(list&&!list.querySelector('.mitkin-menu-all')){var li=document.createElement('li'),all=document.createElement('a');li.className='mitkin-menu-all';all.href=a.dataset.mitkinCatalogHref;all.textContent=/новинки/i.test(a.textContent)?'Все новинки':'Вся одежда';li.append(all);list.prepend(li);}
+            if(list)list.querySelectorAll('.mitkin-menu-all').forEach(function(item){item.remove();});
         });
         document.querySelectorAll('.mobile-nav .mobile-pages-menu>li').forEach(function(item){
             var menu=item.querySelector(':scope>.wd-sub-menu'),link=item.querySelector(':scope>a');if(!menu||!link)return;

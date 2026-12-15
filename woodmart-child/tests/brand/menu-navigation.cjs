@@ -12,7 +12,7 @@ const base=process.env.STOREFRONT_TEST_URL||'https://wpdevstudio.store';
   await item.hover();await page.waitForTimeout(200);assert(await item.locator('.wd-dropdown-menu').isVisible());
   assert.equal(await link.getAttribute('role'),null);assert.equal(await item.locator('img').count(),0);
   const href=await link.getAttribute('href');assert(href&&href!=='#');
-  assert.equal(new URL(await item.locator('.mitkin-menu-all>a').getAttribute('href'),base).href,new URL(href,base).href);
+  assert.equal(await item.locator('.mitkin-menu-all').count(),0,'Redundant all-items link must be absent');
   const response=page.waitForResponse(r=>r.request().isNavigationRequest()&&r.url()===new URL(href,base).href);
   await link.click();assert.equal((await response).status(),200);await page.waitForLoadState('domcontentloaded');
   assert(!/критическ|critical error/i.test(await page.locator('body').innerText()));

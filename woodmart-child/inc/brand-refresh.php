@@ -6,4 +6,5 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'mitkin-brand-refresh', $uri . '/assets/css/brand-refresh.css', array( 'child-style' ), filemtime( $root . '/assets/css/brand-refresh.css' ) );
 	wp_enqueue_script( 'mitkin-brand-refresh', $uri . '/assets/js/brand-refresh.js', array(), filemtime( $root . '/assets/js/brand-refresh.js' ), true );
 	wp_enqueue_script( 'mitkin-card-color-preview', $uri . '/assets/js/card-color-preview.js', array( 'mitkin-brand-refresh' ), filemtime( $root . '/assets/js/card-color-preview.js' ), true );
+	wp_enqueue_script( 'mitkin-product-photo-dots', $uri . '/assets/js/product-photo-dots.js', array( 'mitkin-brand-refresh' ), filemtime( $root . '/assets/js/product-photo-dots.js' ), true );
 }, 10100 );

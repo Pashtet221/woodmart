@@ -124,3 +124,8 @@ body .mk-gallery-pagination>.mk-gallery-dot{display:block;width:4px;height:4px;f
 body .mk-gallery-pagination>.mk-gallery-dot-active{width:20px;opacity:.85;}
 body .mk-card-expanded .mk-gallery-pagination{opacity:0;}
 @media(prefers-reduced-motion:reduce){body .mk-gallery-pagination,body .mk-gallery-dot{transition:none!important;}}
+
+/* The card's price-row swatches already control this native colour field. */
+.mk-state-card .mk-card-overlay .variations tr:has(select[name="attribute_pa_color"]) {
+    display: none !important;
+}

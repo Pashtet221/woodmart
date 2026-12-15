@@ -17,6 +17,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_script( 'mitkin-single-product', $uri . '/assets/js/single-product.js', array( 'jquery', 'wc-add-to-cart-variation' ), filemtime( $root . '/assets/js/single-product.js' ), true );
 	wp_enqueue_style( 'mitkin-product-sticky-cart', $uri . '/assets/css/product-sticky-cart.css', array( 'mitkin-single-product' ), filemtime( $root . '/assets/css/product-sticky-cart.css' ) );
 	wp_enqueue_script( 'mitkin-product-sticky-cart', $uri . '/assets/js/product-sticky-cart.js', array( 'mitkin-single-product' ), filemtime( $root . '/assets/js/product-sticky-cart.js' ), true );
+	wp_enqueue_script( 'mitkin-product-variation-preview', $uri . '/assets/js/product-variation-preview.js', array( 'mitkin-single-product' ), filemtime( $root . '/assets/js/product-variation-preview.js' ), true );
 } , 10040 );
 add_action( 'wp', function () {
 	if ( ! mitkin_is_product_page() ) { return; }

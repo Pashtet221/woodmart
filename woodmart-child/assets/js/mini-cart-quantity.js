@@ -57,7 +57,7 @@
             $(input).trigger('change');
         });
         $(document.body).on('wc_fragments_loaded wc_fragments_refreshed added_to_cart removed_from_cart', prepare);
-        // Hydrate replaced rows in the same rendering frame, before the browser paints.
+        /* Hydrate replaced rows before the browser paints. */
         new MutationObserver(function (records) {if (records.some(function (r) {return Array.from(r.addedNodes).some(function (n) {return n.nodeType === 1 && (n.matches('.woocommerce-mini-cart-item,.widget_shopping_cart_content') || n.querySelector('.woocommerce-mini-cart-item'));});})) prepare();}).observe(document.body, {childList:true, subtree:true});
         prepare();
     }

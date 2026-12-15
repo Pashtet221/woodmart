@@ -22,8 +22,9 @@
                     button.type = 'button';
                     button.setAttribute('aria-label', 'Фото ' + (index + 1) + ' из ' + photos.length);
                     button.addEventListener('click', function () {
-                        var current = document.querySelectorAll('.mitkin-product-gallery > .mitkin-product-photo')[index];
-                        if (current) current.click();
+                        var current = Math.max(0, parseInt(counter.textContent, 10) - 1 || 0);
+                        var arrow = dialog.querySelector(index < current ? '.mitkin-photo-prev' : '.mitkin-photo-next');
+                        if (arrow) for (var step = 0; step < Math.abs(index - current); step++) arrow.click();
                     });
                     dots.appendChild(button);
                 });

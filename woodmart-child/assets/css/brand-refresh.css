@@ -165,3 +165,8 @@ body .mk-card-expanded .mk-gallery-pagination{opacity:0;}
  .mitkin-native-bundles .wd-fbt-form{padding:18px!important;}
  .mitkin-native-bundles .wd-fbt-purchase-btn{width:100%;}
 }
+
+.cart-widget-side .mitkin-mini-quantity{display:inline-flex;align-items:center;margin:8px 0;border:1px solid #d6d6d6;border-radius:4px;overflow:hidden;}
+.cart-widget-side .mitkin-mini-quantity button,.cart-widget-side .mitkin-mini-quantity input.qty{width:34px!important;min-width:0;height:34px!important;min-height:0;padding:0!important;border:0!important;background:#fff;color:#303236;text-align:center;box-shadow:none;font-size:18px;}
+.cart-widget-side .mitkin-mini-quantity input.qty{font-size:15px;-moz-appearance:textfield;}
+.cart-widget-side .mitkin-mini-quantity input::-webkit-inner-spin-button{appearance:none;}

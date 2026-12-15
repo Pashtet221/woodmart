@@ -107,6 +107,6 @@ function mitkin_single_native_bundles( $current_product ) {
 		$GLOBALS['product'] = $previous_product;
 	}
 	if ( trim( $html ) ) {
-		echo '<section class="mitkin-native-bundles wd-fbt-wrap" aria-label="' . esc_attr__( 'Часто покупают вместе', 'woodmart-child' ) . '"><h2>' . esc_html__( 'Часто покупают вместе', 'woodmart-child' ) . '</h2>' . $html . '</section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WoodMart's native bundle renderer.
+		echo '<section class="mitkin-native-bundles wd-fbt-wrap" aria-label="' . esc_attr__( 'Соберите готовый образ', 'woodmart-child' ) . '"><h2>' . esc_html__( 'Соберите готовый образ', 'woodmart-child' ) . '</h2>' . $html . '</section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WoodMart's native bundle renderer.
 	}
 }

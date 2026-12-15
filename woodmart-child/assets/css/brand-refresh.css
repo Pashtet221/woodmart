@@ -143,3 +143,25 @@ body .mk-card-expanded .mk-gallery-pagination{opacity:0;}
  .mitkin-gallery-dots button[aria-current="true"]::before{width:22px;background:#4b4e50;}
  .mitkin-gallery-dots button:focus-visible{outline:2px solid #4b4e50;outline-offset:0;}
 }
+
+/* Native WoodMart outfit: readable connectors, grouped mobile products and cart feedback. */
+.mitkin-native-bundles .wd-fbt.wd-design-side .wd-slide-visible+.wd-slide-visible::before{content:'+';font-family:Arial,sans-serif;font-size:26px;font-weight:700;color:#303236;}
+.mitkin-native-bundles .wd-arrow-inner::after{font-size:28px;font-weight:700;color:#303236;}
+.mitkin-bundle-status{margin-top:12px;color:#303236;font-size:15px;line-height:1.4;}
+.mitkin-bundle-status:empty{display:none;}
+.mitkin-native-bundles .wd-fbt-purchase-btn.mitkin-bundle-added{background:#303236;color:#fff;}
+@media(max-width:767px){
+ .mitkin-native-bundles .wd-fbt.wd-design-side{gap:20px;}
+ .mitkin-native-bundles .wd-carousel,.mitkin-native-bundles .wd-carousel-inner{overflow:visible!important;}
+ .mitkin-native-bundles .wd-carousel{touch-action:pan-y;width:100%!important;margin:0!important;}
+ .mitkin-native-bundles .wd-carousel-wrap{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px;margin:0!important;transform:none!important;width:100%!important;height:auto!important;}
+ .mitkin-native-bundles .wd-carousel-item{position:relative;width:auto!important;min-width:0!important;max-width:100%;margin:0!important;padding:0!important;transform:none!important;visibility:visible!important;opacity:1!important;}
+ .mitkin-native-bundles .wd-carousel-item::before{display:none!important;}
+ .mitkin-native-bundles .wd-carousel-item:nth-child(even)::before{display:block!important;content:'+'!important;position:absolute;top:35%;left:-22px;right:auto;width:22px;text-align:center;font:700 24px/1 Arial,sans-serif;color:#303236;}
+ .mitkin-native-bundles .wd-nav-arrows,.mitkin-native-bundles .wd-nav-pagin-wrap{display:none!important;}
+ .mitkin-native-bundles .wd-product-img-link img{width:100%;aspect-ratio:3/4;object-fit:contain;}
+ .mitkin-native-bundles .wd-loop-prod-title{white-space:normal!important;font-size:16px!important;line-height:1.25!important;}
+ .mitkin-native-bundles .wd-loop-prod-title a{white-space:normal!important;overflow:visible!important;display:block!important;-webkit-line-clamp:unset!important;}
+ .mitkin-native-bundles .wd-fbt-form{padding:18px!important;}
+ .mitkin-native-bundles .wd-fbt-purchase-btn{width:100%;}
+}

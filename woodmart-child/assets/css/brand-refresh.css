@@ -174,5 +174,5 @@ body .mk-card-expanded .mk-gallery-pagination{opacity:0;}
 @media(max-width:767px){
  body .elementor .elementor-element .mk-state-card .mk-card-price-row>.mk-card-colors,
  body .mk-state-card .mk-card-colors{display:none!important;}
- body .mk-state-card .mk-mobile-colour-count{display:block;width:100%;margin:7px 0 0;color:#66686c;font:14px/1.35 "Times New Roman",serif;}
+ body .mk-state-card .mk-mobile-colour-count{display:block;order:99;width:100%;margin:7px 0 0;color:#66686c;font:14px/1.35 "Times New Roman",serif;}
 }

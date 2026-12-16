@@ -171,7 +171,10 @@
                 if (count < 2) {if (label) label.remove(); return;}
                 var ending = count % 100 >= 11 && count % 100 <= 14 ? 'цветов' : count % 10 === 1 ? 'цвет' : count % 10 >= 2 && count % 10 <= 4 ? 'цвета' : 'цветов';
                 var text = count + ' ' + ending;
-                if (!label) {label = document.createElement('span'); label.className = 'mk-mobile-colour-count'; row.after(label);}
+                var productLink = card.querySelector('.product-image-link,.mitkin-card-image a,.wd-entities-title a,.mitkin-card-title a');
+                if (!productLink) return;
+                if (!label) {label = document.createElement('a'); label.className = 'mk-mobile-colour-count'; row.after(label);}
+                if (label.getAttribute('href') !== productLink.getAttribute('href')) label.href = productLink.href;
                 if (label.textContent !== text) label.textContent = text;
             });
         }

@@ -157,3 +157,27 @@
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
+/* Mobile product cards show a colour count instead of swatches. */
+(function () {
+    if (window.mitkinMobileColourCount) return;
+    window.mitkinMobileColourCount = true;
+    function boot() {
+        function sync() {
+            document.querySelectorAll('.mk-state-card').forEach(function (card) {
+                var colours = card.querySelector('.mk-card-colors'), row = card.querySelector('.mk-card-price-row');
+                if (!colours || !row) return;
+                var count = new Set(Array.from(colours.querySelectorAll('.mk-color')).map(function (swatch) {return swatch.dataset.value || swatch.title || swatch.getAttribute('aria-label');})).size;
+                var label = card.querySelector('.mk-mobile-colour-count');
+                if (count < 2) {if (label) label.remove(); return;}
+                var ending = count % 100 >= 11 && count % 100 <= 14 ? 'цветов' : count % 10 === 1 ? 'цвет' : count % 10 >= 2 && count % 10 <= 4 ? 'цвета' : 'цветов';
+                var text = count + ' ' + ending;
+                if (!label) {label = document.createElement('span'); label.className = 'mk-mobile-colour-count'; row.after(label);}
+                if (label.textContent !== text) label.textContent = text;
+            });
+        }
+        var frame;
+        new MutationObserver(function () {cancelAnimationFrame(frame); frame = requestAnimationFrame(sync);}).observe(document.body, {childList:true, subtree:true});
+        sync();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();

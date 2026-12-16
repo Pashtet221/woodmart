@@ -170,3 +170,9 @@ body .mk-card-expanded .mk-gallery-pagination{opacity:0;}
 .cart-widget-side .mitkin-mini-quantity button,.cart-widget-side .mitkin-mini-quantity input.qty{width:34px!important;min-width:0;height:34px!important;min-height:0;padding:0!important;border:0!important;background:#fff;color:#303236;text-align:center;box-shadow:none;font-size:18px;}
 .cart-widget-side .mitkin-mini-quantity input.qty{font-size:15px;-moz-appearance:textfield;}
 .cart-widget-side .mitkin-mini-quantity input::-webkit-inner-spin-button{appearance:none;}
+.mk-mobile-colour-count{display:none;}
+@media(max-width:767px){
+ body .elementor .elementor-element .mk-state-card .mk-card-price-row>.mk-card-colors,
+ body .mk-state-card .mk-card-colors{display:none!important;}
+ body .mk-state-card .mk-mobile-colour-count{display:block;width:100%;margin:7px 0 0;color:#66686c;font:14px/1.35 "Times New Roman",serif;}
+}

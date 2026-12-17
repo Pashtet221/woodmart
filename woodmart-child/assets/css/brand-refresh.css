@@ -176,3 +176,5 @@ body .mk-card-expanded .mk-gallery-pagination{opacity:0;}
  body .mk-state-card .mk-card-colors{display:none!important;}
  body .mk-state-card .mk-mobile-colour-count{display:block;order:99;width:100%;margin:7px 0 0;color:#66686c;font:14px/1.35 "Times New Roman",serif;}
 }
+body.home .elementor.elementor-959 .elementor-element.elementor-element-db843a8 a.elementor-button,
+body.home .elementor.elementor-959 .elementor-element.elementor-element-db843a8 a.elementor-button:is(:hover,:focus,:active){background:transparent!important;box-shadow:none!important;}

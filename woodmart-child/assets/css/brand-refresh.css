@@ -178,3 +178,11 @@ body .mk-card-expanded .mk-gallery-pagination{opacity:0;}
 }
 body.home .elementor.elementor-959 .elementor-element.elementor-element-db843a8 a.elementor-button,
 body.home .elementor.elementor-959 .elementor-element.elementor-element-db843a8 a.elementor-button:is(:hover,:focus,:active){background:transparent!important;box-shadow:none!important;}
+@media(max-width:767px){
+ .elementor-1007 .elementor-element-4bc149c .wd-text-block>p:has(>script),
+ .elementor-1007 .elementor-element-4bc149c .wd-text-block>p:has(>style),
+ .elementor-1007 .elementor-element-4bc149c .wd-text-block>p:empty,
+ .elementor-1007 .elementor-element-4bc149c .wd-text-block>br,
+ .elementor-1007 .elementor-element-4bc149c>.elementor-widget-container>br{display:none!important;}
+ .elementor-1007 .elementor-element.elementor-element-8971bf9{margin-bottom:24px;}
+}

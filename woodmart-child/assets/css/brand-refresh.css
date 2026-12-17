@@ -186,3 +186,5 @@ body.home .elementor.elementor-959 .elementor-element.elementor-element-db843a8 
  .elementor-1007 .elementor-element-4bc149c>.elementor-widget-container>br{display:none!important;}
  .elementor-1007 .elementor-element.elementor-element-8971bf9{margin-bottom:24px;}
 }
+body .mk-state-card a.mk-mobile-colour-count,
+body .mk-state-card a.mk-mobile-colour-count:is(:hover,:focus,:active){text-decoration:none!important;border-bottom:0!important;box-shadow:none!important;}

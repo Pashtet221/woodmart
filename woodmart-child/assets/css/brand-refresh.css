@@ -188,3 +188,5 @@ body.home .elementor.elementor-959 .elementor-element.elementor-element-db843a8 
 }
 body .mk-state-card a.mk-mobile-colour-count,
 body .mk-state-card a.mk-mobile-colour-count:is(:hover,:focus,:active){text-decoration:none!important;border-bottom:0!important;box-shadow:none!important;}
+body .elementor-1396 .mk-state-card .product-element-bottom>.wd-entities-title{order:1!important;}
+body .elementor-1396 .mk-state-card .product-element-bottom>.mk-card-price-row{order:2!important;}

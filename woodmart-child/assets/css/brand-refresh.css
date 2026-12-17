@@ -190,3 +190,4 @@ body .mk-state-card a.mk-mobile-colour-count,
 body .mk-state-card a.mk-mobile-colour-count:is(:hover,:focus,:active){text-decoration:none!important;border-bottom:0!important;box-shadow:none!important;}
 body .elementor-1396 .mk-state-card .product-element-bottom>.wd-entities-title{order:1!important;}
 body .elementor-1396 .mk-state-card .product-element-bottom>.mk-card-price-row{order:2!important;}
+@media(min-width:768px){body .mk-state-card .mk-state-media>.mk-gallery-pagination{display:none!important;}}

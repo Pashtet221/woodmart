@@ -141,3 +141,6 @@ body {
 body:has(.mitkin-header-banner-fallback) .whb-header.whb-sticky-prepared{position:relative;padding-top:var(--mitkin-header-row-height,70px)!important;}
 
 .mitkin-header-banner-fallback :is(.wd-carousel-inner,.wd-negative-gap){margin-top:0!important;margin-bottom:0!important;}
+
+.mitkin-header-banner-fallback .elementor.elementor-1008 .wd-nested-carousel .wd-carousel-inner{margin:0!important;}
+.mitkin-header-banner-fallback .elementor.elementor-1008 .wd-carousel-item{justify-content:center!important;}

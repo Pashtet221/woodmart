@@ -76,6 +76,7 @@
         header.before(fallback);
         var main = header.querySelector('.whb-main-header');
         function size() {
+            fallback.querySelectorAll('.wd-carousel-inner').forEach(function (inner) {inner.style.setProperty('margin-block', '0px', 'important');inner.style.setProperty('margin-top', '0px', 'important');inner.style.setProperty('margin-bottom', '0px', 'important');});
             if (main && !header.classList.contains('whb-sticked')) header.style.setProperty('--mitkin-header-row-height', main.offsetHeight + 'px');
         }
         size();

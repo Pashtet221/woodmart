@@ -191,3 +191,11 @@ body .mk-state-card a.mk-mobile-colour-count:is(:hover,:focus,:active){text-deco
 body .elementor-1396 .mk-state-card .product-element-bottom>.wd-entities-title{order:1!important;}
 body .elementor-1396 .mk-state-card .product-element-bottom>.mk-card-price-row{order:2!important;}
 @media(min-width:768px){body .mk-state-card .mk-state-media>.mk-gallery-pagination{display:none!important;}}
+.mitkin-product-lightbox>img{cursor:zoom-in;position:relative;transform:scale(1);transition:transform .18s ease;will-change:transform;}
+.mitkin-product-lightbox.mitkin-photo-zoomed>img{transform:scale(2.5);cursor:zoom-out;}
+.mitkin-product-lightbox :is(.mitkin-close-photo,.mitkin-photo-prev,.mitkin-photo-next){z-index:5;}
+.mitkin-product-lightbox .mitkin-photo-zoom-toggle{position:absolute;right:16px;bottom:16px;z-index:5;display:flex;align-items:center;justify-content:center;width:40px;height:40px;min-height:0;padding:8px;border:1px solid #dedede;border-radius:50%;background:#ffffffed;color:#303236;box-shadow:none;}
+.mitkin-photo-zoom-toggle svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;}
+.mitkin-photo-zoomed .mitkin-zoom-plus{display:none;}
+.mitkin-product-lightbox>img:focus-visible,.mitkin-photo-zoom-toggle:focus-visible{outline:2px solid #303236;outline-offset:2px;}
+@media(prefers-reduced-motion:reduce){.mitkin-product-lightbox>img{transition:none;}}

@@ -199,3 +199,6 @@ body .elementor-1396 .mk-state-card .product-element-bottom>.mk-card-price-row{o
 .mitkin-photo-zoomed .mitkin-zoom-plus{display:none;}
 .mitkin-product-lightbox>img:focus-visible,.mitkin-photo-zoom-toggle:focus-visible{outline:2px solid #303236;outline-offset:2px;}
 @media(prefers-reduced-motion:reduce){.mitkin-product-lightbox>img{transition:none;}}
+/* Match the product page titles to the native outfit section heading. */
+body .mitkin-single-product .mitkin-product-purchase .product_title,
+body .mitkin-single-product .mitkin-product-slider>header>h2{font:400 28px/1.4 "Times New Roman",Times,serif!important;letter-spacing:normal!important;text-transform:none!important;color:#242424!important;}

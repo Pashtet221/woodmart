@@ -1,21 +1,29 @@
-/* Native Unisender controls, styled consistently with MITKIN. */
-body .b-unisender-form { width:100%;max-width:740px;margin:0 auto;padding:32px!important;background:#fff!important;border:1px solid #dedede!important;border-radius:0;color:#222427!important;font-family:"Times New Roman",Times,serif!important;box-sizing:border-box; }
-body .b-unisender-form .b-unisender-form__title { font:400 30px/1.2 "Times New Roman",Times,serif!important;color:#222427!important;background:transparent!important;margin:0 0 12px!important; }
-body .b-unisender-form .b-unisender-form__description {font:400 17px/1.5 "Times New Roman",Times,serif!important;color:#66686c!important;margin:0 0 24px!important;background:transparent!important;}
-body .b-unisender-form .b-unisender-field__label {font:400 16px/1.45 "Times New Roman",Times,serif!important;color:#414348!important;}
-body .b-unisender-form .b-unisender-field__input {width:100%;height:50px;padding:12px 14px!important;border:1px solid #d6d6d6!important;border-radius:0;background:#fff!important;color:#222427!important;font:400 18px/1.3 "Times New Roman",Times,serif!important;margin:6px 0 0!important;box-sizing:border-box;}
-body .b-unisender-form .b-unisender-form__field {margin:0 0 18px!important;}
-body .b-unisender-form .b-unisender-form__policy {padding:0!important;margin:6px 0 14px!important;background:transparent!important;}
-body .b-unisender-form .b-unisender-form__policy label,body .b-unisender-form .mitkin-newsletter-consent label {display:flex;align-items:flex-start;gap:10px;font:400 15px/1.5 "Times New Roman",Times,serif!important;}
-body .b-unisender-form input[type=checkbox] {appearance:auto!important;position:static!important;opacity:1!important;visibility:visible!important;width:18px!important;height:18px!important;min-width:18px;margin:3px 0 0!important;accent-color:#303236;cursor:pointer;flex:0 0 18px;}
-body .b-unisender-form .checkmark {display:none!important;}
-body .b-unisender-form a {color:#303236;text-decoration:underline;text-underline-offset:3px;}
-body .b-unisender-form .b-unisender-form__policy-hint {display:none;}
-body .b-unisender-form .mitkin-newsletter-consent {margin:0 0 22px;}
-body .b-unisender-form .b-unisender-form__submit-button {display:block;width:100%;padding:15px 20px!important;background:#303236!important;color:#fff!important;border:1px solid #303236!important;border-radius:0;font:400 19px/1.3 "Times New Roman",Times,serif!important;text-align:center;cursor:pointer;box-sizing:border-box;}
-body .b-unisender-form .b-unisender-form__submit-button:hover {background:#222427!important;}
-body .b-unisender-form :is(input, .b-unisender-form__submit-button, a):focus-visible {outline:2px solid #303236!important;outline-offset:3px;}
-body .b-unisender-form .mitkin-newsletter-error {margin:8px 0 0;color:#a52e2e;font:400 14px/1.4 "Times New Roman",Times,serif;}
-body .b-unisender-form .mitkin-newsletter-error[hidden] {display:none!important;}
-@media(max-width:767px){body .b-unisender-form{padding:22px 18px!important;}body .b-unisender-form .b-unisender-form__title{font-size:26px!important;}}
-body .b-unisender-form .b-unisender-form__message_success {border-color:#dedede!important;background:#f4f4f4;color:#303236;}
+/* Native Unisender form: invitation card matching the supplied reference. */
+body .b-unisender-form{width:100%;max-width:none;margin:0 auto;padding:32px!important;background:#fff!important;border:1px solid #e6e6e6!important;border-radius:22px;color:#242729!important;font-family:Arial,Helvetica,sans-serif!important;box-sizing:border-box;box-shadow:none;}
+body .b-unisender-form .b-unisender-form__title{font:700 32px/1.2 Arial,Helvetica,sans-serif!important;color:#161818!important;text-align:center!important;background:transparent!important;margin:0 0 28px!important;}
+body .b-unisender-form .b-unisender-form__description{display:none!important;}
+body .b-unisender-form .b-unisender-form__main{display:flex;flex-direction:column;gap:16px;}
+body .b-unisender-form .b-unisender-form__field{margin:0!important;}
+body .b-unisender-form [data-unisender-field-name="Name"]{order:0;}
+body .b-unisender-form [data-unisender-field-name="phone"]{order:1;}
+body .b-unisender-form [data-unisender-field-name="email"]{order:2;}
+body .b-unisender-form .b-unisender-form__main .b-unisender-field__label{position:absolute!important;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+body .b-unisender-form .b-unisender-field__input{display:block;width:100%;height:56px;padding:15px 16px!important;border:1px solid #dedede!important;border-radius:0;background:#fff!important;color:#242729!important;font:400 18px/1.4 Arial,Helvetica,sans-serif!important;margin:0!important;box-sizing:border-box;box-shadow:none;}
+body .b-unisender-form .b-unisender-field__input::placeholder{color:#777a7b;opacity:1;}
+body .b-unisender-form .b-unisender-form__policy{padding:0!important;margin:18px 0 12px!important;background:transparent!important;}
+body .b-unisender-form .b-unisender-form__policy label,body .b-unisender-form .mitkin-newsletter-consent label{display:flex;align-items:flex-start;gap:10px;font:400 15px/1.5 Arial,Helvetica,sans-serif!important;color:#242729!important;}
+body .b-unisender-form input[type=checkbox]{appearance:auto!important;position:static!important;opacity:1!important;visibility:visible!important;width:17px!important;height:17px!important;min-width:17px;margin:3px 0 0!important;accent-color:#282d2f;cursor:pointer;flex:0 0 17px;}
+body .b-unisender-form .checkmark{display:none!important;}
+body .b-unisender-form a{color:inherit;text-decoration:underline;text-underline-offset:3px;}
+body .b-unisender-form .b-unisender-form__policy-hint{display:none;}
+body .b-unisender-form .mitkin-newsletter-consent{margin:0 0 22px;}
+body .b-unisender-form .b-unisender-form__submit-button{display:block;width:100%;min-height:58px;padding:16px 20px!important;background:#282d2f!important;color:#fff!important;border:1px solid #282d2f!important;border-radius:0;font:400 19px/1.3 Arial,Helvetica,sans-serif!important;text-transform:uppercase;text-align:center;cursor:pointer;box-sizing:border-box;box-shadow:none;}
+body .b-unisender-form .b-unisender-form__submit-button:hover{background:#1d2123!important;}
+body .b-unisender-form .mitkin-newsletter-note{margin:16px 0 0;font:400 13px/1.5 Arial,Helvetica,sans-serif;color:#777a7b;}
+body .b-unisender-form .mitkin-newsletter-privacy{margin:16px 0 0;text-align:center;font:400 14px/1.5 Arial,Helvetica,sans-serif;color:#777a7b;}
+body .b-unisender-form :is(input,.b-unisender-form__submit-button,a):focus-visible{outline:2px solid #303236!important;outline-offset:3px;}
+body .b-unisender-form .mitkin-newsletter-error{margin:8px 0 0;color:#a52e2e;font:400 14px/1.4 Arial,Helvetica,sans-serif;}
+body .b-unisender-form .mitkin-newsletter-error[hidden]{display:none!important;}
+body .b-unisender-form .b-unisender-form__message_success{border-color:#dedede!important;background:#f4f4f4;color:#303236;}
+@media(max-width:767px){body .b-unisender-form{padding:24px 18px!important;border-radius:18px;}body .b-unisender-form .b-unisender-form__title{font-size:26px!important;margin-bottom:22px!important;}body .b-unisender-form .b-unisender-form__submit-button{font-size:16px!important;}body .b-unisender-form .b-unisender-form__policy label,body .b-unisender-form .mitkin-newsletter-consent label{font-size:14px!important;}}
+body .b-unisender-form :is(.mitkin-privacy-text,.mitkin-privacy-text a,.mitkin-newsletter-consent span,.mitkin-newsletter-consent a,.mitkin-newsletter-note,.mitkin-newsletter-note a,.mitkin-newsletter-privacy,.mitkin-newsletter-privacy a){font-family:Arial,Helvetica,sans-serif!important;}

@@ -5,6 +5,15 @@
     window.mitkinNewsletter = true;
     function setup() {
         document.querySelectorAll('.b-unisender-form').forEach(function (form, index) {
+            var title = form.querySelector('.b-unisender-form__title');
+            if (title) {title.textContent = 'Узнавайте первыми'; title.setAttribute('role', 'heading'); title.setAttribute('aria-level', '2');}
+            [['Name', 'Ваше имя', 'given-name'], ['phone', 'Номер телефона', 'tel'], ['email', 'E-mail', 'email']].forEach(function (field) {
+                var input = form.querySelector('input[name="' + field[0] + '"]');
+                if (input) {input.placeholder = field[1]; input.autocomplete = field[2]; var label = input.parentElement.querySelector('label'); if (label) label.textContent = field[1];}
+            });
+            var main = form.querySelector('.b-unisender-form__main');
+            var nameField = main && main.querySelector('[data-unisender-field-name="Name"]');
+            if (nameField && main.firstElementChild !== nameField) main.prepend(nameField);
             var policyLabel = form.querySelector('.b-unisender-form__policy label');
             if (policyLabel && !policyLabel.querySelector('.mitkin-privacy-text')) {
                 var text = document.createElement('span');
@@ -14,6 +23,8 @@
                 });
                 policyLabel.appendChild(text);
             }
+            var privacyText = form.querySelector('.mitkin-privacy-text');
+            if (privacyText) privacyText.innerHTML = 'Даю \x3ca href="https://wpdevstudio.store/?page_id=2332" target="_blank" rel="noopener">согласие на обработку персональных данных\x3c/a>.';
             var footer = form.querySelector('.b-unisender-form__footer');
             if (!footer) return;
             if (!form.querySelector('[name="newsletter-consent"]')) {
@@ -32,6 +43,14 @@
                     error.hidden = input.checked;
                     input.setAttribute('aria-invalid', String(!input.checked));
                 });
+            }
+            if (!form.querySelector('.mitkin-newsletter-note')) {
+                var note = document.createElement('p'); note.className = 'mitkin-newsletter-note';
+                note.innerHTML = 'Нажимая кнопку «Получить приглашение», я подтверждаю \x3ca href="https://wpdevstudio.store/?page_id=2333" target="_blank" rel="noopener">согласие на получение новостей и рекламных писем MITKIN\x3c/a>.';
+                footer.appendChild(note);
+                var privacy = document.createElement('p'); privacy.className = 'mitkin-newsletter-privacy';
+                privacy.innerHTML = '\x3ca href="https://wpdevstudio.store/privacy-policy/" target="_blank" rel="noopener">Политика конфиденциальности\x3c/a>';
+                footer.appendChild(privacy);
             }
             var submit = form.querySelector('.b-unisender-form__submit-button');
             if (submit) submit.textContent = 'Получить приглашение';

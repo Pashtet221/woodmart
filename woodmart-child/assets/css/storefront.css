@@ -144,3 +144,5 @@ body:has(.mitkin-header-banner-fallback) .whb-header.whb-sticky-prepared{positio
 
 .mitkin-header-banner-fallback .elementor.elementor-1008 .wd-nested-carousel .wd-carousel-inner{margin:0!important;}
 .mitkin-header-banner-fallback .elementor.elementor-1008 .wd-carousel-item{justify-content:center!important;}
+.wd-hb-wrapp .elementor-1008 .wd-text-block a,
+.wd-hb-wrapp .elementor-1008 .wd-text-block a:is(:hover,:focus,:active){text-decoration:none!important;border-bottom:0!important;box-shadow:none!important;}

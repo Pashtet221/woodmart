@@ -70,7 +70,21 @@
         if (!fallback) return;
         if (document.querySelector('.wd-hb-wrapp:not(.mitkin-header-banner-fallback)')) {fallback.remove(); return;}
         var header = document.querySelector('.whb-header');
-        if (header) header.before(fallback);
+        if (!header) return;
+        var atTop = scrollY <= 1, root = document.documentElement, anchor = root.style.overflowAnchor;
+        root.style.overflowAnchor = 'none';
+        header.before(fallback);
+        var main = header.querySelector('.whb-main-header');
+        function size() {
+            if (main && !header.classList.contains('whb-sticked')) header.style.setProperty('--mitkin-header-row-height', main.offsetHeight + 'px');
+        }
+        size();
+        if (main) new ResizeObserver(size).observe(main);
+        window.addEventListener('load', size);
+        requestAnimationFrame(function () {
+            if (atTop) scrollTo(0, 0);
+            requestAnimationFrame(function () {root.style.overflowAnchor = anchor; size();});
+        });
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restore); else restore();
 })();

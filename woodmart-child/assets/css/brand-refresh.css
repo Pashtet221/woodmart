@@ -209,3 +209,7 @@ body .mitkin-single-product .mitkin-product-slider>header>h2{font:400 28px/1.4 "
  body.home .elementor-959 .elementor-element-0000027 :is(.elementor-element-mlhome2,.elementor-element-4f3f90a){display:flow-root!important;height:auto!important;min-height:0!important;flex-shrink:0!important;}
  body.home .elementor-959 .elementor-element.elementor-element-000002f{margin-top:16px;}
 }
+@media(min-width:1025px){
+ body.home .elementor.elementor-959 .elementor-element.elementor-element-db843a8 a.elementor-button{font:400 13px/1 "Times New Roman",Times,serif!important;padding:15px 19px!important;letter-spacing:normal!important;text-transform:none!important;}
+ body.home .elementor.elementor-959 .elementor-element.elementor-element-db843a8 .elementor-button-text{font:inherit!important;}
+}

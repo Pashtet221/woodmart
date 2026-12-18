@@ -132,3 +132,6 @@ body {
 .mitkin-product-details .mitkin-product-specifications td {padding-inline-start:12px!important;vertical-align:top;overflow-wrap:anywhere;}
 .mitkin-product-details .mitkin-product-specifications tr {border-bottom:1px solid #dedede;}
 .mitkin-product-details .mitkin-product-specifications th,.mitkin-product-details .mitkin-product-specifications td {text-align:start;font-family:"Times New Roman",serif;line-height:1.45;}
+.mitkin-header-banner-fallback{display:block!important;height:auto!important;background:#f4f4f4;color:#222427;}
+.mitkin-header-banner-fallback .header-banner.wd-hb{display:block!important;}
+.mitkin-header-banner-fallback .wd-carousel-item .wd-text-block{font-size:14px;}

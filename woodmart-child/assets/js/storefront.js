@@ -64,3 +64,13 @@
         });
     });
 })(jQuery);
+(function () {
+    function restore() {
+        var fallback = document.querySelector('.mitkin-header-banner-fallback');
+        if (!fallback) return;
+        if (document.querySelector('.wd-hb-wrapp:not(.mitkin-header-banner-fallback)')) {fallback.remove(); return;}
+        var header = document.querySelector('.whb-header');
+        if (header) header.before(fallback);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restore); else restore();
+})();

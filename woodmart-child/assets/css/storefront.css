@@ -139,3 +139,5 @@ body {
 .mitkin-header-banner-fallback .elementor-1008 :is(.wd-carousel-wrap,.wd-carousel-item){height:32px!important;min-height:32px!important;align-items:center;}
 .mitkin-header-banner-fallback .wd-carousel-item .wd-text-block{font-size:14px;line-height:20px;}
 body:has(.mitkin-header-banner-fallback) .whb-header.whb-sticky-prepared{position:relative;padding-top:var(--mitkin-header-row-height,70px)!important;}
+
+.mitkin-header-banner-fallback :is(.wd-carousel-inner,.wd-negative-gap){margin-top:0!important;margin-bottom:0!important;}

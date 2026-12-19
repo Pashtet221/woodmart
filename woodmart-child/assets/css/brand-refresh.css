@@ -219,3 +219,5 @@ body.home .elementor-959 #looks .ml-card-body{padding-top:4px!important;}
 .elementor-2185 .elementor-element-mlsubtl,
 .elementor-2185 .elementor-element-mlsubtl p{font-size:32px!important;}
 @media(max-width:767px){.elementor-2185 .elementor-element-mlsubtl,.elementor-2185 .elementor-element-mlsubtl p{font-size:21.06px!important;}}
+.elementor-2185 .elementor-element-mlsubtl .mitkin-looks-intro-line{font:inherit!important;}
+@media(max-width:767px){.elementor-2185 .elementor-element-mlsubtl .mitkin-looks-intro-line{display:block;white-space:nowrap;}}

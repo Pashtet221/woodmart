@@ -184,3 +184,16 @@
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+(function () {
+    if (window.mitkinLooksIntroWrap) return;
+    window.mitkinLooksIntroWrap = true;
+    function setup() {
+        var intro = document.querySelector('.elementor-2185 .elementor-element-mlsubtl p');
+        if (!intro || intro.querySelector('.mitkin-looks-intro-line') || intro.textContent.trim() !== 'Продуманные сочетания для любого случая') return;
+        var first = document.createElement('span'), second = document.createElement('span');
+        first.className = second.className = 'mitkin-looks-intro-line';
+        first.textContent = 'Продуманные сочетания'; second.textContent = 'для любого случая';
+        intro.replaceChildren(first, document.createTextNode(' '), second);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
+})();

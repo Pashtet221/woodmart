@@ -1,0 +1,50 @@
+/* Native WordPress journal and block content, using MITKIN's white/graphite palette. */
+:is(body.blog,body.category,body.tag,body.single-post) .wd-page-content{display:block!important;}
+:is(body.blog,body.category,body.tag,body.single-post) .wd-content-area{width:100%!important;max-width:none!important;min-width:0;grid-column:1/-1;}
+:is(body.blog,body.category,body.tag,body.single-post) .wd-content-layout{grid-template-columns:minmax(0,1fr)!important;}
+:is(body.blog,body.category,body.tag,body.single-post) .wd-content-area{padding-top:32px;}
+body.blog .mitkin-journal-title{font:400 36px/1.2 "Times New Roman",Times,serif;color:#222427;margin:0 0 28px;}
+body.blog .page-title{display:none!important;}
+:is(body.blog,body.category,body.tag,body.single-post) .sidebar-container{display:none!important;}
+:is(body.blog,body.category,body.tag,body.single-post) .page-title{background:#fff!important;padding:28px 15px 20px;margin-bottom:20px;}
+:is(body.blog,body.category,body.tag) .page-title h1{font:400 36px/1.2 "Times New Roman",Times,serif;color:#222427;}
+:is(body.blog,body.category,body.tag) .wd-blog-holder{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 24px!important;height:auto!important;}
+:is(body.blog,body.category,body.tag) .wd-blog-holder>article{position:relative!important;left:auto!important;top:auto!important;width:auto!important;min-width:0;margin:0!important;padding:0!important;transform:none!important;}
+:is(body.blog,body.category,body.tag) .wd-post-inner{background:#fff;box-shadow:none;border:0;border-radius:0;overflow:visible;}
+:is(body.blog,body.category,body.tag) .wd-post-thumb{border-radius:3px;overflow:hidden;}
+:is(body.blog,body.category,body.tag) .wd-post-img img{display:block;width:100%;aspect-ratio:3/2;height:auto;object-fit:cover;}
+:is(body.blog,body.category,body.tag) .wd-post-content{padding:18px 0 0!important;text-align:left!important;}
+:is(body.blog,body.category,body.tag) .wd-post-title{font:400 25px/1.25 "Times New Roman",Times,serif!important;color:#222427;margin:0 0 10px!important;text-transform:none!important;}
+:is(body.blog,body.category,body.tag) .wd-post-title a{font:inherit!important;color:inherit;text-decoration:none;}
+:is(body.blog,body.category,body.tag) .wd-entry-content{font:400 16px/1.55 "Times New Roman",Times,serif;color:#66686c;}
+:is(body.blog,body.category,body.tag) .read-more-section{margin-top:12px!important;}
+:is(body.blog,body.category,body.tag) .read-more-section a{font:400 15px/1.4 "Times New Roman",Times,serif;text-transform:none!important;color:#303236;background:transparent!important;box-shadow:none;}
+:is(body.blog,body.category,body.tag,body.single-post) :is(.wd-post-cat,.wd-post-meta,.wd-post-date.wd-style-with-bg,.wd-post-share,.wd-single-footer,.wd-author-bio,.comments-area,.wd-post-related,.related-posts){display:none!important;}
+body.single-post article.post-single-page{width:min(100%,900px);margin:0 auto 48px;}
+body.single-post .wd-single-post-header{display:flex;flex-direction:column;gap:0;align-items:stretch;text-align:left;}
+body.single-post .wd-single-post-header h1{order:0;font:400 36px/1.2 "Times New Roman",Times,serif!important;text-transform:none;color:#222427;margin:0 0 24px;overflow-wrap:anywhere;}
+body.single-post .wd-single-post-header .wd-post-image{order:1;margin:0 0 32px;border-radius:3px;overflow:hidden;}
+body.single-post .wd-single-post-header .wd-post-image img{display:block;width:100%;height:auto;}
+body.single-post article.post-single-page>.wd-entry-content{max-width:780px;margin:0 auto;font:400 18px/1.7 "Times New Roman",Times,serif;color:#222427;overflow-wrap:break-word;}
+body.single-post article.post-single-page>.wd-entry-content p{margin:0 0 22px;}
+body.single-post article.post-single-page>.wd-entry-content :is(h2,h3,h4){font:400 28px/1.3 "Times New Roman",Times,serif;color:#222427;margin:32px 0 16px;}
+body.single-post article.post-single-page>.wd-entry-content :is(img,video,iframe){max-width:100%;}
+body.single-post article.post-single-page>.wd-entry-content .wp-block-gallery{margin:28px 0;gap:18px;}
+body.single-post article.post-single-page>.wd-entry-content :is(figure,blockquote){max-width:100%;}
+body.single-post article.post-single-page>.wd-entry-content figcaption{font-size:14px;color:#66686c;}
+body.single-post article.post-single-page>.wd-entry-content a{color:#303236;text-decoration:underline;text-underline-offset:3px;}
+body.single-post .post-navigation{max-width:900px;margin-inline:auto;}
+@media(max-width:1024px){:is(body.blog,body.category,body.tag) .wd-blog-holder{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:767px){
+ :is(body.blog,body.category,body.tag,body.single-post) .page-title{padding:20px 0 12px;margin-bottom:16px;}
+ :is(body.blog,body.category,body.tag) .wd-blog-holder{grid-template-columns:minmax(0,1fr);gap:30px!important;}
+ :is(body.blog,body.category,body.tag) .wd-post-title{font-size:23px!important;}
+ :is(body.blog,body.category,body.tag) .page-title h1{font-size:30px;}
+ body.blog .mitkin-journal-title{font-size:30px;margin-bottom:24px;}
+ :is(body.blog,body.category,body.tag,body.single-post) .wd-content-area{padding-top:24px;}
+ body.single-post .wd-single-post-header h1{font-size:28px!important;margin-bottom:20px;}
+ body.single-post article.post-single-page>.wd-entry-content{font-size:17px;line-height:1.6;}
+ body.single-post article.post-single-page>.wd-entry-content :is(h2,h3,h4){font-size:24px;}
+ body.single-post .wd-single-post-header .wd-post-image{margin-bottom:24px;}
+ body.single-post article.post-single-page>.wd-entry-content .wp-block-gallery{gap:10px;}
+}

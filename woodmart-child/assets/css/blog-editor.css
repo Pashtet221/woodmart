@@ -1,0 +1,7 @@
+/* Readable Gutenberg canvas for standard posts only. */
+.editor-styles-wrapper{background:#fff;color:#222427;font-family:"Times New Roman",Times,serif;font-size:18px;line-height:1.7;}
+.editor-styles-wrapper .wp-block{max-width:780px;}
+.editor-styles-wrapper .wp-block[data-align="wide"]{max-width:1000px;}
+.editor-styles-wrapper .wp-block[data-align="full"]{max-width:none;}
+.editor-styles-wrapper :is(h1,h2,h3,h4){font-family:"Times New Roman",Times,serif;font-weight:400;color:#222427;}
+.editor-styles-wrapper .editor-post-title__input{font-size:36px;line-height:1.2;}

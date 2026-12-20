@@ -19,10 +19,16 @@ add_filter( 'woodmart_option', function ( $value, $name ) {
     }
     return $value;
 }, 30, 2 );
-add_action( 'wp_enqueue_scripts', function () {
+// Print the small journal stylesheet before any article markup. Keeping it critical
+// avoids both a footer flash and stylesheet optimisers delaying the first layout.
+add_action( 'wp_head', function () {
     if ( ! is_home() && ! is_singular( 'post' ) && ! is_category() && ! is_tag() ) { return; }
-    wp_enqueue_style( 'mitkin-journal', get_stylesheet_directory_uri() . '/assets/css/blog-native.css', array( 'child-style' ), filemtime( get_stylesheet_directory() . '/assets/css/blog-native.css' ) );
-}, 10050 );
+    $stylesheet = get_stylesheet_directory() . '/assets/css/blog-native.css';
+    if ( is_readable( $stylesheet ) ) {
+        // Trusted, static child-theme CSS, with no user-provided values.
+        echo '<style id="mitkin-journal-critical-css">' . file_get_contents( $stylesheet ) . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+    }
+}, 99 );
 add_action( 'enqueue_block_editor_assets', function () {
     $screen = get_current_screen();
     if ( ! $screen || 'post' !== $screen->post_type ) { return; }

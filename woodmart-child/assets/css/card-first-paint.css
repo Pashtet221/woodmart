@@ -1,0 +1,25 @@
+/* These rules also apply before the catalogue widget's own styles are parsed. */
+body .elementor-1396 [data-mitkin-server-card]{position:relative;background:#fff;color:#222427;}
+body .elementor-1396 [data-mitkin-server-card] .mk-state-media{position:relative;isolation:isolate;overflow:hidden!important;border-radius:3px!important;aspect-ratio:3/4!important;width:100%;min-height:0!important;}
+body .elementor-1396 [data-mitkin-server-card] .product-image-link{display:block;height:100%!important;}
+body .elementor-1396 [data-mitkin-server-card] .product-image-link img{display:block;width:100%!important;height:100%!important;aspect-ratio:3/4!important;object-fit:cover!important;transform:none!important;}
+body .elementor-1396 [data-mitkin-server-card] .hover-img{opacity:0!important;visibility:hidden!important;}
+body .elementor-1396 [data-mitkin-server-card] .product-element-bottom{display:flex!important;flex-direction:column;align-items:stretch;gap:0!important;padding:9px 6px 8px!important;}
+body .elementor-1396 [data-mitkin-server-card] .wd-entities-title{order:1!important;margin:0 0 4px!important;font:600 18px/1.2 "Times New Roman",Times,serif!important;}
+body .elementor-1396 [data-mitkin-server-card] .mk-card-price-row{order:2!important;}
+body .elementor-1396 [data-mitkin-server-card] .mk-card-price-row>.price{font:600 20px/1.3 "Times New Roman",Times,serif!important;}
+body .elementor-1396 [data-mitkin-server-card] .mk-card-open{display:flex!important;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;min-height:40px;margin:0 0 0 auto!important;padding:7px!important;background:transparent!important;color:#303236!important;border:0!important;}
+body .elementor-1396 [data-mitkin-server-card] .mk-bag-icon{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+body .elementor-1396 [data-mitkin-server-card] .mk-card-overlay{position:absolute;inset:auto 0 0!important;box-sizing:border-box;width:100%;z-index:3;display:flex;flex-direction:column;padding:14px 16px!important;gap:8px!important;opacity:0;visibility:hidden;pointer-events:none;background:rgba(255,255,255,.96)!important;color:#222427!important;}
+body .elementor-1396 [data-mitkin-server-card].mk-card-expanded .mk-card-overlay{opacity:1!important;visibility:visible!important;pointer-events:auto!important;}
+body .elementor-1396 [data-mitkin-server-card] .mk-card-added{position:absolute;inset:45% 8% auto;z-index:5;opacity:0;visibility:hidden;pointer-events:none;}
+body .elementor-1396 [data-mitkin-server-card] .mk-card-added.mk-visible{opacity:1;visibility:visible;}
+body .elementor-1396 [data-mitkin-server-card] .wd-buttons{opacity:1;visibility:visible;transform:none;top:10px;right:10px;box-shadow:none;background:transparent;}
+body .elementor-1396 [data-mitkin-server-card] .wd-buttons>div:not(.wd-wishlist-btn){display:none;}
+body .elementor-1396 [data-mitkin-server-card] .wd-wishlist-btn a{background:transparent!important;box-shadow:none!important;border-radius:0!important;color:#303236!important;}
+@media(hover:hover) and (pointer:fine){body .elementor-1396 [data-mitkin-server-card]:not(.mk-card-complete):hover .mk-card-overlay{opacity:1;visibility:visible;pointer-events:auto;}}
+@media(max-width:767px){
+ body .elementor-1396 [data-mitkin-server-card] .mk-state-media,body .elementor-1396 [data-mitkin-server-card] .product-image-link img{aspect-ratio:3/5!important;}
+ body .elementor-1396 [data-mitkin-server-card] .wd-entities-title{font-size:16px!important;}
+ body .elementor-1396 [data-mitkin-server-card] .mk-card-open{width:36px;height:36px;min-height:36px;}
+}

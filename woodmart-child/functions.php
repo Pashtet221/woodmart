@@ -26,3 +26,5 @@ require_once get_stylesheet_directory() . '/inc/brand-refresh.php';
 require_once get_stylesheet_directory() . '/inc/newsletter.php';
 
 require_once get_stylesheet_directory() . '/inc/blog-native.php';
+
+require_once get_stylesheet_directory() . '/inc/card-first-paint.php';

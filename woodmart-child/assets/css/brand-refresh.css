@@ -9,8 +9,6 @@ body .ml-button:hover,body .wpcf7-submit:hover,body #place_order:hover,body .sin
 body .stock.in-stock{color:#303236;}
 body .wd-footer{background:#222427!important;}
 body .site-logo img{width:196px!important;max-width:100%;height:auto!important;}
-/* Lighter wordmark; image alt and link semantics remain the native header's. */
-body .site-logo img{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 60'%3E%3Ctext x='130' y='43' text-anchor='middle' font-family='Times New Roman,serif' font-size='38' font-weight='400' letter-spacing='7' fill='%23222427'%3EMITKIN%3C/text%3E%3C/svg%3E");}
 /* The Journal's 15px desktop gutter is shared by the main merchandising grids. */
 @media(min-width:768px){
  body.home .elementor-element-000001c,body .elementor-1396>.elementor-element-26a0351,body .elementor-1396>.elementor-element-39a8a80{width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:var(--mitkin-gutter)!important;--container-max-width:100%;}

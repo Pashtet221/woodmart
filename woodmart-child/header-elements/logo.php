@@ -4,6 +4,6 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <div class="site-logo whb-<?php echo esc_attr( $id ); ?>">
 	<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="wd-logo wd-main-logo" rel="home" aria-label="<?php esc_attr_e( 'MITBERG — на главную', 'woodmart-child' ); ?>">
-		<img src="<?php echo esc_url( wp_get_attachment_image_url( 2676, 'full' ) ?: get_stylesheet_directory_uri() . '/assets/images/mitkin-wordmark.svg' ); ?>" width="196" height="26" alt="MITBERG" style="max-width:196px" decoding="async">
+		<img src="<?php echo esc_url( wp_get_attachment_image_url( 2681, 'full' ) ?: get_stylesheet_directory_uri() . '/assets/images/mitkin-wordmark.svg' ); ?>" width="196" height="65" alt="MITBERG" style="max-width:196px" decoding="async">
 	</a>
 </div>
